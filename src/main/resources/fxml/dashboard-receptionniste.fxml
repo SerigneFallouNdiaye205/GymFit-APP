@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<!--
+    Tableau de bord réceptionniste : CONTENU SEUL.
+    La coquille fournit le menu, la barre du haut et le pied de page.
+    Le style vient de ThemeManager, jamais d'une declaration stylesheets
+    dans ce fichier : le design system se charge a un seul endroit.
+-->
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sallesport.controller.DashboardReceptionnisteController"
+            fitToWidth="true"
+            styleClass="defilement-transparent">
+
+    <VBox styleClass="coquille-contenu" spacing="20">
+
+        <padding>
+            <Insets top="24" right="16" bottom="24" left="16"/>
+        </padding>
+
+        <!-- ================= ACCUEIL ================= -->
+        <HBox spacing="20" alignment="CENTER_LEFT" styleClass="carte--accueil">
+
+            <StackPane styleClass="accueil__icone-fond"
+                       minWidth="56" minHeight="56" maxWidth="56" maxHeight="56">
+                <FontIcon iconLiteral="fa-bell" styleClass="accueil__icone"/>
+            </StackPane>
+
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Espace réceptionniste" styleClass="t-display"/>
+                <Label text="Accédez aux inscriptions, aux paiements et au planning du jour."
+                       wrapText="true" styleClass="t-petit"/>
+            </VBox>
+
+        </HBox>
+
+        <!-- ================= 4 INDICATEURS ================= -->
+        <GridPane hgap="16" vgap="16" styleClass="page-indicateurs">
+
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+            </columnConstraints>
+
+            <HBox GridPane.columnIndex="0" spacing="12" alignment="CENTER_LEFT" styleClass="carte-stat">
+                <StackPane styleClass="carte-stat__icone-fond"
+                           minWidth="40" minHeight="40" maxWidth="40" maxHeight="40">
+                    <FontIcon iconLiteral="fa-users" styleClass="carte-stat__icone"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Adhérents inscrits" styleClass="carte-stat__label"/>
+                    <Label fx:id="statAdherents" text="—" styleClass="carte-stat__valeur"/>
+                    <Label text="Fiches actives" styleClass="carte-stat__meta"/>
+                </VBox>
+            </HBox>
+
+            <HBox GridPane.columnIndex="1" spacing="12" alignment="CENTER_LEFT" styleClass="carte-stat">
+                <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--info"
+                           minWidth="40" minHeight="40" maxWidth="40" maxHeight="40">
+                    <FontIcon iconLiteral="fa-clipboard" styleClass="carte-stat__icone, carte-stat__icone--info"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Nouvelles inscriptions" styleClass="carte-stat__label"/>
+                    <Label fx:id="statInscriptionsMois" text="—" styleClass="carte-stat__valeur"/>
+                    <Label text="Sur le mois en cours" styleClass="carte-stat__meta"/>
+                </VBox>
+            </HBox>
+
+            <HBox GridPane.columnIndex="2" spacing="12" alignment="CENTER_LEFT" styleClass="carte-stat">
+                <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--succes"
+                           minWidth="40" minHeight="40" maxWidth="40" maxHeight="40">
+                    <FontIcon iconLiteral="fa-money" styleClass="carte-stat__icone, carte-stat__icone--succes"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Paiements du jour" styleClass="carte-stat__label"/>
+                    <Label fx:id="statPaiementsJour" text="—" styleClass="carte-stat__valeur"/>
+                    <Label text="FCFA encaissés aujourd'hui" styleClass="carte-stat__meta"/>
+                </VBox>
+            </HBox>
+
+            <HBox GridPane.columnIndex="3" spacing="12" alignment="CENTER_LEFT" styleClass="carte-stat">
+                <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--alerte"
+                           minWidth="40" minHeight="40" maxWidth="40" maxHeight="40">
+                    <FontIcon iconLiteral="fa-credit-card" styleClass="carte-stat__icone, carte-stat__icone--alerte"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Abonnements actifs" styleClass="carte-stat__label"/>
+                    <Label fx:id="statAbonnementsActifs" text="—" styleClass="carte-stat__valeur"/>
+                    <Label text="Statut ACTIF en base" styleClass="carte-stat__meta"/>
+                </VBox>
+            </HBox>
+
+        </GridPane>
+
+        <!-- ================= ACTIONS RAPIDES ================= -->
+        <HBox spacing="16" alignment="CENTER_LEFT" styleClass="carte">
+
+            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                <Label text="Actions rapides" styleClass="carte__titre"/>
+                <Label text="Les gestes les plus fréquents au comptoir" styleClass="carte__sous"/>
+            </VBox>
+
+            <Button text="Nouvelle inscription" onAction="#nouvelleInscription"
+                    styleClass="btn, btn--primaire"/>
+            <Button text="Pointer une arrivée" onAction="#ouvrirPresences"
+                    styleClass="btn, btn--secondaire"/>
+            <Button text="Enregistrer un paiement" onAction="#enregistrerPaiement"
+                    styleClass="btn, btn--secondaire"/>
+
+        </HBox>
+
+        <!-- ================= POINTAGE PAR QR ================= -->
+        <VBox spacing="12" styleClass="carte">
+
+            <HBox spacing="16" alignment="CENTER_LEFT">
+
+                <StackPane styleClass="accueil__icone-fond"
+                           minWidth="56" minHeight="56" maxWidth="56" maxHeight="56">
+                    <FontIcon iconLiteral="fa-qrcode" styleClass="accueil__icone"/>
+                </StackPane>
+
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Pointage des présences" styleClass="carte__titre"/>
+                    <Label text="Scannez le QR code de l'adhérent pour enregistrer sa présence."
+                           wrapText="true" styleClass="carte__sous"/>
+                    <Label fx:id="apercuAdherent" text="" wrapText="true"
+                           styleClass="ligne-liste__meta"/>
+                </VBox>
+
+                <TextField fx:id="champNumeroScanne"
+                           promptText="Scannez ou saisissez le N° d'adhérent"
+                           prefWidth="280"
+                           onAction="#onEnregistrerPresence"/>
+
+                <Button text="Effacer" onAction="#onEffacerSaisie"
+                        styleClass="btn, btn--secondaire, btn--sm"/>
+
+                <Button fx:id="boutonPresence" text="Enregistrer la présence"
+                        onAction="#onEnregistrerPresence"
+                        styleClass="btn, btn--primaire"/>
+
+            </HBox>
+
+            <!-- Retour du dernier scan : reste affiche jusqu'au suivant. -->
+            <HBox fx:id="bandeauScan" spacing="12" alignment="CENTER_LEFT"
+                  visible="false" managed="false" styleClass="bandeau-scan">
+                <StackPane fx:id="photoScan" minWidth="40" minHeight="40"
+                           maxWidth="40" maxHeight="40"/>
+                <FontIcon fx:id="iconeScan" iconLiteral="fa-check-circle"
+                          styleClass="bandeau-scan__icone"/>
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label fx:id="titreScan" wrapText="true"
+                           styleClass="bandeau-scan__titre"/>
+                    <Label fx:id="detailScan" wrapText="true"
+                           styleClass="bandeau-scan__detail"/>
+                </VBox>
+            </HBox>
+
+        </VBox>
+
+        <!-- ================= PRESENCES DU JOUR ================= -->
+        <HBox spacing="16">
+
+            <VBox HBox.hgrow="ALWAYS" spacing="12" styleClass="carte" prefHeight="260">
+                <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="10" styleClass="carte__entete">
+                    <Label text="Présences du jour" styleClass="carte__titre" maxWidth="Infinity"/>
+                    <FontIcon iconLiteral="fa-qrcode" styleClass="carte__sous-icone"/>
+                </HBox>
+                <VBox fx:id="listePresencesJour" spacing="4"/>
+            </VBox>
+
+        </HBox>
+
+        <!-- ================= INFORMATIONS ================= -->
+        <HBox spacing="16">
+
+            <VBox HBox.hgrow="ALWAYS" spacing="12" styleClass="carte" prefWidth="480" prefHeight="380">
+                <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="10" styleClass="carte__entete">
+                    <Label text="Derniers adhérents" styleClass="carte__titre" maxWidth="Infinity"/>
+                    <Button text="Voir tout" onAction="#voirTousAdherents" styleClass="lien"/>
+                </HBox>
+                <VBox fx:id="listeAdherentsRecents" spacing="4"/>
+            </VBox>
+
+            <VBox HBox.hgrow="ALWAYS" spacing="12" styleClass="carte" prefWidth="480" prefHeight="380">
+                <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="10" styleClass="carte__entete">
+                    <Label text="Séances du jour" styleClass="carte__titre" maxWidth="Infinity"/>
+                    <FontIcon iconLiteral="fa-calendar" styleClass="carte__sous-icone"/>
+                </HBox>
+                <VBox fx:id="listeSeancesJour" spacing="4"/>
+            </VBox>
+
+        </HBox>
+
+        <!-- ================= INSCRIPTIONS AUX SEANCES =================
+             L'inscription est la classe association membre <-> seance
+             (table inscriptions_seances) : places occupees, liste
+             d'attente et bouton d'inscription par seance du jour. -->
+        <HBox spacing="16">
+
+            <VBox HBox.hgrow="ALWAYS" spacing="12" styleClass="carte" prefHeight="280">
+                <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="10" styleClass="carte__entete">
+                    <Label text="Inscriptions aux séances" styleClass="carte__titre" maxWidth="Infinity"/>
+                    <Label text="Adhérent ↔ séance : places restantes et liste d'attente" styleClass="carte__sous"/>
+                    <FontIcon iconLiteral="fa-user-plus" styleClass="carte__sous-icone"/>
+                </HBox>
+                <VBox fx:id="listeInscriptionsJour" spacing="4"/>
+            </VBox>
+
+        </HBox>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+    </VBox>
+</ScrollPane>

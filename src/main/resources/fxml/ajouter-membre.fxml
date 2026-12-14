@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import com.sallesport.ui.form.BarreActions?>
+<?import com.sallesport.ui.form.Champ?>
+<?import com.sallesport.ui.form.ChoixUnique?>
+<?import com.sallesport.ui.form.Formulaire?>
+<?import com.sallesport.ui.form.LigneFormulaire?>
+<?import com.sallesport.ui.form.SectionFormulaire?>
+
+<VBox styleClass="page-formulaire"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.sallesport.controller.AjouterMembreController">
+
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS"
+                styleClass="page-formulaire__defilement">
+        <VBox styleClass="page-formulaire__corps">
+
+            <VBox spacing="4" styleClass="entete-page">
+                <Label fx:id="labelTitre" text="Nouvel adhérent" styleClass="entete-page__titre"/>
+                <Label fx:id="labelDescription" wrapText="true"
+                       text="Renseignez l'identité et les coordonnées de l'adhérent."
+                       styleClass="entete-page__description"/>
+            </VBox>
+
+            <VBox styleClass="formulaire-carte">
+                <Formulaire fx:id="formulaire" objet="l'adhérent">
+
+                    <SectionFormulaire titre="Identité"
+                                       description="Telle qu'elle figure sur la pièce d'identité de l'adhérent.">
+                        <LigneFormulaire>
+                            <Champ fx:id="champNom" label="Nom" requis="true">
+                                <TextField fx:id="saisieNom" promptText="Ex. Ndiaye"/>
+                            </Champ>
+                            <Champ fx:id="champPrenom" label="Prénom" requis="true">
+                                <TextField fx:id="saisiePrenom" promptText="Ex. Aïssatou"/>
+                            </Champ>
+                        </LigneFormulaire>
+                        <LigneFormulaire>
+                            <Champ fx:id="champSexe" label="Sexe" requis="true">
+                                <ChoixUnique fx:id="choixSexe"/>
+                            </Champ>
+                            <Champ fx:id="champNaissance" label="Date de naissance">
+                                <DatePicker fx:id="saisieNaissance"/>
+                            </Champ>
+                        </LigneFormulaire>
+                    </SectionFormulaire>
+
+                    <SectionFormulaire titre="Coordonnées"
+                                       description="Pour joindre l'adhérent au sujet de son abonnement.">
+                        <LigneFormulaire>
+                            <Champ fx:id="champTelephone" label="Téléphone" requis="true"
+                                   aide="9 chiffres, par exemple 77 123 45 67.">
+                                <TextField fx:id="saisieTelephone" promptText="77 123 45 67"/>
+                            </Champ>
+                            <Champ fx:id="champEmail" label="E-mail" succesVisible="true">
+                                <TextField fx:id="saisieEmail" promptText="Ex. aissatou@exemple.sn"/>
+                            </Champ>
+                        </LigneFormulaire>
+                        <Champ fx:id="champAdresse" label="Adresse" longueurMax="120">
+                            <TextField fx:id="saisieAdresse" promptText="Ex. Cité Keur Gorgui, Dakar"/>
+                        </Champ>
+                    </SectionFormulaire>
+
+                    <SectionFormulaire titre="Profil sportif"
+                                       description="Informations facultatives utilisées pour personnaliser le suivi de l'adhérent.">
+                        <LigneFormulaire>
+                            <Champ fx:id="champObjectif" label="Objectif principal">
+                                <ComboBox fx:id="comboObjectif" promptText="Choisir un objectif" styleClass="champ"/>
+                            </Champ>
+                            <Region/>
+                        </LigneFormulaire>
+                        <LigneFormulaire>
+                            <Champ fx:id="champPoids" label="Poids (kg)" aide="Ex. 72.5">
+                                <TextField fx:id="saisiePoids" promptText="Ex. 72.5"/>
+                            </Champ>
+                            <Champ fx:id="champTaille" label="Taille (cm)" aide="Ex. 175">
+                                <TextField fx:id="saisieTaille" promptText="Ex. 175"/>
+                            </Champ>
+                        </LigneFormulaire>
+                    </SectionFormulaire>
+
+                    <SectionFormulaire titre="Accès à l'espace membre"
+                                       description="Un identifiant et un mot de passe temporaire seront générés après l'enregistrement. Le mot de passe devra être changé à la première connexion.">
+                        <LigneFormulaire>
+                            <Champ label="Numéro d'adhérent" aide="Attribué automatiquement, non modifiable.">
+                                <TextField fx:id="saisieNumero" editable="false"/>
+                            </Champ>
+                            <Region/>
+                        </LigneFormulaire>
+                    </SectionFormulaire>
+
+                </Formulaire>
+            </VBox>
+
+        </VBox>
+    </ScrollPane>
+
+    <BarreActions fx:id="barreActions">
+        <Button text="Annuler" onAction="#onAnnuler" styleClass="btn, btn--secondaire"/>
+        <Button fx:id="boutonEnregistrer" text="Enregistrer l'adhérent" onAction="#onEnregistrer"
+                defaultButton="true" styleClass="btn, btn--primaire"/>
+    </BarreActions>
+
+</VBox>

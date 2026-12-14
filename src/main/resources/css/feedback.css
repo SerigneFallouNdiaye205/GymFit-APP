@@ -1,0 +1,448 @@
+/* =========================================================================
+   GYMFIT - RETOURS ET COUCHES FLOTTANTES
+   Couche 7 du design system.
+
+   Ce que contient cette couche :
+       7.1 Alertes et bandeaux
+       7.2 Toasts
+       7.3 Dialogues
+       7.4 Panneau lateral
+       7.5 Zones de danger
+       7.6 Infobulles et menus contextuels
+
+   LOI N20 - TROIS NIVEAUX DE RETOUR, TROIS USAGES DISTINCTS :
+
+       Toast         l'action est terminee, rien a faire
+                     "Membre enregistre."
+       Notification  une information, pas une urgence
+                     "Votre seance commence a 18h30."
+       Alerte        une action est necessaire
+                     "L'abonnement de Fatou Ndiaye expire dans 3 jours."
+
+   On ne transforme pas chaque evenement en popup. Un ecran qui empile
+   trois dialogues n'a pas de hierarchie de retour.
+
+   LOI N21 - LE CONTENEUR RESTE NEUTRE. La couleur intervient dans l'etat,
+   la confirmation ou le danger, jamais dans le cadre lui-meme.
+   ========================================================================= */
+
+/* ===================== 7.1 ALERTES ET BANDEAUX =========================== */
+/* Une alerte exige une decision, donc elle porte une action. Une alerte
+   sans action n'est pas une alerte : c'est du bruit.                        */
+
+.alerte {
+    -fx-background-color: -gy-alerte-fond;
+    -fx-border-color: -gy-alerte-bordure;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 14 16;
+    -fx-spacing: 12;
+    -fx-alignment: CENTER_LEFT;
+}
+.alerte--succes { -fx-background-color: -gy-succes-fond; -fx-border-color: -gy-succes-bordure; }
+.alerte--erreur { -fx-background-color: -gy-erreur-fond; -fx-border-color: -gy-erreur-bordure; }
+.alerte--info   { -fx-background-color: -gy-info-fond;   -fx-border-color: -gy-info-bordure; }
+.alerte--neutre { -fx-background-color: -gy-surface-2;  -fx-border-color: -gy-bordure; }
+
+.alerte__pave {
+    -fx-min-width: 28; -fx-min-height: 28;
+    -fx-max-width: 28; -fx-max-height: 28;
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 8;
+    -fx-alignment: center;
+}
+.alerte__icone { -fx-font-size: 13px; -fx-fill: -gy-alerte-700; }
+.alerte__icone--succes { -fx-fill: -gy-succes-600; }
+.alerte__icone--erreur { -fx-fill: -gy-erreur-600; }
+.alerte__icone--info   { -fx-fill: -gy-info-600; }
+.alerte__icone--neutre { -fx-fill: -gy-texte-2; }
+
+.alerte__titre { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.alerte__texte { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+.alerte__actions { -fx-alignment: CENTER_RIGHT; }
+.alerte__espace-pousse { -fx-hgrow: 1; }
+.alerte--fantome { -fx-background-color: transparent; -fx-border-width: 0; -fx-padding: 8 0; }
+
+/* ===================== 7.2 TOASTS ======================================== */
+/* Un toast confirme, il n'explique pas et il ne demande rien. Il disparait
+   tout seul et il ne bloque jamais l'ecran.                                 */
+
+.toast {
+    -fx-background-color: -gy-texte;
+    -fx-background-radius: 10;
+    -fx-padding: 12 16;
+    -fx-spacing: 10;
+    -fx-alignment: CENTER_LEFT;
+    -fx-effect: dropshadow(gaussian, -gy-ombre-dialogue, 24, 0.12, 0, 6);
+}
+.toast__texte { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -gy-texte-inverse; }
+.toast__detail { -fx-font-size: 12px; -fx-text-fill: derive(-gy-texte-inverse, 65%); }
+.toast__icone { -fx-font-size: 13px; -fx-fill: -gy-texte-inverse; }
+.toast__action { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: -gy-primaire-300; -fx-cursor: hand; -fx-padding: 2 0; }
+.toast__action:hover { -fx-text-fill: -gy-primaire-200; }
+
+.toast--succes { -fx-background-color: -gy-succes-800; }
+.toast--erreur { -fx-background-color: -gy-erreur-700; }
+.toast--alerte { -fx-background-color: -gy-alerte-800; }
+.toast--info   { -fx-background-color: -gy-primaire-800; }
+
+.toast-pile { -fx-spacing: 8; -fx-alignment: BOTTOM_RIGHT; -fx-padding: 0 24 24 0; }
+
+/* ===================== 7.3 DIALOGUES ===================================== */
+/* Un dialogue interrompt le travail. Il doit donc etre court, dire ce qui
+   va se passer, et proposer une annulation sur toute action grave.    */
+
+.dialogue-voile { -fx-background-color: -gy-ombre-voile; }
+
+.dialogue {
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, -gy-ombre-dialogue, 32, 0.12, 0, 8);
+}
+.dialogue__contenu { -fx-spacing: 16; -fx-padding: 24; -fx-max-width: 480; }
+.dialogue__entete  { -fx-spacing: 12; -fx-alignment: CENTER_LEFT; }
+.dialogue__pave {
+    -fx-min-width: 36; -fx-min-height: 36;
+    -fx-max-width: 36; -fx-max-height: 36;
+    -fx-background-color: -gy-surface-creuse;
+    -fx-background-radius: 10;
+    -fx-alignment: center;
+}
+.dialogue__pave--danger { -fx-background-color: -gy-erreur-fond; }
+.dialogue__pave--danger .dialogue__icone { -fx-fill: -gy-erreur-600; }
+.dialogue__icone { -fx-font-size: 15px; -fx-fill: -gy-texte-2; }
+.dialogue__titre { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.dialogue__texte  { -fx-font-size: 13px; -fx-text-fill: -gy-texte-2; }
+.dialogue__resume {
+    -fx-background-color: -gy-surface-2;
+    -fx-border-radius: 8;
+    -fx-padding: 12 14;
+    -fx-spacing: 8;
+}
+.dialogue__resume-titre { -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: -gy-texte-3; }
+.dialogue__actions { -fx-alignment: CENTER_RIGHT; }
+.dialogue__separateur { -fx-background-color: -gy-bordure; -fx-pref-height: 1; -fx-max-height: 1; }
+.dialogue__saisie { -fx-spacing: 10; }
+.dialogue__erreur { -fx-font-size: 12px; -fx-text-fill: -gy-erreur-texte; }
+
+/* ----------------------- 7.3 Facture / reçu ---------------------------- */
+.facture { -fx-background-color: -gy-surface; }
+.facture__contenu { -fx-background-color: -gy-surface; }
+.facture__entete { -fx-padding: 0 0 4 0; }
+.facture__marque { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: -gy-primaire; }
+.facture__sous-marque { -fx-font-size: 12px; -fx-text-fill: -gy-texte-3; }
+.facture__badge {
+    -fx-background-color: -gy-primaire-fond;
+    -fx-text-fill: -gy-primaire;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 12;
+    -fx-background-radius: 999;
+}
+.facture__numero { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.facture__date { -fx-font-size: 12px; -fx-text-fill: -gy-texte-3; }
+.facture__grille { -fx-padding: 4 0; }
+.facture__champ {
+    -fx-background-color: -gy-surface-2;
+    -fx-background-radius: 10;
+    -fx-padding: 12;
+}
+.facture__libelle {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gy-texte-3;
+}
+.facture__valeur { -fx-font-size: 14px; -fx-text-fill: -gy-texte; -fx-font-weight: bold; }
+.facture__statut {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 10;
+    -fx-background-radius: 999;
+}
+.facture__statut--succes { -fx-background-color: -gy-succes-fond; -fx-text-fill: -gy-succes-texte; }
+.facture__statut--erreur { -fx-background-color: -gy-erreur-fond; -fx-text-fill: -gy-erreur-texte; }
+.facture__statut--alerte { -fx-background-color: -gy-alerte-fond; -fx-text-fill: -gy-alerte-texte; }
+.facture__statut--info { -fx-background-color: -gy-info-fond; -fx-text-fill: -gy-info-texte; }
+.facture__statut--neutre { -fx-background-color: -gy-surface-2; -fx-text-fill: -gy-texte-2; }
+.facture__total {
+    -fx-background-color: -gy-primaire-fond;
+    -fx-background-radius: 12;
+    -fx-padding: 16 18;
+}
+.facture__total-libelle { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.facture__total-valeur { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: -gy-primaire; }
+.facture__separateur { -fx-background-color: -gy-bordure; }
+.facture__footer { -fx-padding: 4 0 0 0; }
+.facture__merci { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.facture__note { -fx-font-size: 11px; -fx-text-fill: -gy-texte-3; }
+
+/* ----------------------- 7.3.1 Dialogues NATIFS ------------------------- */
+/* Les fenetres JavaFX (Dialog, Alert) restent parfois plus simples a ouvrir
+   qu'un Dialogue maison. Mais leur DialogPane garde alors le fond clair de
+   « modena » : au milieu d'une application sombre, c'est un trou blanc. On
+   lui rend la surface et les textes du theme. */
+
+.dialog-pane {
+    -fx-background-color: -gy-surface;
+    -fx-border-color: -gy-bordure;
+    -fx-border-width: 1;
+}
+.dialog-pane > .content.label,
+.dialog-pane .label {
+    -fx-text-fill: -gy-texte;
+}
+/* Bandeau de titre des Alert (information, erreur...) : meme surface, une
+   bordure basse pour le detacher du contenu. */
+.dialog-pane > .header-panel {
+    -fx-background-color: -gy-surface-2;
+    -fx-border-color: transparent transparent -gy-bordure transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.dialog-pane > .header-panel .label {
+    -fx-text-fill: -gy-texte;
+    -fx-font-size: 14px;
+}
+/* Barre d'actions : legerement creusee pour separer les boutons du contenu. */
+.dialog-pane > .button-bar > .container {
+    -fx-background-color: -gy-surface;
+    -fx-padding: 12 16;
+}
+
+
+/* ===================== 7.4 PANNEAU LATERAL ============================== */
+/* LOI N22 - LE PANNEAU LATERAL NE REMPLACE PAS LA PAGE, IL LA COMPLETE.
+   On garde le contexte derriere : l'utilisateur voit la liste ET le
+   detail sans avoir memorise ce qu'il regardait. C'est le pattern
+   "quick view", et c'est ce qui evite le cul-de-sac de navigation.        */
+
+.panneau-lateral-hote { -fx-background-color: transparent; }
+.panneau-lateral-voile { -fx-background-color: rgba(17, 24, 39, 0.25); }
+
+.panneau-lateral {
+    -fx-background-color: -gy-surface;
+    -fx-border-color: transparent transparent transparent -gy-bordure;
+    -fx-border-width: 0 0 0 1;
+    -fx-effect: dropshadow(gaussian, -gy-ombre-dialogue, 40, 0.10, -6, 0);
+}
+/* Le panneau prend le focus a l'ouverture (Echap le ferme) : la regle
+   globale ":focused" ne doit pas l'encadrer de bleu. */
+.panneau-lateral:focused { -fx-border-color: transparent transparent transparent -gy-bordure; -fx-border-width: 0 0 0 1; }
+.panneau-lateral__entete {
+    -fx-padding: 20 20 16 20;
+    -fx-border-color: transparent transparent -gy-bordure transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-alignment: CENTER_LEFT;
+}
+.panneau-lateral__categorie { -fx-font-size: 11px; -fx-text-fill: -gy-texte-3; -fx-padding: 0 0 4 0; }
+.panneau-lateral__titre { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.panneau-lateral__meta   { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+.panneau-lateral__corps   { -fx-padding: 20; -fx-background-color: transparent; }
+.panneau-lateral__pied {
+    -fx-padding: 16 20;
+    -fx-border-color: -gy-bordure transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-alignment: CENTER_RIGHT;
+}
+.panneau-lateral__retour { -fx-font-size: 12px; -fx-text-fill: -gy-primaire; -fx-cursor: hand; -fx-padding: 2 0; }
+.panneau-lateral__retour:hover { -fx-text-fill: -gy-primaire-survol; }
+
+/* Liste de personnes dans le panneau : le raccourci le plus utilise.     */
+.liste-personnes { -fx-background-color: transparent; -fx-spacing: 2; }
+.liste-personnes__titre {
+    -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: -gy-texte-3;
+    -fx-padding: 12 0 6 0;
+}
+
+/* ===================== 7.5 ZONE DE DANGER =============================== */
+/* Supprimer, desactiver, revoquer : ces actions se distinguent des autres
+   par leur POSITION et leur COULEUR, et elles sont toujours en bas, jamais
+   melangees aux actions ordinaires.                                          */
+
+.zone-danger {
+    -fx-background-color: -gy-erreur-fond;
+    -fx-border-color: -gy-erreur-bordure;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 20;
+    -fx-spacing: 10;
+}
+.zone-danger__titre { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -gy-erreur-800; }
+.zone-danger__texte { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+.zone-danger__actions { -fx-alignment: CENTER_RIGHT; }
+
+/* ===================== 7.6 INFOBULLES ET MENUS ========================== */
+/* Une infobulle complete une information, elle ne la remplace pas.         */
+
+.infobulle {
+    -fx-background-color: -gy-texte;
+    -fx-text-fill: -gy-texte-inverse;
+    -fx-font-size: 11px;
+    -fx-background-radius: 6;
+    -fx-padding: 6 10;
+    -fx-effect: dropshadow(gaussian, -gy-ombre-flottante, 16, 0.08, 0, 4);
+}
+
+/* ===================== 7.6b MENUS DEROULANTS (charte globale) ============= */
+/* Tout ContextMenu recoit la charte, pas seulement celui marque
+   "menu-contexte" : le popup du MenuButton de profil ne porte que la
+   classe par defaut et restait sinon au look Modena (accent bleu,
+   libelles incoherents avec la charte doree). Ces regles viennent
+   AVANT la section menu-contexte, qui reste plus riche et s'applique
+   en priorite sur son menu a elle.                                          */
+.context-menu {
+    -fx-background-color: -gy-surface;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-padding: 6;
+    -fx-effect: dropshadow(gaussian, -gy-ombre-flottante, 20, 0.10, 0, 6);
+}
+.context-menu .menu-item {
+    -fx-text-fill: -gy-texte;
+    -fx-font-size: 13px;
+    -fx-padding: 8 12;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-width: 0;
+}
+.context-menu .menu-item > .label { -fx-text-fill: -gy-texte; }
+.context-menu .menu-item:hover,
+.context-menu .menu-item:focused { -fx-background-color: -gy-surface-2; -fx-border-width: 0; }
+.context-menu .menu-item:hover > .label,
+.context-menu .menu-item:focused > .label { -fx-text-fill: -gy-texte; }
+.context-menu .menu-item:disabled > .label { -fx-text-fill: -gy-texte-desactive; }
+.context-menu .separator-menu-item { -fx-background-color: -gy-bordure-legere; }
+.context-menu .menu-item.menu-item--danger > .label { -fx-text-fill: -gy-erreur-texte; }
+.context-menu .menu-item.menu-item--danger .ikonli-font-icon { -fx-icon-color: -gy-erreur-600; }
+.context-menu .menu-item.menu-item--danger:hover,
+.context-menu .menu-item.menu-item--danger:focused { -fx-background-color: -gy-erreur-fond; }
+/* Rangée autonome : tout MenuItem marqué danger porte sa couleur même
+   hors des deux menus posés ci-dessus. */
+.menu-item--danger > .label { -fx-text-fill: -gy-erreur-texte; }
+
+/* ===================== 7.6c MENU D'ACTIONS DE LIGNE ====================== */
+.menu-contexte {
+    -fx-background-color: -gy-surface;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-effect: dropshadow(gaussian, -gy-ombre-flottante, 20, 0.10, 0, 4);
+}
+.menu-contexte .menu-item { -fx-text-fill: -gy-texte; -fx-font-size: 13px; -fx-padding: 8 12; -fx-background-insets: 0; }
+.menu-contexte .menu-item:hover { -fx-background-color: -gy-surface-2; }
+.menu-contexte .menu-item:disabled { -fx-text-fill: -gy-texte-desactive; }
+.menu-contexte .separator-menu-item { -fx-background-color: -gy-bordure-legere; }
+.menu-contexte { -fx-padding: 4; }
+.menu-contexte .menu-item { -fx-background-radius: 6; }
+.menu-contexte .menu-item:focused { -fx-background-color: -gy-surface-2; -fx-border-width: 0; }
+.menu-contexte .menu-item .label { -fx-text-fill: -gy-texte; -fx-font-size: 13px; }
+.menu-contexte__icone { -fx-icon-size: 13; -fx-icon-color: -gy-texte-3; }
+.menu-contexte .menu-item.menu-item--danger .label { -fx-text-fill: -gy-erreur-texte; }
+.menu-contexte .menu-item.menu-item--danger .menu-contexte__icone { -fx-icon-color: -gy-erreur-600; }
+.menu-contexte .menu-item.menu-item--danger:focused { -fx-background-color: -gy-erreur-fond; }
+
+/* ===================== 7.7 ICONES DE TOAST =============================== */
+/* Le toast reste neutre (fond sombre) : seule l'icone porte le ton. Un
+   aplat vert plein pour chaque succes serait un feu d'artifice.            */
+
+.toast__icone { -fx-icon-size: 15; }
+.toast__icone--succes { -fx-icon-color: -gy-succes-200; }
+.toast__icone--erreur { -fx-icon-color: -gy-erreur-200; }
+.toast__icone--info   { -fx-icon-color: -gy-primaire-200; }
+
+/* ===================== 7.8 PANNEAUX DE LA COQUILLE ====================== */
+/* Notifications et menu de profil : calques ancres sous l'en-tete.        */
+
+.panneau-notifications { -fx-pref-width: 380; -fx-max-width: 380; -fx-padding: 0; -fx-spacing: 0; }
+.panneau-notifications__entete {
+    -fx-padding: 14 16 12 16;
+    -fx-alignment: CENTER_LEFT;
+    -fx-border-color: transparent transparent -gy-bordure-legere transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.panneau-notifications__titre { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.panneau-notifications__compte { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+.panneau-notifications__liste { -fx-spacing: 0; }
+.panneau-notifications__pied {
+    -fx-padding: 10 16;
+    -fx-alignment: CENTER_LEFT;
+    -fx-border-color: -gy-bordure-legere transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+.panneau-notifications__vide { -fx-padding: 24 16; -fx-spacing: 6; -fx-alignment: CENTER; }
+
+.notification {
+    -fx-padding: 12 16;
+    -fx-spacing: 12;
+    -fx-alignment: TOP_LEFT;
+    -fx-cursor: hand;
+    -fx-border-color: transparent transparent -gy-bordure-legere transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.notification:hover { -fx-background-color: -gy-surface-2; }
+.notification:focused { -fx-background-color: -gy-surface-2; -fx-border-color: transparent transparent -gy-bordure-legere transparent; -fx-border-width: 0 0 1 0; }
+.notification__pastille {
+    -fx-min-width: 8; -fx-min-height: 8; -fx-max-width: 8; -fx-max-height: 8;
+    -fx-background-radius: 999;
+    -fx-background-color: -gy-alerte-500;
+    -fx-translate-y: 6;
+}
+.notification__pastille--erreur { -fx-background-color: -gy-erreur-600; }
+.notification__titre { -fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: -gy-texte; }
+.notification__texte { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+.notification__heure { -fx-font-size: 11px; -fx-text-fill: -gy-texte-3; }
+
+.menu-profil { -fx-pref-width: 260; -fx-padding: 6; -fx-spacing: 2; }
+.menu-profil__identite {
+    -fx-padding: 10 10 12 10;
+    -fx-spacing: 12;
+    -fx-alignment: CENTER_LEFT;
+    -fx-border-color: transparent transparent -gy-bordure-legere transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.menu-profil__nom { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.menu-profil__role { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+.menu-profil__element {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-padding: 9 10;
+    -fx-alignment: CENTER_LEFT;
+    -fx-graphic-text-gap: 10;
+    -fx-font-size: 13px;
+    -fx-text-fill: -gy-texte;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+.menu-profil__element .ikonli-font-icon { -fx-icon-size: 14; -fx-icon-color: -gy-texte-3; }
+.menu-profil__element:hover,
+.menu-profil__element:focused { -fx-background-color: -gy-surface-2; -fx-border-width: 0; }
+.menu-profil__element--danger { -fx-text-fill: -gy-erreur-texte; }
+.menu-profil__element--danger .ikonli-font-icon { -fx-icon-color: -gy-erreur-600; }
+.menu-profil__element--danger:hover,
+.menu-profil__element--danger:focused { -fx-background-color: -gy-erreur-fond; }
+.menu-profil__separateur { -fx-background-color: -gy-bordure-legere; -fx-pref-height: 1; -fx-max-height: 1; -fx-padding: 0; }
+
+/* Bouton declencheur du menu deroulant pose dans l'en-tete du tableau
+   de bord admin : discret, avec l'avatar de son nom Charges a l'ecran. */
+.menu-profil__bouton {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gy-texte;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+.menu-profil__bouton > .arrow-button { -fx-opacity: 0; -fx-min-width: 0; -fx-pref-width: 0; -fx-padding: 0; }
+.menu-profil__bouton:hover,
+.menu-profil__bouton:showing,
+.menu-profil__bouton:focused { -fx-background-color: -gy-surface-2; }
+.menu-profil__bouton:focused { -fx-border-color: -gy-focus; -fx-border-width: 2; }
+.menu-profil__bouton .menu-item-arrow { -fx-opacity: 0; }
+.menu-profil__bouton-icone { -fx-icon-size: 14; -fx-icon-color: -gy-texte-2; }

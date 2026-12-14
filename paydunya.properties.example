@@ -1,0 +1,31 @@
+# ---------------------------------------------------------------------------
+# Configuration PayDunya - exemple a copier en "paydunya.properties"
+#
+#   Copy-Item paydunya.properties.example paydunya.properties
+#
+# Le fichier "paydunya.properties" est ignore par Git : ne versionnez jamais
+# les vraies cles. Vous pouvez aussi utiliser des variables d'environnement
+# (PAYDUNYA_MASTER_KEY, PAYDUNYA_PRIVATE_KEY, PAYDUNYA_TOKEN, PAYDUNYA_MODE).
+#
+# Guide complet : docs/paydunya.md
+# ---------------------------------------------------------------------------
+
+# Cles de l'application, onglet "Integration API" du compte PayDunya Business.
+paydunya.masterKey=
+paydunya.privateKey=
+paydunya.token=
+
+# "test" (sandbox) ou "live" (production). Test par defaut.
+paydunya.mode=test
+
+# Nom affiche sur la page de paiement.
+paydunya.storeName=GymFit
+
+# URLs facultatives de retour. PayDunya ajoute ?token=... au return_url.
+# Laissez vide si l'application n'expose pas de serveur public.
+paydunya.returnUrl=
+paydunya.cancelUrl=
+paydunya.callbackUrl=
+
+# Ne pas modifier en usage normal : surcharge technique pour les tests.
+# paydunya.baseUrl=https://app.paydunya.com/sandbox-api/v1

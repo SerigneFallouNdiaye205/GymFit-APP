@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ScrollPane?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sallesport.controller.SuiviCoachController"
+            fitToWidth="true"
+            styleClass="defilement-transparent">
+    <VBox spacing="20" styleClass="coquille-contenu">
+        <padding>
+            <Insets top="24" right="16" bottom="24" left="16"/>
+        </padding>
+
+        <VBox spacing="4">
+            <Label text="Suivi sportif des membres" styleClass="t-section"/>
+            <Label text="Programmes, objectifs et performances des membres qui vous sont affectés."
+                   wrapText="true" styleClass="t-petit"/>
+        </VBox>
+
+        <VBox spacing="12" styleClass="carte">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <FontIcon iconLiteral="fa-users" styleClass="carte__sous-icone"/>
+                <Label text="Membre suivi" styleClass="carte__titre"/>
+            </HBox>
+            <ComboBox fx:id="membreSelection" promptText="Choisir un membre affecté"
+                      styleClass="champ"
+                      maxWidth="520"/>
+            <Label fx:id="messageMembres" text="Sélectionnez un membre pour consulter son dossier."
+                   wrapText="true" styleClass="t-petit"/>
+            <Label fx:id="resumeMembre" wrapText="true" styleClass="t-corps"/>
+        </VBox>
+
+        <VBox spacing="10" styleClass="carte">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <FontIcon iconLiteral="fa-check-circle" styleClass="carte__sous-icone"/>
+                <Label text="Mesures à valider" styleClass="carte__titre"/>
+            </HBox>
+            <Label fx:id="messageValidation" wrapText="true" styleClass="t-petit"/>
+            <VBox fx:id="fileValidation" spacing="8"/>
+        </VBox>
+
+        <VBox spacing="10" styleClass="carte">
+            <Label text="Propositions d’objectifs du membre" styleClass="carte__titre"/>
+            <Label text="Examinez sa demande et formalisez avec lui une cible réaliste et mesurable."
+                   wrapText="true" styleClass="t-petit"/>
+            <VBox fx:id="propositionsObjectifs" spacing="8"/>
+        </VBox>
+
+        <VBox spacing="12" styleClass="carte">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <FontIcon iconLiteral="fa-list" styleClass="carte__sous-icone"/>
+                <Label text="Créer ou publier un programme" styleClass="carte__titre"/>
+            </HBox>
+            <TextField fx:id="titreProgramme" promptText="Titre du programme" styleClass="champ"/>
+            <TextArea fx:id="descriptionProgramme" promptText="Description (facultative)"
+                      prefRowCount="2" wrapText="true" styleClass="champ"/>
+            <Label text="Construire les entraînements de cette version" styleClass="carte__sous"/>
+            <TextField fx:id="titreEntrainement" promptText="Nom de l’entraînement (ex. Haut du corps A)"
+                       styleClass="champ"/>
+            <Label text="Ajouter les exercices de cet entraînement" styleClass="t-petit"/>
+            <HBox spacing="8">
+                <TextField fx:id="nomExercice" promptText="Exercice" styleClass="champ" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="codeMetrique" promptText="Métrique (ex. repetitions)"
+                           styleClass="champ" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="uniteMetrique" promptText="Unité (ex. répétitions)"
+                           styleClass="champ" HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <TextArea fx:id="consigneExercice" promptText="Consigne (facultative)"
+                      prefRowCount="2" wrapText="true" styleClass="champ"/>
+            <HBox spacing="8">
+                <TextField fx:id="series" promptText="Séries" styleClass="champ"/>
+                <TextField fx:id="repetitions" promptText="Répétitions" styleClass="champ"/>
+                <TextField fx:id="charge" promptText="Charge" styleClass="champ"/>
+                <TextField fx:id="uniteCharge" promptText="Unité de charge" styleClass="champ"/>
+                <TextField fx:id="repos" promptText="Repos (secondes)" styleClass="champ"/>
+            </HBox>
+            <Button text="Ajouter cette prescription" onAction="#onAjouterPrescription"
+                    styleClass="btn, btn--secondaire"/>
+            <Button text="Terminer cet entraînement" onAction="#onAjouterEntrainement"
+                    styleClass="btn, btn--secondaire"/>
+            <VBox fx:id="listePrescriptions" spacing="4"/>
+            <HBox spacing="8">
+                <Button text="Créer le programme" onAction="#onCreerProgramme"
+                        styleClass="btn, btn--secondaire"/>
+                <Button text="Publier une version" onAction="#onPublierProgramme"
+                        styleClass="btn, btn--primaire"/>
+            </HBox>
+            <Label fx:id="etatProgramme" wrapText="true" styleClass="t-petit"/>
+        </VBox>
+
+        <VBox spacing="12" styleClass="carte">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <FontIcon iconLiteral="fa-check-circle" styleClass="carte__sous-icone"/>
+                <Label text="Définir un objectif mesurable" styleClass="carte__titre"/>
+            </HBox>
+            <TextField fx:id="titreObjectif" promptText="Titre de l'objectif" styleClass="champ"/>
+            <TextArea fx:id="descriptionObjectif" promptText="Description (facultative)"
+                      prefRowCount="2" wrapText="true" styleClass="champ"/>
+            <ComboBox fx:id="programmeObjectif" promptText="Programme publié à associer"
+                      styleClass="champ" maxWidth="650"/>
+            <Label fx:id="messageProgrammeObjectif" wrapText="true" styleClass="t-petit"/>
+            <HBox spacing="8">
+                <ComboBox fx:id="directionObjectif" promptText="Direction" styleClass="champ"/>
+                <TextField fx:id="codeObjectif" promptText="Code métrique du programme" styleClass="champ"/>
+                <TextField fx:id="uniteObjectif" promptText="Unité" styleClass="champ"/>
+                <TextField fx:id="cibleObjectif" promptText="Valeur cible" styleClass="champ"/>
+            </HBox>
+            <HBox spacing="8">
+                <DatePicker fx:id="debutObjectif" promptText="Début" styleClass="champ"/>
+                <DatePicker fx:id="echeanceObjectif" promptText="Échéance" styleClass="champ"/>
+                <Button text="Créer l'objectif" onAction="#onCreerObjectif"
+                        styleClass="btn, btn--primaire"/>
+            </HBox>
+        </VBox>
+
+        <VBox spacing="12" styleClass="carte">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <FontIcon iconLiteral="fa-line-chart" styleClass="carte__sous-icone"/>
+                <Label text="Enregistrer une performance" styleClass="carte__titre"/>
+            </HBox>
+            <ComboBox fx:id="exerciceTermine" promptText="Exercice d'une séance terminée"
+                      styleClass="champ" maxWidth="650"/>
+            <HBox spacing="8">
+                <TextField fx:id="metriquePerformance" promptText="Métrique prescrite"
+                           styleClass="champ" editable="false" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="unitePerformance" promptText="Unité"
+                           styleClass="champ" editable="false" HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <HBox spacing="8">
+                <ComboBox fx:id="typeValeurPerformance" promptText="Type de valeur" styleClass="champ"/>
+                <TextField fx:id="valeurPerformance" promptText="Valeur numérique" styleClass="champ"/>
+                <ComboBox fx:id="valeurBinairePerformance" promptText="Résultat" styleClass="champ"/>
+                <Button text="Enregistrer" onAction="#onEnregistrerPerformance"
+                        styleClass="btn, btn--primaire"/>
+            </HBox>
+            <Label fx:id="messagePerformance" wrapText="true" styleClass="t-petit"/>
+        </VBox>
+    </VBox>
+</ScrollPane>

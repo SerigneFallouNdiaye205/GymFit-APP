@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import com.sallesport.ui.data.BarrePagination?>
+<?import com.sallesport.ui.data.BoutonRetour?>
+<?import com.sallesport.ui.form.ChampRecherche?>
+
+
+<VBox styleClass="page"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.sallesport.controller.GestionAbonnementsController">
+
+    <VBox styleClass="page__corps, page__corps--membres" VBox.vgrow="ALWAYS">
+
+        <HBox styleClass="entete-page">
+            <com.sallesport.ui.data.BoutonRetour fx:id="boutonRetour"/>
+            <VBox spacing="4">
+                <Label text="Gestion des abonnements" styleClass="entete-page__titre"/>
+                <Label text="Gérez tous les abonnements de votre salle de sport."
+                       styleClass="entete-page__description"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="boutonAjouter" text="Nouvel abonnement" onAction="#onNouvelAbonnement"
+                    styleClass="btn, btn--primaire, btn--icone-avant">
+                <graphic>
+                    <FontIcon iconLiteral="fa-plus" styleClass="btn__icone"/>
+                </graphic>
+            </Button>
+        </HBox>
+
+        <!-- ============ 3 INDICATEURS ============ -->
+        <GridPane hgap="16" styleClass="statistiques-adherents, page-indicateurs">
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33"/>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33"/>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.34"/>
+            </columnConstraints>
+
+            <HBox alignment="CENTER_LEFT" spacing="6" styleClass="carte-stat, carte-stat--membre" GridPane.columnIndex="0">
+                <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--membre">
+                    <FontIcon iconLiteral="fa-id-card" styleClass="carte-stat__icone"/>
+                </StackPane>
+                <VBox minWidth="0" spacing="6" HBox.hgrow="ALWAYS" styleClass="carte-stat__contenu">
+                    <Label styleClass="carte-stat__label" text="Abonnements" wrapText="true"/>
+                    <HBox alignment="BOTTOM_LEFT" spacing="6" styleClass="carte-stat__ligne-valeur">
+                        <Label fx:id="kpiTotal" styleClass="carte-stat__valeur" text="—"/>
+                        <Label fx:id="kpiTotalMeta" styleClass="carte-stat__meta" text="tous les abonnements"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="6" styleClass="carte-stat, carte-stat--membre" GridPane.columnIndex="1">
+                <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--membre, carte-stat__icone-fond--succes">
+                    <FontIcon iconLiteral="fa-check-circle"
+                              styleClass="carte-stat__icone, carte-stat__icone--succes"/>
+                </StackPane>
+                <VBox minWidth="0" spacing="6" HBox.hgrow="ALWAYS" styleClass="carte-stat__contenu">
+                    <Label styleClass="carte-stat__label" text="Actifs" wrapText="true"/>
+                    <HBox alignment="BOTTOM_LEFT" spacing="6" styleClass="carte-stat__ligne-valeur">
+                        <Label fx:id="kpiActifs" styleClass="carte-stat__valeur" text="—"/>
+                        <Label fx:id="kpiActifsMeta" styleClass="carte-stat__meta" text="abonnements en cours"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="6" styleClass="carte-stat, carte-stat--membre" GridPane.columnIndex="2">
+                <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--membre, carte-stat__icone-fond--alerte">
+                    <FontIcon iconLiteral="fa-exclamation-triangle"
+                              styleClass="carte-stat__icone, carte-stat__icone--alerte"/>
+                </StackPane>
+                <VBox minWidth="0" spacing="6" HBox.hgrow="ALWAYS" styleClass="carte-stat__contenu">
+                    <Label styleClass="carte-stat__label" text="À renouveler" wrapText="true"/>
+                    <HBox alignment="BOTTOM_LEFT" spacing="6" styleClass="carte-stat__ligne-valeur">
+                        <Label fx:id="kpiRenouveler" styleClass="carte-stat__valeur" text="—"/>
+                        <Label fx:id="kpiRenouvelerMeta" styleClass="carte-stat__meta" text="expirés ou sous 7 jours"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+        </GridPane>
+
+        <VBox styleClass="carte-tableau" VBox.vgrow="ALWAYS">
+
+            <FlowPane styleClass="barre-outils, barre-outils--membres">
+                <ChampRecherche fx:id="recherche" styleClass="barre-outils__recherche"
+                                promptText="Rechercher par nom, matricule ou formule…"/>
+                <ComboBox fx:id="filtreStatut" styleClass="champ, champ--filtre, barre-outils__filtre"/>
+                <Button fx:id="boutonImprimer" text="Imprimer" onAction="#onImprimer"
+                        styleClass="btn, btn--secondaire, btn--sm, btn--icone-avant, barre-outils__btn">
+                    <graphic><FontIcon iconLiteral="fa-print" styleClass="btn__icone"/></graphic>
+                </Button>
+                <Button fx:id="boutonExportPdf" text="PDF" onAction="#onExportPdf"
+                        styleClass="btn, btn--secondaire, btn--sm, btn--icone-avant, barre-outils__btn">
+                    <graphic><FontIcon iconLiteral="fa-file-pdf-o" styleClass="btn__icone"/></graphic>
+                </Button>
+                <Button fx:id="boutonExportExcel" text="Excel" onAction="#onExportExcel"
+                        styleClass="btn, btn--secondaire, btn--sm, btn--icone-avant, barre-outils__btn">
+                    <graphic><FontIcon iconLiteral="fa-file-excel-o" styleClass="btn__icone"/></graphic>
+                </Button>
+            </FlowPane>
+
+            <HBox styleClass="barre-titre-tableau">
+                <Label text="Liste des abonnements" styleClass="entete-section__titre"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="labelCompte" text="Chargement…"
+                       styleClass="barre-outils__compte"/>
+            </HBox>
+
+            <StackPane fx:id="zoneTableau" styleClass="zone-tableau" VBox.vgrow="ALWAYS">
+                <TableView fx:id="tableAbonnements" styleClass="table, table--confort, table--cliquable">
+                    <columns>
+                        <TableColumn fx:id="colAdherent" text="ADHÉRENT" prefWidth="250"/>
+                        <TableColumn fx:id="colFormule" text="FORMULE" prefWidth="140"/>
+                        <TableColumn fx:id="colMontant" text="MONTANT" prefWidth="140"/>
+                        <TableColumn fx:id="colDebut" text="DÉBUT" prefWidth="110"/>
+                        <TableColumn fx:id="colFin" text="FIN" prefWidth="110"/>
+                        <TableColumn fx:id="colDureeRestante" text="DURÉE RESTANTE" prefWidth="180"/>
+                        <TableColumn fx:id="colStatut" text="STATUT" prefWidth="110"/>
+                        <TableColumn fx:id="colActions" text="" prefWidth="64" minWidth="64" maxWidth="64"
+                                     sortable="false" resizable="false" reorderable="false"/>
+                    </columns>
+                </TableView>
+            </StackPane>
+
+            <BarrePagination fx:id="pagination"/>
+        </VBox>
+
+    </VBox>
+</VBox>

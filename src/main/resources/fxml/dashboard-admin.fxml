@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.AreaChart?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<!--
+    Tableau de bord administrateur : CONTENU SEUL.
+    La coquille fournit la barre latérale, l'en-tête et le pied de page.
+    Le style vient de ThemeManager, jamais d'une déclaration stylesheets
+    dans ce fichier.
+-->
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sallesport.controller.DashboardAdminController"
+            fitToWidth="true"
+            id="tableauDeBord"
+            styleClass="defilement-transparent">
+
+    <VBox spacing="12" styleClass="coquille-contenu">
+
+        <padding>
+            <Insets top="16" right="16" bottom="16" left="16"/>
+        </padding>
+
+        <!-- ================= EN-TÊTE ================= -->
+        <HBox alignment="CENTER_LEFT" id="enteteTableauDeBord"
+              maxHeight="72" spacing="12" styleClass="carte--accueil">
+
+            <StackPane fx:id="marqueLogo" maxHeight="46" maxWidth="46"
+                       minHeight="46" minWidth="46"
+                       styleClass="tableau-bord__marque">
+                <FontIcon iconLiteral="fa-heartbeat"
+                          styleClass="tableau-bord__logo"/>
+            </StackPane>
+
+            <VBox HBox.hgrow="ALWAYS" minWidth="0" spacing="2">
+                <Label text="Espace administrateur"
+                       styleClass="tableau-bord__titre"/>
+                <Label text="Pilotez l'activité de votre salle : adhérents, séances, coachs et revenus."
+                       wrapText="false" styleClass="tableau-bord__sous-titre"/>
+            </VBox>
+
+            <FlowPane alignment="CENTER_RIGHT" hgap="8" prefWrapLength="440"
+                      styleClass="tableau-bord__actions" vgap="8">
+                <Button onAction="#onVoirUtilisateurs"
+                        styleClass="bouton-contour, btn--icone-avant"
+                        text="Utilisateurs">
+                    <graphic>
+                        <FontIcon iconLiteral="fa-users" styleClass="btn__icone"/>
+                    </graphic>
+                </Button>
+                <Button onAction="#onGererComptes"
+                        styleClass="bouton-principal, btn--icone-avant"
+                        text="Comptes">
+                    <graphic>
+                        <FontIcon iconLiteral="fa-user-plus" styleClass="btn__icone"/>
+                    </graphic>
+                </Button>
+                <Button onAction="#onOuvrirParametres"
+                        styleClass="bouton-contour, btn--icone-avant"
+                        text="Paramètres">
+                    <graphic>
+                        <FontIcon iconLiteral="fa-cogs" styleClass="btn__icone"/>
+                    </graphic>
+                </Button>
+            </FlowPane>
+
+        </HBox>
+
+        <!-- ================= QUATRE INDICATEURS ================= -->
+        <GridPane fx:id="grilleIndicateurs" hgap="12" vgap="12"
+                  styleClass="tableau-bord__indicateurs, page-indicateurs"/>
+
+        <!-- ================= GRAPHIQUES ================= -->
+        <GridPane fx:id="grilleGraphiques" hgap="12" vgap="12"
+                  styleClass="tableau-bord__graphiques">
+
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="58"/>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="42"/>
+            </columnConstraints>
+
+            <!-- Évolution des adhérents -->
+            <VBox fx:id="carteEvolution" minHeight="260" prefHeight="280"
+                  spacing="10" styleClass="tableau-bord__carte"
+                  GridPane.columnIndex="0" GridPane.rowIndex="0">
+
+                <HBox alignment="CENTER_LEFT" spacing="8"
+                      styleClass="tableau-bord__carte-entete">
+                    <Label maxWidth="Infinity" text="Évolution des adhérents"
+                           styleClass="tableau-bord__carte-titre"
+                           HBox.hgrow="ALWAYS"/>
+                    <Label text="6 derniers mois"
+                           styleClass="tableau-bord__carte-sous"/>
+                </HBox>
+
+                <AreaChart fx:id="graphiqueEvolution" animated="false"
+                           createSymbols="true" legendVisible="false"
+                           horizontalGridLinesVisible="true"
+                           verticalGridLinesVisible="false"
+                           alternativeColumnFillVisible="false"
+                           alternativeRowFillVisible="false"
+                           styleClass="graphique, tableau-bord__area"
+                           VBox.vgrow="ALWAYS">
+                    <xAxis>
+                        <CategoryAxis side="BOTTOM"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis fx:id="axeYEvolution" autoRanging="false"
+                                    forceZeroInRange="true" lowerBound="0"
+                                    minorTickCount="0" side="LEFT"
+                                    tickUnit="5" upperBound="20"/>
+                    </yAxis>
+                </AreaChart>
+
+            </VBox>
+
+            <!-- Séances du jour -->
+            <VBox fx:id="carteSeances" minHeight="260" prefHeight="280"
+                  spacing="10" styleClass="tableau-bord__carte"
+                  GridPane.columnIndex="1" GridPane.rowIndex="0">
+
+                <HBox alignment="CENTER_LEFT" spacing="8"
+                      styleClass="tableau-bord__carte-entete">
+                    <Label maxWidth="Infinity" text="Séances du jour"
+                           styleClass="tableau-bord__carte-titre"
+                           HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="dateSeances" text="—"
+                           styleClass="tableau-bord__carte-sous"/>
+                </HBox>
+
+                <VBox fx:id="conteneurSeances" spacing="8"
+                      styleClass="tableau-bord__liste-seances"
+                      VBox.vgrow="ALWAYS"/>
+
+            </VBox>
+
+        </GridPane>
+
+        <!-- ================= ABONNEMENTS ET ALERTES ================= -->
+        <GridPane fx:id="grilleAbonnements" hgap="12" vgap="12"
+                  styleClass="tableau-bord__grille-secondaire">
+
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.34"/>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33"/>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33"/>
+            </columnConstraints>
+
+            <!-- Répartition des abonnements -->
+            <VBox minHeight="300" spacing="10" styleClass="tableau-bord__carte"
+                  GridPane.columnIndex="0" GridPane.rowIndex="0">
+
+                <HBox alignment="CENTER_LEFT" spacing="8"
+                      styleClass="tableau-bord__carte-entete">
+                    <Label maxWidth="Infinity" text="Répartition des abonnements"
+                           styleClass="tableau-bord__carte-titre"
+                           HBox.hgrow="ALWAYS"/>
+                    <FontIcon iconLiteral="fa-id-card"
+                              styleClass="tableau-bord__carte-icone"/>
+                </HBox>
+
+                <StackPane minHeight="150" prefHeight="150"
+                           styleClass="tableau-bord__camembert">
+                    <PieChart fx:id="graphiqueAbonnements" labelsVisible="false"
+                              legendVisible="false" prefHeight="150" prefWidth="150"
+                              styleClass="graphique, tableau-bord__pie"/>
+                    <VBox alignment="CENTER" mouseTransparent="true" spacing="0">
+                        <Label fx:id="totalAbonnements" text="—"
+                               styleClass="tableau-bord__total"/>
+                        <Label text="abonnements"
+                               styleClass="tableau-bord__total-legende"/>
+                    </VBox>
+                </StackPane>
+
+                <VBox fx:id="legendeAbonnements" spacing="6"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <Label fx:id="resumeAbonnements" text="—" wrapText="true"
+                       styleClass="tableau-bord__resume"/>
+                <Button maxWidth="Infinity" onAction="#onVoirDetailsAbonnements"
+                        styleClass="bouton-contour" text="Voir les abonnements"/>
+            </VBox>
+
+            <!-- Abonnements à renouveler -->
+            <VBox minHeight="300" spacing="10" styleClass="tableau-bord__carte"
+                  GridPane.columnIndex="1" GridPane.rowIndex="0">
+
+                <HBox alignment="CENTER_LEFT" spacing="8"
+                      styleClass="tableau-bord__carte-entete">
+                    <Label maxWidth="Infinity" text="Abonnements à renouveler"
+                           wrapText="true" styleClass="tableau-bord__carte-titre"
+                           HBox.hgrow="ALWAYS"/>
+                    <Button onAction="#onVoirDetailsAbonnements"
+                            styleClass="lien" text="Voir tout"/>
+                </HBox>
+
+                <VBox fx:id="listeAbonnementsExpirants" spacing="4"
+                      VBox.vgrow="ALWAYS"/>
+            </VBox>
+
+            <!-- Notifications -->
+            <VBox minHeight="300" spacing="10" styleClass="tableau-bord__carte"
+                  GridPane.columnIndex="2" GridPane.rowIndex="0">
+
+                <HBox alignment="CENTER_LEFT" spacing="8"
+                      styleClass="tableau-bord__carte-entete">
+                    <Label maxWidth="Infinity" text="Notifications"
+                           styleClass="tableau-bord__carte-titre"
+                           HBox.hgrow="ALWAYS"/>
+                    <Button onAction="#onVoirToutesNotifications"
+                            styleClass="lien" text="Voir tout"/>
+                </HBox>
+
+                <VBox fx:id="listeNotifications" spacing="4"
+                      VBox.vgrow="ALWAYS"/>
+            </VBox>
+
+        </GridPane>
+
+        <!-- ================= REVENUS ET PAIEMENTS ================= -->
+        <GridPane fx:id="grillePaiements" hgap="12" vgap="12"
+                  styleClass="tableau-bord__grille-secondaire">
+
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.34"/>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33"/>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33"/>
+            </columnConstraints>
+
+            <!-- Revenus du mois -->
+            <VBox minHeight="300" spacing="10" styleClass="tableau-bord__carte"
+                  GridPane.columnIndex="0" GridPane.rowIndex="0">
+
+                <HBox alignment="CENTER_LEFT" spacing="8"
+                      styleClass="tableau-bord__carte-entete">
+                    <Label maxWidth="Infinity" text="Revenus du mois"
+                           styleClass="tableau-bord__carte-titre"
+                           HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="revenusMoisTotal" text="—"
+                           styleClass="tableau-bord__carte-sous"/>
+                </HBox>
+
+                <BarChart fx:id="graphiqueRevenusMois" animated="false"
+                          barGap="6" categoryGap="18" legendVisible="false"
+                          styleClass="graphique, tableau-bord__bar"
+                          VBox.vgrow="ALWAYS">
+                    <xAxis>
+                        <CategoryAxis side="BOTTOM"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis autoRanging="true" side="LEFT"/>
+                    </yAxis>
+                </BarChart>
+            </VBox>
+
+            <!-- Moyens de paiement -->
+            <VBox minHeight="300" spacing="10" styleClass="tableau-bord__carte"
+                  GridPane.columnIndex="1" GridPane.rowIndex="0">
+
+                <HBox alignment="CENTER_LEFT" spacing="8"
+                      styleClass="tableau-bord__carte-entete">
+                    <Label maxWidth="Infinity" text="Moyens de paiement"
+                           styleClass="tableau-bord__carte-titre"
+                           HBox.hgrow="ALWAYS"/>
+                    <FontIcon iconLiteral="fa-credit-card"
+                              styleClass="tableau-bord__carte-icone"/>
+                </HBox>
+
+                <VBox fx:id="legendeRevenusModes" spacing="6"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <Label fx:id="resumeRevenusModes" text="—" wrapText="true"
+                       styleClass="tableau-bord__resume"/>
+                <Button maxWidth="Infinity" onAction="#onVoirDetailsPaiements"
+                        styleClass="bouton-contour" text="Voir les paiements"/>
+            </VBox>
+
+            <!-- Derniers paiements -->
+            <VBox minHeight="300" spacing="10" styleClass="tableau-bord__carte"
+                  GridPane.columnIndex="2" GridPane.rowIndex="0">
+
+                <HBox alignment="CENTER_LEFT" spacing="8"
+                      styleClass="tableau-bord__carte-entete">
+                    <Label maxWidth="Infinity" text="Derniers paiements"
+                           styleClass="tableau-bord__carte-titre"
+                           HBox.hgrow="ALWAYS"/>
+                    <Button onAction="#onVoirDetailsPaiements"
+                            styleClass="lien" text="Voir tout"/>
+                </HBox>
+
+                <VBox fx:id="listeDerniersPaiements" spacing="4"
+                      VBox.vgrow="ALWAYS"/>
+            </VBox>
+
+        </GridPane>
+
+        <!-- ================= DERNIERS ADHÉRENTS ================= -->
+        <VBox prefHeight="330" spacing="0" styleClass="carte-tableau">
+
+            <HBox maxWidth="Infinity" spacing="12" styleClass="barre-outils">
+                <Label maxWidth="Infinity" text="Derniers adhérents"
+                       styleClass="carte__titre"/>
+                <Label fx:id="sousTitreAdherentsRecents" text=""
+                       styleClass="barre-outils__compte"/>
+                <Button onAction="#onAjouterMembre"
+                        styleClass="btn, btn--primaire, btn--sm, btn--icone-avant"
+                        text="Ajouter un adhérent">
+                    <graphic>
+                        <FontIcon iconLiteral="fa-plus" styleClass="btn__icone"/>
+                    </graphic>
+                </Button>
+                <Button onAction="#onVoirTousAdherents"
+                        styleClass="btn, btn--secondaire, btn--sm, btn--icone-avant"
+                        text="Gérer les adhérents">
+                    <graphic>
+                        <FontIcon iconLiteral="fa-arrow-right" styleClass="btn__icone"/>
+                    </graphic>
+                </Button>
+            </HBox>
+
+            <StackPane styleClass="zone-tableau" VBox.vgrow="ALWAYS">
+                <TableView fx:id="tableAdherentsRecents" styleClass="table, table--confort">
+                    <columns>
+                        <TableColumn fx:id="colRecentIdentite" prefWidth="280"
+                                     text="ADHÉRENT"/>
+                        <TableColumn fx:id="colRecentContact" prefWidth="240"
+                                     sortable="false" text="CONTACT"/>
+                        <TableColumn fx:id="colRecentAbonnement" prefWidth="200"
+                                     text="ABONNEMENT"/>
+                        <TableColumn fx:id="colRecentInscription" prefWidth="130"
+                                     text="INSCRIT LE"/>
+                        <TableColumn fx:id="colRecentStatut" prefWidth="110"
+                                     text="STATUT"/>
+                    </columns>
+                </TableView>
+            </StackPane>
+
+        </VBox>
+
+        <!-- ================= ÉTAT DU RAFRAÎCHISSEMENT ================= -->
+        <HBox alignment="CENTER_LEFT" spacing="6" styleClass="tableau-bord__pied">
+            <FontIcon iconLiteral="fa-refresh"
+                      styleClass="tableau-bord__pied-icone"/>
+            <Label fx:id="etatRafraichissement"
+                   text="Actualisation automatique toutes les 60 secondes"
+                   styleClass="tableau-bord__pied-texte"/>
+        </HBox>
+
+    </VBox>
+
+</ScrollPane>

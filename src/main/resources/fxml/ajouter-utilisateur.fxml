@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import com.sallesport.ui.form.BarreActions?>
+<?import com.sallesport.ui.form.Champ?>
+<?import com.sallesport.ui.form.ChampMotDePasse?>
+<?import com.sallesport.ui.form.Formulaire?>
+<?import com.sallesport.ui.form.LigneFormulaire?>
+<?import com.sallesport.ui.form.SectionFormulaire?>
+
+
+<VBox styleClass="page-formulaire"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.sallesport.controller.AjouterUtilisateurController">
+
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS"
+                styleClass="page-formulaire__defilement">
+        <VBox styleClass="page-formulaire__corps">
+
+            <VBox spacing="4" styleClass="entete-page">
+                <Label text="Nouveau compte" styleClass="entete-page__titre"/>
+                <Label wrapText="true"
+                       text="Le compte donne accès à l'espace interne selon le rôle choisi. L'identifiant ne pourra plus être modifié : il identifie la personne, pas le poste."
+                       styleClass="entete-page__description"/>
+            </VBox>
+
+            <VBox styleClass="formulaire-carte">
+                <Formulaire fx:id="formulaire" objet="le compte">
+
+                    <SectionFormulaire titre="Identité du compte">
+                        <LigneFormulaire>
+                            <Champ fx:id="champIdentifiant" label="Identifiant" requis="true"
+                                   aide="Lettres, chiffres, point, tiret ou souligné (3 à 50 caractères). Définitif.">
+                                <TextField fx:id="saisieIdentifiant" promptText="Ex. reception.awa"/>
+                            </Champ>
+                            <Champ fx:id="champRole" label="Rôle" requis="true"
+                                   aide="Le rôle détermine les écrans accessibles.">
+                                <ComboBox fx:id="comboRole" promptText="Choisir…"/>
+                            </Champ>
+                        </LigneFormulaire>
+                    </SectionFormulaire>
+
+                    <SectionFormulaire titre="Sécurité">
+                        <LigneFormulaire>
+                            <Champ fx:id="champMotDePasse" label="Mot de passe" requis="true">
+                                <ChampMotDePasse fx:id="saisieMotDePasse" promptText="6 caractères minimum"/>
+                            </Champ>
+                            <Champ fx:id="champConfirmation" label="Confirmation" requis="true">
+                                <ChampMotDePasse fx:id="saisieConfirmation" promptText="Retapez-le"/>
+                            </Champ>
+                        </LigneFormulaire>
+                    </SectionFormulaire>
+
+                </Formulaire>
+            </VBox>
+
+        </VBox>
+    </ScrollPane>
+
+    <BarreActions fx:id="barreActions">
+        <Button text="Annuler" onAction="#onAnnuler" styleClass="btn, btn--secondaire"/>
+        <Button fx:id="boutonEnregistrer" text="Créer le compte" onAction="#onEnregistrer"
+                defaultButton="true" styleClass="btn, btn--primaire"/>
+    </BarreActions>
+
+</VBox>

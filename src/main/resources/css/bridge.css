@@ -1,0 +1,397 @@
+/* =========================================================================
+   GYMFIT - PONT v1
+   Couche 9 du design system. COUCHE TEMPORAIRE.
+
+   A QUOI SERT CE FICHIER
+   ----------------------
+   Douze ecrans ecrits avant le design system utilisent encore la
+   nomenclature de la v1 (carte-statistique, bouton-principal, grande-carte,
+   avatar-adherent, nom-adherent...). Ce fichier redirige chaque nom vers
+   les jetons du design system, donc vers la palette claire, SANS toucher
+   a une seule de ces vues.
+
+   CE QUE CE FICHIER N'EST PAS
+   ---------------------------
+   Ce n'est pas une deuxieme definition de composants. Tout ce qui est
+   declare ici doit disparaitre. Si une regle ajoutee ici est necessaire
+   a un ecran migre, elle appartient dans components.css ou data.css.
+
+   REGLE D'OR
+   ----------
+   Un ecran migre vers le design system passe de gauche a droite :
+       1. on remplace ses classes v1 par les classes du design system
+       2. on verifie que l'ecran est identique a ce qu'il etait
+       3. on supprime la ligne correspondante de ce fichier
+
+   ECRANS EN ATTENTE DE MIGRATION
+   -------------------------------
+       gestion-membres        gestion-coachs
+       gestion-paiements      gestion-abonnements
+       Programme              Rapports
+       ajouter-membre         ajouter-abonnement
+       ajouter-coach          ajouter-paiement
+       modifier-* (si presents)
+
+   DETAIL : le compte de lignes de ce fichier est un indicateur de dette.
+   Il doit descendre a zero. Un fichier qui grossit est un fichier qui
+   masque le vrai etat de la migration.
+   ========================================================================= */
+
+/* ---- Marque et authentification ---- */
+
+.logo-zone { -fx-padding: 0 0 12 0; }
+.logo-icone {
+    -fx-min-width: 40; -fx-min-height: 40;
+    -fx-max-width: 40; -fx-max-height: 40;
+    -fx-background-color: -gy-primaire;
+    -fx-background-radius: 10;
+    -fx-alignment: center;
+}
+.logo-icone-fa,
+.logo-icone-texte { -fx-fill: -gy-texte-inverse; -fx-font-size: 18px; -fx-font-weight: bold; }
+.logo-gym { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.logo-fit { -fx-font-size: 17px; -fx-font-weight: bold; -fx-font-style: italic; -fx-text-fill: -gy-primaire; }
+.sous-titre-logo { -fx-font-size: 11px; -fx-text-fill: -gy-texte-3; }
+
+/* ---- Surfaces ---- */
+
+.fond-principal { -fx-background-color: -gy-fond; }
+.menu-lateral { -fx-background-color: -gy-surface; }
+.scroll-contenu,
+.scroll-contenu > .viewport { -fx-background-color: transparent; }
+.zone-contenu,
+.zone-liste { -fx-background-color: transparent; }
+.creuse { -fx-background-color: -gy-surface-2; }
+
+.grande-carte {
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 20;
+}
+
+/* ---- Typographie ---- */
+
+.grand-titre { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.titre { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.titre-carte { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.petit-titre { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+.texte-secondaire,
+.texte-legende { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+.texte-positif { -fx-font-size: 12px; -fx-text-fill: -gy-succes-texte; }
+.valeur-stat,
+.valeur-graphique { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+
+/* ---- Cartes statistiques (avant : stat-card) ---- */
+
+.carte-statistique {
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 16;
+}
+.icone-stat-fond {
+    -fx-min-width: 32; -fx-min-height: 32;
+    -fx-max-width: 32; -fx-max-height: 32;
+    -fx-background-color: -gy-surface-creuse;
+    -fx-background-radius: 8;
+    -fx-alignment: center;
+}
+.icone-stat,
+.icone-statistique { -fx-font-size: 14px; -fx-fill: -gy-texte-2; }
+.titre-stat,
+.titre-stat-bloc { -fx-font-size: 11px; -fx-text-fill: -gy-texte-2; }
+
+/* ---- Navigation ---- */
+
+.icone-menu { -fx-font-size: 15px; -fx-fill: -gy-texte-3; }
+.bouton-menu {
+    -fx-background-color: transparent;
+    -fx-text-fill: -gy-texte-2;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-content-display: LEFT;
+    -fx-padding: 10 12;
+    -fx-background-radius: 8;
+    -fx-border-width: 0;
+    -fx-cursor: hand;
+}
+.bouton-menu:hover { -fx-background-color: -gy-surface-creuse; -fx-text-fill: -gy-texte; }
+.bouton-actif {
+    -fx-background-color: -gy-primaire-fond;
+    -fx-text-fill: -gy-primaire;
+    -fx-font-weight: bold;
+    -fx-border-color: -gy-primaire transparent transparent transparent;
+    -fx-border-width: 0 0 0 3;
+    -fx-border-radius: 8;
+}
+.bouton-deconnexion {
+    -fx-background-color: transparent;
+    -fx-text-fill: -gy-erreur-texte;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-content-display: LEFT;
+    -fx-padding: 10 12;
+    -fx-background-radius: 8;
+    -fx-border-width: 0;
+    -fx-cursor: hand;
+}
+.bouton-deconnexion:hover { -fx-background-color: -gy-erreur-fond; }
+.titre-section-menu {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gy-texte-3;
+    -fx-padding: 16 10 6 10;
+}
+.separateur-menu { -fx-opacity: 0.6; }
+
+/* ---- Boutons ---- */
+
+.bouton-principal {
+    -fx-font-size: 13px; -fx-font-weight: bold; -fx-pref-height: 40;
+    -fx-background-color: -gy-primaire;
+    -fx-text-fill: -gy-texte-inverse;
+    -fx-background-radius: 8;
+    -fx-padding: 0 16;
+    -fx-border-width: 0;
+    -fx-cursor: hand;
+}
+.bouton-principal:hover   { -fx-background-color: -gy-primaire-survol; }
+.bouton-principal:pressed { -fx-background-color: -gy-primaire-presse; }
+.bouton-principal:disabled { -fx-background-color: -gy-surface-creuse; -fx-text-fill: -gy-texte-desactive; -fx-cursor: default; }
+
+.bouton-secondaire {
+    -fx-font-size: 13px; -fx-pref-height: 40;
+    -fx-background-color: -gy-surface;
+    -fx-text-fill: -gy-texte;
+    -fx-border-color: -gy-bordure-forte;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-padding: 0 16;
+    -fx-cursor: hand;
+}
+.bouton-secondaire:hover   { -fx-background-color: -gy-surface-2; }
+.bouton-secondaire:pressed { -fx-background-color: -gy-surface-creuse; }
+.bouton-secondaire:disabled { -fx-text-fill: -gy-texte-desactive; -fx-border-color: -gy-bordure; -fx-cursor: default; }
+
+.bouton-contour {
+    -fx-font-size: 13px; -fx-pref-height: 40;
+    -fx-background-color: transparent;
+    -fx-text-fill: -gy-texte-2;
+    -fx-border-color: -gy-bordure;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-padding: 0 16;
+    -fx-cursor: hand;
+}
+.bouton-contour:hover { -fx-background-color: -gy-surface-2; -fx-text-fill: -gy-texte; }
+.bouton-contour:disabled { -fx-text-fill: -gy-texte-desactive; -fx-cursor: default; }
+
+.petit-bouton,
+.lien-voir-tout {
+    -fx-background-color: transparent;
+    -fx-text-fill: -gy-primaire;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 4 10;
+    -fx-border-width: 0;
+    -fx-cursor: hand;
+}
+.petit-bouton { -fx-background-color: -gy-primaire-fond; }
+.petit-bouton:hover,
+.lien-voir-tout:hover { -fx-text-fill: -gy-primaire-survol; }
+.petit-bouton:disabled,
+.lien-voir-tout:disabled { -fx-text-fill: -gy-texte-desactive; -fx-cursor: default; }
+
+.bouton-danger-ancien {
+    -fx-background-color: -gy-erreur-fond;
+    -fx-text-fill: -gy-erreur-texte;
+    -fx-border-color: -gy-erreur-bordure;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+}
+.bouton-danger-ancien:hover { -fx-background-color: rgba(220, 38, 38, 0.12); }
+.bouton-danger-ancien:disabled { -fx-text-fill: -gy-texte-desactive; -fx-border-color: -gy-bordure; -fx-cursor: default; }
+
+/* ---- Champs ---- */
+
+.champ-connexion,
+.texte-champ-connexion {
+    -fx-background-color: -gy-surface;
+    -fx-border-color: -gy-bordure-forte;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-text-fill: -gy-texte;
+    -fx-font-size: 13px;
+    -fx-pref-height: 40;
+    -fx-padding: 0 12;
+}
+.champ-connexion:focused,
+.texte-champ-connexion:focused { -fx-border-color: -gy-primaire; -fx-border-width: 1.5; }
+.champ-connexion .prompt-text,
+.texte-champ-connexion .prompt-text { -fx-fill: -gy-texte-3; }
+
+.champ-formulaire {
+    -fx-background-color: -gy-surface;
+    -fx-border-color: -gy-bordure-forte;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-text-fill: -gy-texte;
+    -fx-font-size: 13px;
+    -fx-pref-height: 38;
+}
+.champ-formulaire:focused { -fx-border-color: -gy-primaire; -fx-border-width: 1.5; }
+
+/* ---- Badges ---- */
+
+.badge-jours {
+    -fx-font-size: 11px; -fx-font-weight: bold;
+    -fx-text-fill: -gy-alerte-texte;
+    -fx-background-color: -gy-alerte-fond;
+    -fx-border-color: -gy-alerte-bordure;
+    -fx-border-width: 1;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-padding: 3 10;
+}
+.badge-jours-urgent {
+    -fx-font-size: 11px; -fx-font-weight: bold;
+    -fx-text-fill: -gy-erreur-texte;
+    -fx-background-color: -gy-erreur-fond;
+    -fx-border-color: -gy-erreur-bordure;
+    -fx-border-width: 1;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-padding: 3 10;
+}
+
+.pastille-violette { -fx-background-color: -gy-primaire; }
+.pastille-rose     { -fx-background-color: -gy-erreur-600; }
+.pastille-verte    { -fx-background-color: -gy-succes-600; }
+.pastille-orange   { -fx-background-color: -gy-alerte-500; }
+
+/* ---- Personnes (avant : avatar-adherent) ---- */
+
+.avatar-adherent {
+    -fx-fill: -gy-surface-creuse;
+    -fx-stroke: -gy-bordure;
+    -fx-stroke-width: 1;
+}
+.avatar-verte  { -fx-fill: -gy-succes-fond; }
+.avatar-violet { -fx-fill: -gy-primaire-fond; }
+.avatar-rose   { -fx-fill: -gy-erreur-fond; }
+.avatar-orange { -fx-fill: -gy-alerte-fond; }
+
+.nom-adherent     { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.detail-adherent  { -fx-font-size: 11px; -fx-text-fill: -gy-texte-3; }
+.date-adherent    { -fx-font-size: 11px; -fx-text-fill: -gy-texte-3; }
+
+.ligne-adherent,
+.ligne-expiration,
+.ligne-notification { -fx-padding: 8 0; }
+
+/* ---- Seances ---- */
+
+.ligne-seance {
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 10;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 12;
+}
+.nom-seance { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.heure-seance,
+.horaire-seance { -fx-font-size: 11px; -fx-text-fill: -gy-texte-3; }
+.coach-seance,
+.effectif-seance,
+.compteur-seance { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+
+/* ---- Notifications ---- */
+
+.texte-notif { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.temps-notif { -fx-font-size: 11px; -fx-text-fill: -gy-texte-3; }
+
+/* ---- Jauges et barres ---- */
+/* .jauge-label et .jauge-label--strong ont rejoint components.css : ils
+   consommaient deja les jetons du design system. */
+
+.barre-progress {
+    -fx-pref-height: 6; -fx-max-height: 6;
+    -fx-background-color: -gy-surface-creuse;
+    -fx-background-radius: 999;
+}
+.meter {
+    -fx-pref-height: 6; -fx-max-height: 6;
+    -fx-background-color: -gy-surface-creuse;
+    -fx-background-radius: 999;
+}
+.meter__fill { -fx-background-color: -gy-primaire; -fx-background-radius: 999; }
+.meter__fill--success { -fx-background-color: -gy-succes-600; }
+.meter__fill--warning { -fx-background-color: -gy-alerte-500; }
+.meter__fill--danger  { -fx-background-color: -gy-erreur-600; }
+
+.barre-couleur {
+    -fx-min-width: 3; -fx-max-width: 3;
+    -fx-min-height: 32;
+    -fx-background-radius: 999;
+    -fx-background-color: -gy-bordure;
+}
+.barre-couleur--accent { -fx-background-color: -gy-primaire; }
+
+/* ---- Etats ---- */
+
+.empty-state { -fx-padding: 40 24; -fx-alignment: center; -fx-spacing: 10; }
+.empty-state__icon { -fx-fill: -gy-texte-3; -fx-font-size: 24px; }
+.empty-state__text { -fx-font-size: 13px; -fx-text-fill: -gy-texte-2; }
+
+/* ---- Programme : glisser-deposer ---- */
+
+.exo-card,
+.exercise-card {
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 10;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 12;
+    -fx-cursor: hand;
+}
+.exo-card:hover,
+.exercise-card:hover { -fx-border-color: -gy-primaire; }
+.exo-card:dragged,
+.exercise-card:dragged { -fx-opacity: 0.55; }
+.exo-card--posee,
+.exercise-card--posee { -fx-background-color: -gy-surface-2; -fx-border-color: -gy-bordure-forte; }
+.exo-card__title { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.exo-card__meta,
+.exercise-card-titre { -fx-font-size: 11px; -fx-text-fill: -gy-texte-2; }
+
+.zone-drop {
+    -fx-background-color: -gy-surface-2;
+    -fx-background-radius: 12;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 12;
+    -fx-border-width: 1.5;
+    -fx-border-style: dashed;
+    -fx-padding: 16;
+}
+.zone-drop--survol { -fx-border-color: -gy-primaire; -fx-background-color: -gy-primaire-fond; }
+.zone-drop__placeholder { -fx-font-size: 13px; -fx-text-fill: -gy-texte-3; }
+
+/* ---- Graphiques et mise en page ---- */
+
+.graphique-frequentation,
+.graphique-donut { -fx-background-color: transparent; }
+.grille-carte { -fx-hgap: 16; -fx-vgap: 16; }
+.nom-equipement,
+.pourcentage-equipement { -fx-font-size: 11px; -fx-text-fill: -gy-texte-3; }
+
+/* ---- Heritage : il reste des classes v1 non listees ci-dessus --------- */

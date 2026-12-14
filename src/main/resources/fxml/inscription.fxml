@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.sallesport.ui.form.Champ?>
+<?import com.sallesport.ui.form.ChampMotDePasse?>
+<?import com.sallesport.ui.form.ChoixUnique?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<StackPane minHeight="500.0" minWidth="960.0" prefHeight="760.0" prefWidth="1200.0" styleClass="connexion-fond" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.sallesport.controller.InscriptionController">
+    <HBox alignment="CENTER" styleClass="connexion-contenu">
+        <padding>
+            <Insets bottom="100.0" left="115.0" right="100.0" top="100.0" />
+        </padding>
+
+        <StackPane HBox.hgrow="ALWAYS">
+            <VBox alignment="CENTER">
+                <ImageView fitHeight="583.0" fitWidth="542.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../images/salle.png" />
+                    </image>
+                </ImageView>
+            </VBox>
+            <VBox alignment="CENTER" prefHeight="400.0" prefWidth="337.0">
+                <VBox alignment="CENTER">
+                    <Label prefHeight="47.0" prefWidth="319.0" text="Rejoignez" textFill="WHITE">
+                        <font>
+                            <Font name="System Bold" size="48.0" />
+                        </font>
+                    </Label>
+                    <Label prefHeight="38.0" prefWidth="183.0" text="GymFit" textFill="#89b2ff">
+                        <font>
+                            <Font name="Montserrat Bold" size="48.0" />
+                        </font>
+                    </Label>
+                </VBox>
+                <Label text="Créez votre compte et profitez de" textFill="WHITE">
+                    <font>
+                        <Font name="Montserrat Bold Italic" size="18.0" />
+                    </font>
+                </Label>
+                <Label text="votre espace personnel !" textFill="WHITE">
+                    <font>
+                        <Font name="Montserrat Bold Italic" size="18.0" />
+                    </font>
+                </Label>
+            </VBox>
+        </StackPane>
+
+        <StackPane minWidth="470.0" prefHeight="560.0" prefWidth="560.0" HBox.hgrow="ALWAYS">
+            <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" prefHeight="400.0" prefWidth="524.0" styleClass="page-formulaire__defilement" vbarPolicy="NEVER">
+                <VBox alignment="CENTER_LEFT" prefHeight="393.0" prefWidth="563.0" spacing="24.0" styleClass="connexion-formulaire">
+                    <padding>
+                        <Insets bottom="24.0" left="28.0" right="28.0" top="24.0" />
+                    </padding>
+
+                    <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="connexion-entete">
+                        <ImageView fitHeight="46.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true" smooth="true" styleClass="connexion-entete__logo">
+                            <image>
+                                <Image url="@../images/logo-gymfit.png" />
+                            </image>
+                        </ImageView>
+                        <VBox spacing="2.0">
+                            <HBox spacing="0.0">
+                                <Label styleClass="connexion-entete__gym" text="Gym" />
+                                <Label styleClass="connexion-entete__fit" text="Fit" />
+                            </HBox>
+                            <Label styleClass="connexion-entete__slogan" text="GESTION DE SALLE DE SPORT" />
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                    </HBox>
+
+                    <Separator />
+
+                    <VBox alignment="CENTER_LEFT" spacing="4.0">
+                        <Text styleClass="login-title" text="Créer un compte" />
+                        <Label styleClass="connexion__sous-titre" text="Inscrivez-vous pour accéder à votre espace membre." wrapText="true" />
+                    </VBox>
+
+                    <HBox spacing="10.0">
+                        <Champ fx:id="champNom" label="Nom" requis="true" HBox.hgrow="ALWAYS">
+                            <TextField fx:id="saisieNom" promptText="Ex. Ndiaye" styleClass="champ--large" />
+                        </Champ>
+                        <Champ fx:id="champPrenom" label="Prénom" requis="true" HBox.hgrow="ALWAYS">
+                            <TextField fx:id="saisiePrenom" promptText="Ex. Awa" styleClass="champ--large" />
+                        </Champ>
+                    </HBox>
+
+                    <Champ fx:id="champPhoto" aide="Facultatif · JPG ou PNG, 5 Mo maximum." label="Photo de profil">
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                            <StackPane fx:id="apercuPhoto" maxHeight="56.0" maxWidth="56.0" minHeight="56.0" minWidth="56.0" />
+                            <Button fx:id="boutonChoisirPhoto" onAction="#onChoisirPhoto" styleClass="connexion__lien" text="Choisir une photo" />
+                            <Button fx:id="boutonRetirerPhoto" managed="false" onAction="#onRetirerPhoto" styleClass="connexion__lien" text="Retirer" visible="false" />
+                        </HBox>
+                    </Champ>
+
+                    <Champ fx:id="champEmail" aide="Pour recevoir vos informations de compte." label="E-mail" requis="true">
+                        <TextField fx:id="saisieEmail" promptText="Ex. awa@exemple.sn" styleClass="champ--large" />
+                    </Champ>
+
+                    <HBox spacing="10.0">
+                        <Champ fx:id="champTelephone" label="Téléphone" requis="true" HBox.hgrow="ALWAYS">
+                            <TextField fx:id="saisieTelephone" promptText="77 123 45 67" styleClass="champ--large" />
+                        </Champ>
+                        <Champ fx:id="champSexe" label="Sexe" requis="true" HBox.hgrow="ALWAYS">
+                            <ChoixUnique fx:id="choixSexe" />
+                        </Champ>
+                    </HBox>
+
+                    <HBox spacing="10.0">
+                        <Champ fx:id="champNaissance" label="Date de naissance" requis="true" HBox.hgrow="ALWAYS">
+                            <DatePicker fx:id="saisieNaissance" promptText="jj/mm/aaaa" styleClass="champ--large" />
+                        </Champ>
+                        <Champ fx:id="champAdresse" label="Adresse" requis="true" HBox.hgrow="ALWAYS">
+                            <TextField fx:id="saisieAdresse" promptText="Ex. Cité Keur Gorgui, Dakar" styleClass="champ--large" />
+                        </Champ>
+                    </HBox>
+
+                    <HBox spacing="10.0">
+                        <Champ fx:id="champObjectif" label="Objectif principal" HBox.hgrow="ALWAYS">
+                            <ComboBox fx:id="comboObjectif" promptText="Choisir un objectif" styleClass="champ--large" />
+                        </Champ>
+                        <Champ fx:id="champPoids" label="Poids (kg)" HBox.hgrow="ALWAYS">
+                            <TextField fx:id="saisiePoids" promptText="Ex. 72.5" styleClass="champ--large" />
+                        </Champ>
+                        <Champ fx:id="champTaille" label="Taille (cm)" HBox.hgrow="ALWAYS">
+                            <TextField fx:id="saisieTaille" promptText="Ex. 175" styleClass="champ--large" />
+                        </Champ>
+                    </HBox>
+
+                    <Champ aide="Généré automatiquement avec votre fiche adhérent. Le matricule sera votre identifiant." label="Identifiant de connexion">
+                        <TextField fx:id="saisieIdentifiant" editable="false" promptText="Sera attribué après inscription" styleClass="champ--large" />
+                    </Champ>
+
+                    <HBox spacing="10.0">
+                        <Champ fx:id="champMotDePasse" label="Mot de passe" requis="true" HBox.hgrow="ALWAYS">
+                            <ChampMotDePasse fx:id="saisieMotDePasse" promptText="8 caractères minimum, dont un chiffre" styleClass="champ--large" />
+                        </Champ>
+                        <Champ fx:id="champConfirmation" label="Confirmation" requis="true" HBox.hgrow="ALWAYS">
+                            <ChampMotDePasse fx:id="saisieConfirmation" promptText="Retapez-le" styleClass="champ--large" />
+                        </Champ>
+                    </HBox>
+
+                    <HBox fx:id="blocErreur" managed="false" styleClass="formulaire-erreur-global" visible="false">
+                        <VBox spacing="2.0">
+                            <Label fx:id="labelErreur" styleClass="formulaire-erreur-global__titre" wrapText="true" />
+                            <Label fx:id="labelErreurDetail" styleClass="formulaire-erreur-global__liste" wrapText="true" />
+                        </VBox>
+                    </HBox>
+
+                    <Button fx:id="boutonInscription" maxWidth="Infinity" onAction="#onInscription" styleClass="btn, btn--primaire, btn--haut, connexion__bouton" text="Créer mon compte">
+                        <graphic>
+                            <FontIcon iconColor="WHITE" iconLiteral="fa-user-plus" iconSize="16" styleClass="btn__icone" />
+                        </graphic>
+                    </Button>
+
+                    <Separator />
+
+                    <HBox alignment="CENTER" spacing="4.0">
+                        <Label styleClass="t-petit" text="Déjà inscrit ?" />
+                        <Button onAction="#onRetour" styleClass="connexion__lien" text="Se connecter" />
+                    </HBox>
+
+                    <HBox alignment="CENTER" spacing="7.0">
+                        <FontIcon iconLiteral="fa-lock" styleClass="connexion__icone" />
+                        <Label styleClass="connexion__pied" text="Accès sécurisé réservé aux utilisateurs autorisés" wrapText="true" />
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </StackPane>
+      <opaqueInsets>
+         <Insets bottom="80.0" left="80.0" right="80.0" top="80.0" />
+      </opaqueInsets>
+    </HBox>
+</StackPane>

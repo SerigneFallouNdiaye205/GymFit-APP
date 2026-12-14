@@ -1,0 +1,443 @@
+/* =========================================================================
+   GYMFIT - MISE EN PAGE
+   Couche 3 du design system.
+
+   Ce que contient cette couche :
+       3.1 Grille de la coquille
+       3.2 En-tete (64 px, permanent)
+       3.3 Navigation laterale (240 px, repliable en rail de 72 px)
+       3.4 Pied (40 px)
+       3.5 Anatomie d'une page
+       3.6 Grilles de contenu
+
+   Loi n6 : une seule coquille, cinq espaces de travail. Un ecran n'est
+   jamais une Scene. Un clic ne recree pas l'application.
+   ========================================================================= */
+
+/* ===================== 3.1 GRILLE DE LA COQUILLE ========================= */
+/* header 64 | sidebar 240 (rail 72) | pied 40 (spec etape 04, section 03).
+   Ces valeurs ne changent pas d'un role a l'autre : c'est ce qui fait que
+   l'application reste la meme application. La largeur de la sidebar est
+   posee en Java (ShellController), parce que son repli est anime : une
+   largeur ecrite ici l'emporterait sur l'animation.                        */
+
+.coquille { -fx-background-color: -gy-fond; }
+
+.coquille-entete { -fx-pref-height: 64; -fx-min-height: 64; -fx-max-height: 64; }
+.coquille-pied   { -fx-pref-height: 40; -fx-min-height: 40; -fx-max-height: 40; }
+
+.coquille-contenu { -fx-background-color: transparent; }
+
+.coquille-travail { -fx-background-color: -gy-fond; }
+
+/* ===================== 3.2 EN-TETE ======================================= */
+
+.entete {
+    -fx-background-color: -gy-surface;
+    -fx-border-color: transparent transparent -gy-bordure transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 24 0 32;
+    -fx-alignment: CENTER_LEFT;
+    -fx-pref-height: 64;
+    -fx-min-height: 64;
+    -fx-max-height: 64;
+}
+/* Le titre de l'en-tete est un repere spatial : ou suis-je. */
+.entete__titre  { -fx-font-size: 18px; -fx-font-weight: 600; -fx-text-fill: -gy-texte; }
+.entete__separateur { -fx-background-color: -gy-bordure; -fx-pref-width: 1; -fx-max-width: 1; -fx-pref-height: 24; -fx-max-height: 24; }
+.entete__chevron { -fx-icon-size: 14; -fx-icon-color: -gy-texte-3; }
+
+/* Date et heure : contexte immediat de l'activite du jour. L'heure est
+   lisible d'un coup d'oeil, la date reste secondaire. */
+.entete__horloge { -fx-alignment: CENTER_RIGHT; }
+.entete__heure  { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.entete__jour   { -fx-font-size: 11px; -fx-text-fill: -gy-texte-3; }
+
+/* Bouton de profil : avatar + nom + role + chevron, ouvre le menu. */
+.entete__profil {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-padding: 4 8 4 4;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+.entete__profil:hover { -fx-background-color: -gy-surface-2; }
+.entete__profil:pressed { -fx-background-color: -gy-surface-creuse; }
+.entete__profil:focused { -fx-border-width: 0; }
+.entete__profil:focus-visible { -fx-background-color: -gy-primaire-fond; }
+
+/* Fil d'Ariane de l'en-tete : "Adherents / Nouvel adherent". Chaque etape
+   precedente est un lien ; l'etape courante est le titre, dessous. */
+.fil-ariane-entete { -fx-spacing: 6; -fx-alignment: CENTER_LEFT; }
+.fil-ariane__lien {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-font-size: 13px;
+    -fx-text-fill: -gy-texte-2;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+.fil-ariane__lien:hover { -fx-text-fill: -gy-primaire; -fx-underline: true; }
+.fil-ariane__lien:focused { -fx-border-width: 0; }
+.fil-ariane__lien:focus-visible { -fx-text-fill: -gy-primaire; -fx-underline: true; }
+.entete__espace { -fx-font-size: 12px; -fx-text-fill: -gy-texte-3; }
+.entete__nom    { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.entete__role   { -fx-font-size: 11px; -fx-text-fill: -gy-texte-2; }
+.entete__espace-pousse { -fx-hgrow: 1; }
+
+.entete__avatar {
+    -fx-min-width: 34; -fx-min-height: 34;
+    -fx-max-width: 34; -fx-max-height: 34;
+    -fx-background-color: -gy-primaire-fond;
+    -fx-background-radius: 999;
+    -fx-border-color: -gy-primaire-200;
+    -fx-border-width: 1;
+    -fx-alignment: center;
+}
+.entete__initiales { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: -gy-primaire; }
+
+/* Recherche globale : elle vit dans l'en-tete, elle est toujours
+   accessible, et son raccourci est affiche. Une barre de recherche
+   cassee dans chaque page est un doublon. */
+.recherche-entete {
+    -fx-pref-height: 36;
+    -fx-max-width: 420;
+    -fx-background-color: -gy-surface-2;
+    -fx-border-color: -gy-bordure;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 0 12 0 34;
+    -fx-font-size: 13px;
+    -fx-text-fill: -gy-texte;
+    -fx-alignment: center-left;
+}
+.recherche-entete:hover { -fx-border-color: -gy-bordure-forte; }
+.recherche-entete:focused { -fx-border-color: -gy-primaire; -fx-border-width: 1.5; }
+.recherche-entete .prompt-text { -fx-fill: -gy-texte-3; }
+.recherche-entete__icone { -fx-fill: -gy-texte-3; -fx-font-size: 13px; }
+.recherche-entete__raccourci {
+    -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: -gy-texte-3;
+    -fx-background-color: -gy-surface-creuse;
+    -fx-background-radius: 4;
+    -fx-padding: 2 6;
+}
+
+/* Bouton icone : cible 36 px, zone cliquable confortable, etat focus
+   visible au clavier. */
+.bouton-icone {
+    -fx-min-width: 36; -fx-min-height: 36;
+    -fx-max-width: 36; -fx-max-height: 36;
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+}
+.bouton-icone:hover   { -fx-background-color: -gy-surface-creuse; }
+.bouton-icone:pressed { -fx-background-color: -gy-bordure; }
+.bouton-icone:focused { -fx-border-color: -gy-focus; -fx-border-width: 2; }
+.bouton-icone__icone  { -fx-fill: -gy-texte-2; -fx-font-size: 15px; }
+.bouton-icone:hover .bouton-icone__icone { -fx-fill: -gy-texte; }
+.bouton-icone:disabled { -fx-opacity: 0.5; -fx-cursor: default; }
+/* Bouton "•••" d'une ligne de tableau : plus petit, la ligne reste calme. */
+.bouton-icone--ligne { -fx-min-width: 32; -fx-min-height: 32; -fx-max-width: 32; -fx-max-height: 32; }
+.bouton-icone--ligne .bouton-icone__icone { -fx-font-size: 14px; }
+.bouton-icone:disabled .bouton-icone__icone { -fx-fill: -gy-texte-3; }
+
+.pastille-compteur {
+    -fx-background-color: -gy-erreur-600;
+    -fx-text-fill: -gy-texte-inverse;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 999;
+    -fx-min-width: 18;
+    -fx-alignment: center;
+    -fx-padding: 1 5;
+    -fx-border-color: -gy-surface;
+    -fx-border-width: 2;
+    -fx-border-radius: 999;
+}
+
+/* ===================== 3.3 NAVIGATION LATERALE =========================== */
+/* Loi n7 : le menu est une carte mentale. Les groupes nomment des
+   INTENTIONS ("Pilotage", "Adherents"), jamais des classes Java
+   ("MembreController", "PaiementService"). Un utilisateur ne connait pas
+   notre architecture, il connait sesideos.                              */
+
+.sidebar {
+    -fx-background-color: -gy-sidebar;
+    -fx-border-color: transparent -gy-sidebar-divise transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 20 12 12 12;
+}
+
+/* Zone de navigation defilante : elle absorbe la hauteur disponible et se
+   comprime la premiere quand la fenetre est courte. Le repli et la
+   deconnexion vivent HORS de cette zone, donc restent toujours visibles. */
+.sidebar__defilement {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-padding: 0;
+}
+.sidebar__defilement > .viewport { -fx-background-color: transparent; }
+.sidebar__defilement .scroll-bar:vertical { -fx-pref-width: 6; }
+.sidebar__defilement .scroll-bar:vertical .track { -fx-background-color: transparent; }
+.sidebar__defilement .scroll-bar:vertical .thumb {
+    -fx-background-color: -gy-sidebar-divise;
+    -fx-background-radius: 3;
+}
+.sidebar__defilement:focused { -fx-background-color: transparent; }
+.sidebar__navigation { -fx-background-color: transparent; }
+
+/* Mode rail : la navigation se reduit a la largeur d'une icone quand
+   l'utilisateur a besoin de place. L'etat est reversible. */
+.sidebar--rail { -fx-padding: 20 8 12 8; }
+/* La bordure gauche de l'item (barre d'accent du menu complet, 3 px)
+   decalerait l'icone centrée d'1,5 px et surtaegait a 72 px : elle est
+   retirée en rail, centre vrai ; le focus se voit au fond, pas au
+   filet. */
+.sidebar--rail .nav-item {
+    -fx-padding: 12 0;
+    -fx-alignment: CENTER;
+    -fx-content-display: GRAPHIC_ONLY;
+    -fx-border-width: 0;
+}
+/* Taille normale des icones, posee pour ne dependre d'aucune surcharge :
+   15 px, la meme qu'a 240 px — rien n'est reduit ni agrandi. */
+.sidebar--rail .nav-item__icone { -fx-font-size: 15px; }
+.sidebar--rail .nav-item:focused { -fx-border-width: 0; }
+.sidebar--rail .nav-item:focus-visible { -fx-border-width: 0; -fx-background-color: -gy-sidebar-survol; }
+.sidebar--rail .marque {
+    -fx-padding: 4 0 20 0;
+    -fx-alignment: CENTER;
+    -fx-spacing: 0;
+}
+/* Le bloc de noms (GYM FIT + devise) disparait du rail : une seule
+   regle qui coupe largeur ET hauteur, sinon la hauteur residuelle des
+   libelles decalerait le logo vers le bas du rail. */
+.sidebar--rail .marque__noms {
+    -fx-max-width: 0; -fx-min-height: 0; -fx-max-height: 0;
+    -fx-opacity: 0;
+}
+/* Meme traitement pour les titres de groupes et le slogan : a 72 px
+   ils etaient decoupes mot par mot et poussaient le bouton Replier
+   et la deconnexion vers le bas de la barre. */
+.sidebar--rail .nav-groupe { -fx-max-height: 0; -fx-min-height: 0; -fx-opacity: 0; -fx-padding: 0; }
+.sidebar--rail .marque__slogan { -fx-max-height: 0; -fx-min-height: 0; -fx-opacity: 0; -fx-padding: 0; }
+
+.marque { -fx-spacing: 10; -fx-alignment: CENTER_LEFT; -fx-padding: 4 8 12 8; }
+.marque__signe {
+    -fx-min-width: 40; -fx-min-height: 40;
+    -fx-max-width: 40; -fx-max-height: 40;
+    -fx-background-color: -gy-primaire;
+    -fx-background-radius: 10;
+    -fx-alignment: center;
+}
+/* Le logo remplace l'embleme : fond transparent (l'image porte ses propres
+   couleurs) et taille bornee pour ne pas etirer la barre laterale. */
+.marque__logo { -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.14), 6, 0.3, 0, 1); }
+.marque__signe--logo { -fx-background-color: transparent; }
+.sidebar--rail .marque__logo { -fx-fit-height: 26; }
+.marque__signe-icone { -fx-fill: -gy-sur-dore; -fx-font-size: 18px; }
+.marque__noms { -fx-spacing: 2; }
+/* « GYM » reste lisible sur le fond sombre de la barre ; « FIT » conserve
+   l'accent dore de la marque. */
+.marque__nom-1 { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: white; }
+.marque__nom-2 { -fx-font-size: 17px; -fx-font-weight: bold; -fx-font-style: italic; -fx-text-fill: -gy-dore-700; }
+.marque__tag   { -fx-font-size: 11px; -fx-text-fill: -gy-sidebar-texte-faible; }
+/* Slogan de bas de barre laterale (maquette) : accent dore discret. */
+.marque__slogan {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gy-dore-700;
+    -fx-padding: 8 12 4 12;
+    -fx-alignment: center-left;
+}
+
+.nav-groupe {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gy-texte-3;
+    -fx-padding: 10 10 4 10;
+}
+/* Les titres de groupe vivent sur la sidebar blanche : gris discret,
+   jamais le texte des ecrans. */
+.sidebar .nav-groupe { -fx-text-fill: -gy-sidebar-texte-faible; }
+.nav-separateur { -fx-opacity: 0.6; -fx-max-width: 999; -fx-padding: 6 0; }
+
+/* Item de navigation : normal = discret, actif = bleu tres clair. Jamais
+   les deux relies par la couleur seule : l'actif est aussi en gras. */
+.nav-item {
+    -fx-background-color: transparent;
+    /* Le monde des items est celui de la sidebar blanche : libelle gris
+       fonce sur #FFFFFF. */
+    -fx-text-fill: -gy-sidebar-texte;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-content-display: LEFT;
+    -fx-graphic-text-gap: 12px;
+    -fx-padding: 10 12;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 0 3;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+}
+/* Icones neutres au repos : la couleur guide l'oeil, elle ne tapisse pas
+   la liste. L'icone devient bleue au survol et sur l'item actif. */
+.nav-item__icone { -fx-fill: -gy-texte-3; -fx-font-size: 15px; }
+.nav-item__compteur {
+    -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: -gy-sidebar-texte-faible;
+    -fx-background-color: -gy-sidebar-divise;
+    -fx-background-radius: 999;
+    -fx-padding: 2 7;
+}
+/* Survol : un voile BLEU TRES CLAIR sur le blanc (charte v2), texte
+   remonte au noir. L'icone prend le bleu de l'action : c'est elle qui
+   guide l'oeil. */
+.nav-item:hover {
+    -fx-background-color: -gy-sidebar-survol;
+    -fx-text-fill: -gy-sidebar-texte-forte;
+}
+.nav-item:hover .nav-item__icone { -fx-fill: -gy-primaire-600; }
+.nav-item:focused { -fx-border-width: 0 0 0 3; -fx-border-color: transparent; }
+.nav-item:focus-visible { -fx-background-color: -gy-sidebar-survol; -fx-border-color: -gy-primaire; -fx-border-width: 0 0 0 3; }
+.nav-item:disabled { -fx-text-fill: -gy-texte-desactive; -fx-opacity: 0.6; -fx-cursor: default; }
+
+/* Actif : PILULE BLEU TRES CLAIR, texte bleu fonce (jetons
+   -gy-sidebar-actif et -gy-sidebar-actif-texte). Le compteur suit. */
+.nav-item--actif {
+    -fx-background-color: -gy-sidebar-actif;
+    -fx-text-fill: -gy-sidebar-actif-texte;
+    -fx-font-weight: 600;
+}
+.nav-item--discret { -fx-text-fill: -gy-sidebar-texte-faible; -fx-font-size: 12px; }
+.nav-item--discret .nav-item__icone { -fx-fill: -gy-sidebar-texte-faible; }
+.nav-item--actif .nav-item__icone { -fx-fill: -gy-primaire-700; }
+.nav-item--actif .nav-item__compteur {
+    -fx-background-color: -gy-primaire-100;
+    -fx-text-fill: -gy-primaire-800;
+}
+.nav-item--actif:hover { -fx-background-color: -gy-primaire-100; }
+
+.nav-item--danger { -fx-text-fill: -gy-erreur-texte; }
+.nav-item--danger .nav-item__icone { -fx-fill: -gy-erreur-600; }
+.nav-item--danger:hover { -fx-background-color: -gy-erreur-fond; }
+
+/* Bloc d'identite en bas de la sidebar : avatar + nom + role, cliquable.
+   Il ouvre le menu du compte (profil, parametres, deconnexion). */
+.sidebar-profil {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10;
+    -fx-padding: 8;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+.sidebar-profil:hover,
+.sidebar-profil:focused { -fx-background-color: -gy-sidebar-survol; }
+.sidebar-profil:focused { -fx-border-color: -gy-focus; -fx-border-width: 2; -fx-border-radius: 10; }
+.sidebar-profil__contenu { -fx-spacing: 10; }
+.sidebar-profil__textes { -fx-padding: 0 0 0 2; }
+.sidebar-profil__nom { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: white; }
+.sidebar-profil__role { -fx-font-size: 11px; -fx-text-fill: -gy-texte-2; }
+.sidebar-profil__chevron { -fx-icon-size: 12; -fx-icon-color: -gy-texte-3; }
+
+/* Mode rail : il ne reste que l'avatar, centre ; le nom et le chevron
+   sont coupes largeur ET hauteur pour ne pas decaler le bas de la barre. */
+.sidebar--rail .sidebar-profil {
+    -fx-padding: 8 0;
+    -fx-alignment: CENTER;
+}
+.sidebar--rail .sidebar-profil__contenu { -fx-spacing: 0; }
+.sidebar--rail .sidebar-profil__textes,
+.sidebar--rail .sidebar-profil__chevron {
+    -fx-max-width: 0; -fx-min-height: 0; -fx-max-height: 0;
+    -fx-opacity: 0;
+}
+
+/* L'indentation reflete une hierarchie reelle. Un sous-menu qui
+   n'enferme rien n'a pas le droit d'etre indenté. */
+.nav-sous-item { -fx-padding: 8 12 8 32; -fx-font-size: 12px; }
+
+/* ===================== 3.4 PIED ========================================== */
+/* Le pied porte la vie technique de l'application : etat de la base,
+   version. Il ne porte jamais de contenu metier. */
+
+.pied {
+    -fx-background-color: -gy-surface;
+    -fx-border-color: -gy-bordure transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 0 24 0 24;
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 8;
+    -fx-pref-height: 40;
+    -fx-min-height: 40;
+    -fx-max-height: 40;
+}
+.pied__cell  { -fx-font-size: 11px; -fx-text-fill: -gy-texte-3; }
+.pied__espace-pousse { -fx-hgrow: 1; }
+
+/* ===================== 3.5 ANATOMIE D'UNE PAGE =========================== */
+/* Ordre impose, du contexte vers l'action :
+
+       fil d'ariane  ou je suis
+       entete de page  de quoi je parle, qu'est-ce que je peux faire
+       barre d'outils  filtrer, rechercher, rafraichir
+       contenu        la donnee
+
+   Cet ordre n'est pas une preference : c'est ce qui evite de chercher
+   ou se trouve l'action principale.                                          */
+
+.page { -fx-background-color: transparent; }
+.page__corps { -fx-padding: 16 16 24 16; -fx-background-color: transparent; }
+.page__corps--serre { -fx-padding: 16 16 16 16; }
+.page__corps--membres { -fx-spacing: -espace-m; }
+
+.fil-ariane { -fx-padding: 0 0 12 0; }
+.fil-ariane__texte { -fx-font-size: 12px; -fx-text-fill: -gy-texte-3; }
+.fil-ariane__separateur { -fx-font-size: 12px; -fx-text-fill: -gy-texte-3; }
+.fil-ariane__courant { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; -fx-font-weight: bold; }
+.fil-ariane__retour { -fx-font-size: 12px; -fx-text-fill: -gy-primaire; -fx-cursor: hand; -fx-padding: 2 0; }
+.fil-ariane__retour:hover { -fx-text-fill: -gy-primaire-survol; }
+
+.entete-page { -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 20 0; }
+.entete-page--membres { -fx-spacing: 14; -fx-min-height: 64; -fx-max-height: 64; -fx-alignment: CENTER_LEFT; -fx-padding: 0; }
+.entete-page__texte { -fx-spacing: 2; }
+.entete-page__titre { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.entete-page__description { -fx-font-size: 13px; -fx-text-fill: -gy-texte-2; }
+.entete-page__actions { -fx-alignment: CENTER_RIGHT; }
+.entete-page__espace-pousse { -fx-hgrow: 1; }
+
+.entete-section { -fx-padding: 0 0 12 0; }
+.entete-section__titre { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.entete-section__description { -fx-font-size: 13px; -fx-text-fill: -gy-texte-2; }
+
+/* Contexte persistant d'un objet : quand on regarde un membre, on doit
+   savoir QUEL membre sans remonter d'un cran. */
+.contexte-objet {
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 16 20;
+}
+.contexte-objet__categorie { -fx-font-size: 11px; -fx-text-fill: -gy-texte-3; -fx-padding: 0 0 4 0; }
+.contexte-objet__nom { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.contexte-objet__meta { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+.contexte-objet__actions { -fx-alignment: CENTER_RIGHT; }
+
+/* Grille d'informations d'une fiche : label gris, valeur noire.
+   Le label ne devient jamais plus sombre que la valeur. */
+.grille-infos { -fx-hgap: 24; -fx-vgap: 14; }
+.info__label  { -fx-font-size: 12px; -fx-text-fill: -gy-texte-3; }
+.info__valeur { -fx-font-size: 13px; -fx-text-fill: -gy-texte; }
+
+/* ===================== 3.6 GRILLES DE CONTENU =========================== */
+
+.grille-cartes { -fx-hgap: 16; -fx-vgap: 16; }
+.rangee-cartes  { -fx-spacing: 16; }
+.colonne-etroite { -fx-pref-width: 320; -fx-max-width: 999; }
+.colonne-moyenne { -fx-pref-width: 480; -fx-max-width: 999; }
+.colonne-etroite-1 { -fx-pref-width: 1; -fx-max-width: 999; -fx-hgrow: 1; }

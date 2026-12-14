@@ -1,0 +1,238 @@
+/* =========================================================================
+   GYMFIT - ETATS
+   Couche 6 du design system.
+
+   Ce que contient cette couche :
+       6.1 Structure d'un etat plein ecran
+       6.2 Chargement et squelettes
+       6.3 Etat vide
+       6.4 Erreur et indisponibilite
+       6.5 Absence de permission
+       6.6 Champ invalide
+
+   LOI N3 - UN ECRAN N'EST PAS TERMINE SANS SES ETATS. Chaque ecran doit
+   savoir rendre ces huit situations :
+
+       normal             donnees presentes
+       chargement         donnees en cours
+       vide               aucune donnee, et on sait pourquoi
+       recherche vide     aucun resultat pour CES criteres
+       erreur             l'operation a echoue
+       succes             l'operation a reussi
+       permission         l'utilisateur n'a pas le droit
+       indisponible       la base de donnees ne repond pas
+
+   Ce fichier fournit le RENDU de ces etats. La logique de bascule vit
+   dans le composant ZoneEtat, cote Java, jamais ici.
+   ========================================================================= */
+
+/* ===================== 6.1 STRUCTURE D'UN ETAT ========================== */
+/* Un etat occupe la zone de contenu, pas toute la fenetre. La coquille,
+   l'en-tete et la navigation restent en place : sinon l'utilisateur
+   perdrait le contexte a chaque chargement.                                  */
+
+.etat {
+    -fx-background-color: transparent;
+    -fx-alignment: center;
+    -fx-spacing: 10;
+    -fx-padding: 40 24;
+    -fx-max-width: 999;
+}
+.etat__contenu { -fx-alignment: center; -fx-spacing: 10; -fx-max-width: 480; }
+.etat__pave {
+    -fx-min-width: 44; -fx-min-height: 44;
+    -fx-max-width: 44; -fx-max-height: 44;
+    -fx-background-color: -gy-surface-creuse;
+    -fx-background-radius: 12;
+    -fx-alignment: center;
+}
+.etat__icone { -fx-font-size: 18px; -fx-fill: -gy-texte-3; }
+.etat__titre { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.etat__texte  { -fx-font-size: 13px; -fx-text-fill: -gy-texte-2; -fx-max-width: 420; -fx-text-alignment: center; }
+.etat__action { -fx-padding: 6 0 0 0; }
+.etat__zone { -fx-max-width: 999; -fx-max-height: 999; -fx-background-color: transparent; }
+
+.etat__pave--succes { -fx-background-color: -gy-succes-fond; }
+.etat__pave--succes .etat__icone { -fx-fill: -gy-succes-600; }
+.etat__pave--alerte { -fx-background-color: -gy-alerte-fond; }
+.etat__pave--alerte .etat__icone { -fx-fill: -gy-alerte-700; }
+.etat__pave--erreur { -fx-background-color: -gy-erreur-fond; }
+.etat__pave--erreur .etat__icone { -fx-fill: -gy-erreur-600; }
+.etat__pave--info { -fx-background-color: -gy-info-fond; }
+.etat__pave--info .etat__icone { -fx-fill: -gy-info-600; }
+
+/* ===================== 6.2 CHARGEMENT ==================================== */
+/* Pas de spinner geant au centre de l'ecran. Un squelette conserve la
+   geometrie finale, donc la page ne saute pas quand les donnees
+   arrivent (loi n15).                                                       */
+
+.squelette {
+    -fx-background-color: -gy-surface-creuse;
+    -fx-background-radius: 4;
+}
+.squelette--titre       { -fx-pref-height: 12; -fx-pref-width: 160; }
+.squelette--sous-titre  { -fx-pref-height: 10; -fx-pref-width: 240; }
+.squelette--ligne       { -fx-pref-height: 10; -fx-max-width: 999; }
+.squelette--ligne-courte { -fx-pref-height: 10; -fx-pref-width: 90; }
+.squelette--texte       { -fx-pref-height: 12; -fx-max-width: 999; }
+.squelette--bloc        { -fx-pref-height: 56; -fx-max-width: 999; }
+.squelette--carte       { -fx-pref-height: 120; -fx-max-width: 999; }
+.squelette--avatar      { -fx-min-width: 34; -fx-min-height: 34; -fx-max-width: 34; -fx-max-height: 34; -fx-background-radius: 999; }
+.squelette--pave        { -fx-min-width: 30; -fx-min-height: 30; -fx-max-width: 30; -fx-max-height: 30; -fx-background-radius: 8; }
+
+.squelette-entete {
+    -fx-padding: 12 16;
+    -fx-background-color: -gy-surface-2;
+    -fx-border-color: transparent transparent -gy-bordure transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.squelette-ligne {
+    -fx-background-color: -gy-surface;
+    -fx-border-color: transparent transparent -gy-surface-2 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 16;
+    -fx-spacing: 12;
+}
+.squelette-ligne--derniere { -fx-border-width: 0; }
+.squelette-pied { -fx-padding: 12 16; }
+
+/* Chargement DISCRET : pour une petite action a l'interieur d'un
+   panneau. On ne bloque pas toute l'application pour rafraichir une
+   ligne (loi n16 : le chargement est local).                               */
+.chargement-discret { -fx-pref-size: 18; }
+.chargement-discret .progress-indicator-background { -fx-background-color: -gy-surface-creuse; }
+.chargement-discret .progress-indicator-outer-arc { -fx-stroke: -gy-primaire; }
+
+/* Chargement avec libelle : quand l'utilisateur doit attendre plus d'une
+   seconde, un texte dit POURQUOI, pas seulement QUOI. */
+.chargement--inline { -fx-spacing: 8; -fx-alignment: CENTER_LEFT; }
+.chargement__texte { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+
+/* Traitement en cours, cote metier : le bouton se desactive et se
+   signale, mais la donnee precedente reste lisible. */
+.en-traitement {
+    -fx-background-color: -gy-surface-2;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 8;
+    -fx-padding: 12 16;
+    -fx-spacing: 8;
+    -fx-alignment: CENTER_LEFT;
+}
+.en-traitement__texte { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+
+/* ===================== 6.3 ETAT VIDE ===================================== */
+/* LOI N17 - UN ECRAN VIDE N'EST PAS UNE ERREUR, ET IL N'Y A PAS QU'UN
+   VIDE. Ces quatre situations sont DIFFERENTES et ne doivent jamais
+   afficher le meme message :
+
+       AUCUNE DONNEE          il n'existe rien, et c'est normal
+                              "Aucun membre enregistre. Commencez par creer
+                               le premier membre."
+       RECHERCHE SANS RESULTAT il existe des donnees, mais pas celles-la
+                              "Aucun membre ne correspond a vos criteres."
+       FILTRE SANS RESULTAT   il existe des donnees, le filtre est trop
+                              restrictif, on propose d'y toucher
+       AUCUN PERMISSIF        on n'a pas le droit de voir
+                              "Vous n'avez pas acces a cette liste."
+
+   Un etat vide se reconnait a une propriete : il propose toujours une
+   action suivante. S'il n'y en a pas, l'etat est incomplet.                 */
+
+.etat-vide__titre { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.etat-vide__texte  { -fx-font-size: 13px; -fx-text-fill: -gy-texte-2; -fx-text-alignment: center; }
+.etat-vide__criteres { -fx-font-size: 12px; -fx-text-fill: -gy-texte-3; -fx-text-alignment: center; }
+.etat-vide__action  { -fx-padding: 6 0 0 0; }
+
+/* ===================== 6.4 ERREUR ET INDISPONIBILITE ==================== */
+/* LOI N18 - UNE ERREUR DOIT REPONDRE A TROIS QUESTIONS :
+
+       Qu'est-ce qui s'est passe ?   le titre
+       Pourquoi ?                    la cause, en language clair
+       Que puis-je faire ?           le bouton
+
+   "Erreur 500", "Exception", "null" ne sont jamais acceptables a l'ecran.  */
+
+.etat-erreur__titre { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.etat-erreur__texte  { -fx-font-size: 13px; -fx-text-fill: -gy-texte-2; -fx-text-alignment: center; }
+.etat-erreur__detail {
+    -fx-font-size: 11px; -fx-text-fill: -gy-texte-3;
+    -fx-font-family: "Consolas";
+    -fx-text-alignment: center;
+}
+.etat-erreur__action { -fx-padding: 6 0 0 0; }
+
+/* Base de donnees injoignable : l'etat est distinct de l'erreur metier.
+   On ne propose pas "Reessayer" sur une erreur de saisie.                   */
+.etat-indisponible__bandeau {
+    -fx-background-color: -gy-erreur-fond;
+    -fx-border-color: -gy-erreur-bordure;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 14 16;
+    -fx-spacing: 10;
+    -fx-alignment: CENTER_LEFT;
+}
+.etat-indisponible__titre { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -gy-erreur-texte; }
+.etat-indisponible__texte  { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+
+/* Donnees conservees mais perimees : l'ecran est visible et signale.      */
+.donnees-perimees {
+    -fx-background-color: -gy-alerte-fond;
+    -fx-border-color: -gy-alerte-bordure;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 12 14;
+    -fx-spacing: 8;
+    -fx-alignment: CENTER_LEFT;
+}
+.donnees-perimees__texte { -fx-font-size: 12px; -fx-text-fill: -gy-alerte-texte; }
+
+/* ===================== 6.5 ABSENCE DE PERMISSION ======================== */
+/* LOI N19 - L'INTERFACE N'EST JAMAIS LA SECURITE. Un bouton masque
+   n'empeche rien. L'autorisation est verifiee dans la couche service.
+   Cet etat explique donc POURQUOI l'element manque, et donne le chemin
+   de sortie, au lieu d'afficher un ecran vide sans explication.            */
+
+.etat-permission__titre { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.etat-permission__texte  { -fx-font-size: 13px; -fx-text-fill: -gy-texte-2; -fx-text-alignment: center; }
+.etat-permission__role   { -fx-font-size: 12px; -fx-text-fill: -gy-texte-3; -fx-text-alignment: center; }
+.etat-permission__action { -fx-padding: 6 0 0 0; }
+
+/* Action non autorisee : le controle reste lisible, il est desactive, et
+   une infobulle explique. On ne le cache pas silencieusement.              */
+.action-refusee { -fx-opacity: 0.55; -fx-cursor: not-allowed; }
+
+.bandeau-lecture-seule {
+    -fx-background-color: -gy-info-fond;
+    -fx-border-color: -gy-info-bordure;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 12 14;
+    -fx-spacing: 8;
+    -fx-alignment: CENTER_LEFT;
+}
+.bandeau-lecture-seule__texte { -fx-font-size: 12px; -fx-text-fill: -gy-info-texte; }
+
+/* ===================== 6.6 CHAMP INVALIDE =============================== */
+/* L'erreur se lit SOUS le champ qui la provoque, et elle ne disparait pas
+   quand le champ perd le focus : l'utilisateur doit pouvoir la relire.     */
+
+.champ-erreur-bloc { -fx-spacing: 4; }
+.champ__erreur {
+    -fx-font-size: 11px;
+    -fx-text-fill: -gy-erreur-texte;
+    -fx-padding: 0 0 0 2;
+}
+.champ__erreur .etat__icone { -fx-fill: -gy-erreur-600; -fx-font-size: 11px; }
+
+.formulaire-erreur-global {
+    -fx-background-color: -gy-erreur-fond;
+    -fx-border-color: -gy-erreur-bordure;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 12 14;
+    -fx-spacing: 8;
+    -fx-alignment: CENTER_LEFT;
+}
+.formulaire-erreur-global__titre { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -gy-erreur-texte; }
+.formulaire-erreur-global__liste  { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }

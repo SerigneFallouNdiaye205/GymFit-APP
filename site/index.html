@@ -1,0 +1,630 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GymFit — Coque d'application</title>
+    <style>
+      :root {
+        --nav-bg: #0B2447;
+        --nav-deep: #081B3A;
+        --page-bg: #EEF3FB;
+        --panel-bg: #FFFFFF;
+        --header-bg: #FFFFFF;
+        --primary: #2563EB;
+        --primary-soft: #EAF0FA;
+        --text-main: #16264A;
+        --text-soft: #6B7A99;
+        --text-muted: #9FB3D1;
+        --line: #E6EBF3;
+        --gold: #F5B921;
+        --success: #1FA75A;
+        --danger: #E5484D;
+        --shadow: rgba(22, 38, 74, 0.06);
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--nav-bg);
+        font-family: "Inter", "Segoe UI", sans-serif;
+        color: var(--text-main);
+      }
+
+      body {
+        min-height: 100vh;
+      }
+
+      button, input {
+        font: inherit;
+      }
+
+      .app-shell {
+        display: flex;
+        width: 100%;
+        height: 100vh;
+        background: var(--page-bg);
+      }
+
+      .sidebar {
+        position: relative;
+        width: 224px;
+        height: 100vh;
+        background: linear-gradient(180deg, var(--nav-bg) 0%, var(--nav-deep) 100%);
+        color: #fff;
+        padding: 10px 0 0;
+      }
+
+      .sidebar__brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        height: 112px;
+        margin-bottom: 8px;
+      }
+
+      .brand-mark {
+        width: 80px;
+        height: 50px;
+        margin-top: 2px;
+      }
+
+      .brand-mark svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .brand-wordmark {
+        margin-top: 6px;
+        font-weight: 800;
+        font-size: 24px;
+        line-height: 1;
+        letter-spacing: 0.02em;
+        display: flex;
+        align-items: baseline;
+      }
+
+      .brand-wordmark__gym {
+        color: white;
+      }
+
+      .brand-wordmark__fit {
+        color: var(--gold);
+      }
+
+      .brand-workspace {
+        margin-top: 8px;
+        font-size: 13px;
+        font-weight: 400;
+        color: var(--text-muted);
+      }
+
+      .sidebar__nav {
+        padding-top: 6px;
+      }
+
+      .nav-item {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: calc(100% - 24px);
+        height: 39px;
+        margin: 0 12px;
+        padding: 0 0 0 14px;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        color: rgba(255,255,255,0.9);
+        text-align: left;
+        cursor: pointer;
+        transition: background 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .nav-item:hover {
+        background: rgba(255,255,255,0.08);
+      }
+
+      .nav-item:focus-visible {
+        outline: 2px solid rgba(133, 190, 255, 0.9);
+        outline-offset: 2px;
+      }
+
+      .nav-item--active {
+        background: var(--primary);
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+      }
+
+      .nav-item__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        margin-right: 12px;
+        flex-shrink: 0;
+      }
+
+      .nav-item__icon svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+      }
+
+      .nav-item span:last-child {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: 0;
+      }
+
+      .nav-item--active span:last-child {
+        font-weight: 600;
+      }
+
+      .nav-section-title {
+        margin: 16px 0 8px 24px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: var(--text-muted);
+        text-transform: uppercase;
+      }
+
+      .sidebar__bottom {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding-bottom: 18px;
+      }
+
+      .sidebar-divider {
+        width: calc(100% - 24px);
+        height: 1px;
+        margin: 0 12px 18px;
+        background: rgba(255,255,255,0.15);
+      }
+
+      .sidebar-divider--bottom {
+        margin-top: 16px;
+      }
+
+      .nav-item--footer {
+        margin-bottom: 6px;
+      }
+
+      .main-panel {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 0;
+        background: var(--page-bg);
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        height: 64px;
+        background: var(--header-bg);
+        box-shadow: 0 1px 6px rgba(22, 38, 74, 0.06);
+        padding: 0 0 0 8px;
+      }
+
+      .hamburger {
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 4px;
+        width: 24px;
+        height: 24px;
+        border: 0;
+        background: transparent;
+        padding: 0;
+        margin-left: 18px;
+        cursor: pointer;
+      }
+
+      .hamburger span {
+        display: block;
+        width: 20px;
+        height: 2.5px;
+        background: var(--text-main);
+        border-radius: 2px;
+      }
+
+      .page-title {
+        margin: 0 0 0 22px;
+        font-size: 22px;
+        font-weight: 800;
+        line-height: 1;
+        color: var(--text-main);
+      }
+
+      .topbar__actions {
+        display: flex;
+        align-items: center;
+        margin-left: auto;
+        margin-right: 18px;
+        gap: 18px;
+      }
+
+      .search {
+        display: flex;
+        align-items: center;
+        width: 258px;
+        height: 35px;
+        background: var(--primary-soft);
+        border-radius: 999px;
+        padding: 0 14px;
+        color: var(--text-soft);
+      }
+
+      .search svg {
+        width: 18px;
+        height: 18px;
+        fill: var(--text-main);
+        opacity: 0.9;
+        flex-shrink: 0;
+      }
+
+      .search input {
+        width: 100%;
+        border: 0;
+        background: transparent;
+        color: var(--text-soft);
+        font-size: 12px;
+        padding-left: 10px;
+        outline: none;
+      }
+
+      .divider {
+        width: 1px;
+        height: 36px;
+        background: var(--line);
+      }
+
+      .time-block {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 124px;
+      }
+
+      .time-block__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        color: var(--text-main);
+      }
+
+      .time-block__icon svg {
+        width: 22px;
+        height: 22px;
+        fill: currentColor;
+      }
+
+      .time-block__text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .time-block__time {
+        font-size: 13px;
+        line-height: 1.1;
+        font-weight: 700;
+        color: var(--text-main);
+      }
+
+      .time-block__date {
+        font-size: 11px;
+        line-height: 1.2;
+        font-weight: 400;
+        color: var(--text-soft);
+      }
+
+      .profile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 142px;
+      }
+
+      .profile__avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--nav-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+        font-size: 15px;
+      }
+
+      .profile__meta {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .profile__name {
+        font-size: 13px;
+        line-height: 1.2;
+        font-weight: 700;
+        color: var(--text-main);
+      }
+
+      .profile__role {
+        font-size: 11px;
+        line-height: 1.2;
+        font-weight: 400;
+        color: var(--text-soft);
+      }
+
+      .profile__chevron {
+        width: 16px;
+        height: 16px;
+        fill: #5C6B86;
+        margin-left: 6px;
+      }
+
+      .page-content {
+        flex: 1;
+        background: var(--page-bg);
+        position: relative;
+      }
+
+      .page-content__empty {
+        position: absolute;
+        inset: 26px 0 0 0;
+        background: transparent;
+      }
+
+      .page-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 33px;
+        padding: 0 24px 0 14px;
+        font-size: 10px;
+        color: var(--text-soft);
+        background: transparent;
+      }
+
+      .page-footer__left,
+      .page-footer__right {
+        display: flex;
+        align-items: center;
+        min-height: 1px;
+      }
+
+      .page-footer__left {
+        gap: 8px;
+      }
+
+      .status-dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--success);
+        box-shadow: 0 0 0 1px rgba(31, 167, 90, 0.2);
+      }
+
+      .page-footer__right {
+        color: #9AA6BD;
+        margin-right: 2px;
+      }
+
+      @media (max-width: 1100px) {
+        .topbar__actions {
+          gap: 10px;
+          margin-right: 12px;
+        }
+
+        .search {
+          width: 200px;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .sidebar {
+          width: 200px;
+        }
+
+        .page-title {
+          margin-left: 12px;
+        }
+
+        .search {
+          width: 160px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navigation principale">
+        <div class="sidebar__brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 86 54" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo GymFit">
+              <g fill="#F5B921">
+                <circle cx="44" cy="10" r="8"/>
+                <path d="M20 22.5c6-8 17-11 24-11s18 3 24 11l-5.4 15.5H25.4L20 22.5Z"/>
+                <rect x="9" y="21" width="10" height="16" rx="5" transform="rotate(-16 14 29)"/>
+                <rect x="67" y="21" width="10" height="16" rx="5" transform="rotate(16 72 29)"/>
+                <rect x="38" y="21" width="12" height="16" rx="4"/>
+                <rect x="22" y="34" width="42" height="6" rx="3"/>
+              </g>
+            </svg>
+          </div>
+          <div class="brand-wordmark" aria-label="GymFit">
+            <span class="brand-wordmark__gym">GYM</span><span class="brand-wordmark__fit">FIT</span>
+          </div>
+          <div class="brand-workspace">Espace Administrateur</div>
+        </div>
+
+        <nav class="sidebar__nav" aria-label="Menu principal">
+          <button class="nav-item nav-item--active" type="button">
+            <span class="nav-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+            </span>
+            <span>Tableau de bord</span>
+          </button>
+
+          <div class="nav-section-title">Gestion</div>
+
+          <button class="nav-item" type="button">
+            <span class="nav-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 11.5a3 3 0 1 1 0-6a3 3 0 0 1 0 6Zm6 0a3 3 0 1 1 0-6a3 3 0 0 1 0 6ZM5 17.5c.8-1.7 2.6-2.9 4.8-2.9h4.4c2.2 0 4 .9 4.8 2.9H5Zm15-11.5a2 2 0 1 0-4 0a2 2 0 0 0 4 0Zm-1 9.3a3.7 3.7 0 0 1 2.5 3.2H17.2a4.9 4.9 0 0 0-1.5-2.8l.8-2.6Z"/></svg>
+            </span>
+            <span>Adhérents</span>
+          </button>
+
+          <button class="nav-item" type="button">
+            <span class="nav-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1 5h8v2H8V7Zm0 4h8v2H8v-2Zm0 4h5v2H8v-2Z"/></svg>
+            </span>
+            <span>Abonnements</span>
+          </button>
+
+          <button class="nav-item" type="button">
+            <span class="nav-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3h9A2.5 2.5 0 0 1 19 5.5v13A2.5 2.5 0 0 1 16.5 21h-9A2.5 2.5 0 0 1 5 18.5v-13Zm3 2h8v2H8v-2Zm0 4h8v2H8v-2Zm0 4h5v2H8v-2Z"/></svg>
+            </span>
+            <span>Paiements</span>
+          </button>
+
+          <button class="nav-item" type="button">
+            <span class="nav-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1 4h10v2H7V6Zm0 4h6v2H7v-2Zm0 4h10v2H7v-2Z"/></svg>
+            </span>
+            <span>Séances</span>
+          </button>
+
+          <button class="nav-item" type="button">
+            <span class="nav-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7 3.5A2.5 2.5 0 0 0 4.5 6v12A2.5 2.5 0 0 0 7 20.5h10A2.5 2.5 0 0 0 19.5 18V6A2.5 2.5 0 0 0 17 3.5H7Zm2 4h6v2H9v-2Zm0 4h6v2H9v-2Zm0 4h4v2H9v-2Z"/></svg>
+            </span>
+            <span>Programmes</span>
+          </button>
+
+          <button class="nav-item" type="button">
+            <span class="nav-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.5a5.5 5.5 0 1 1 0 11a5.5 5.5 0 0 1 0-11Zm0 13.5c-4.2 0-7.5 2.2-7.5 5A1.5 1.5 0 0 0 6 22.5h12a1.5 1.5 0 0 0 1.5-1.5c0-2.8-3.3-5-7.5-5Z"/></svg>
+            </span>
+            <span>Coachs</span>
+          </button>
+
+          <div class="nav-section-title">Exploitation</div>
+
+          <button class="nav-item" type="button">
+            <span class="nav-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2h11A2.5 2.5 0 0 1 20 4.5v15A2.5 2.5 0 0 1 17.5 22h-11A2.5 2.5 0 0 1 4 19.5v-15Zm3 3h10v2H7v-2Zm0 4h10v2H7v-2Zm0 4h6v2H7v-2Z"/></svg>
+            </span>
+            <span>Rapports</span>
+          </button>
+
+          <div class="nav-section-title">Système</div>
+
+          <button class="nav-item" type="button">
+            <span class="nav-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a8.5 8.5 0 0 1 8.33 6.77A7.5 7.5 0 0 1 17.4 18a8.5 8.5 0 0 1-10.8 0A7.5 7.5 0 0 1 3.67 9.77A8.5 8.5 0 0 1 12 3Zm0 3a5.5 5.5 0 0 0-5.1 3.6 4.5 4.5 0 0 0 1.4 5.3A5.5 5.5 0 0 0 12 18a5.5 5.5 0 0 0 5.5-5.5A5.5 5.5 0 0 0 12 6Zm0 2.5a3 3 0 1 1 0 6a3 3 0 0 1 0-6Z"/></svg>
+            </span>
+            <span>Comptes</span>
+          </button>
+
+          <button class="nav-item" type="button">
+            <span class="nav-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.8 11.9A8.3 8.3 0 0 0 20 11.5a8.7 8.7 0 0 0-8.5-8.5A8.7 8.7 0 0 0 3.1 9.9a8.7 8.7 0 0 0 1.2 9.2a8.8 8.8 0 0 0 7.7 3.4a8.7 8.7 0 0 0 7-4.2l1.5 1.5 1.4-1.4-1.5-1.5Zm-7.8 1.6a4.3 4.3 0 1 1 0-8.6a4.3 4.3 0 0 1 0 8.6Z"/></svg>
+            </span>
+            <span>Paramètres</span>
+          </button>
+        </nav>
+
+        <div class="sidebar__bottom">
+          <div class="sidebar-divider" aria-hidden="true"></div>
+
+          <button class="nav-item nav-item--footer" type="button">
+            <span class="nav-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 5.5a1 1 0 0 1 1-1h4.5A2.5 2.5 0 0 1 21 7v10a2.5 2.5 0 0 1-2.5 2.5H14a1 1 0 0 1-1-1v-2h6v-2h-6v-2h6V8h-6V5.5Zm-7 6a1 1 0 0 1 0-2h6V7.3l4.3 4.2-4.3 4.2v-2.9H6Z"/></svg>
+            </span>
+            <span>Réduire le menu</span>
+          </button>
+
+          <button class="nav-item nav-item--footer" type="button">
+            <span class="nav-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v8.5h4.4a1 1 0 0 1 .7 1.7l-5.5 5.5a1 1 0 0 1-1.4 0l-5.5-5.5a1 1 0 0 1 .7-1.7H10V3ZM4 17.5a1 1 0 0 1 1-1h2a1 1 0 0 1 0 2H5a1 1 0 0 1-1-1Z"/></svg>
+            </span>
+            <span>Déconnexion</span>
+          </button>
+
+          <div class="sidebar-divider sidebar-divider--bottom" aria-hidden="true"></div>
+        </div>
+      </aside>
+
+      <div class="main-panel">
+        <header class="topbar" aria-label="En-tête de l'application">
+          <button class="hamburger" type="button" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+
+          <h1 class="page-title">Tableau de bord</h1>
+
+          <div class="topbar__actions">
+            <label class="search" aria-label="Recherche">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.8l4.7 4.7 1.4-1.4-4.7-4.7A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11a5.5 5.5 0 0 0 0-11Z"/></svg>
+              <input type="text" value="Rechercher un adhérent, une séance…" aria-label="Rechercher" readOnly />
+            </label>
+
+            <div class="divider" aria-hidden="true"></div>
+
+            <div class="time-block" aria-label="Heure et date">
+              <div class="time-block__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.5a9.5 9.5 0 1 1 0 19a9.5 9.5 0 0 1 0-19Zm0 2a7.5 7.5 0 1 0 0 15a7.5 7.5 0 0 0 0-15Zm1 2h-2v6.5H16v-2h-3V6.5Z"/></svg>
+              </div>
+              <div class="time-block__text">
+                <div class="time-block__time">10:24</div>
+                <div class="time-block__date">17 avr. 2025</div>
+              </div>
+            </div>
+
+            <div class="divider" aria-hidden="true"></div>
+
+            <div class="profile" aria-label="Profil utilisateur">
+              <div class="profile__avatar" aria-label="Avatar">A</div>
+              <div class="profile__meta">
+                <div class="profile__name">Admin</div>
+                <div class="profile__role">Administrateur</div>
+              </div>
+              <svg class="profile__chevron" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5H7Z"/></svg>
+            </div>
+          </div>
+        </header>
+
+        <main class="page-content" aria-label="Contenu principal">
+          <div class="page-content__empty" aria-hidden="true"></div>
+        </main>
+
+        <footer class="page-footer" aria-label="Pied de page">
+          <div class="page-footer__left">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Connexion à la base de données : MariaDB | GymFit</span>
+          </div>
+          <div class="page-footer__right">GymFit - Gestion de salle de sport | Version 1.0</div>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

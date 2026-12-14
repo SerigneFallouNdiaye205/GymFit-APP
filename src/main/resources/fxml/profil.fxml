@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import com.sallesport.ui.data.BoutonRetour?>
+<?import com.sallesport.ui.form.ChampMotDePasse?>
+
+
+<VBox styleClass="page"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.sallesport.controller.ProfilController">
+
+    <VBox styleClass="page__corps" VBox.vgrow="ALWAYS">
+
+        <!-- ================= EN-TÊTE ================= -->
+        <HBox styleClass="entete-page">
+            <BoutonRetour fx:id="boutonRetour" />
+            <VBox spacing="4">
+                <Label text="Mon profil" styleClass="entete-page__titre"/>
+                <Label text="Consultez vos informations, mettez à jour vos coordonnées et votre photo, ou changez votre mot de passe."
+                       wrapText="true" styleClass="entete-page__description"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="boutonEnregistrer" text="Enregistrer"
+                    onAction="#onEnregistrer"
+                    styleClass="btn, btn--primaire, btn--icone-avant">
+                <graphic>
+                    <FontIcon iconLiteral="fa-save" styleClass="btn__icone"/>
+                </graphic>
+            </Button>
+        </HBox>
+
+        <ScrollPane fitToWidth="true" styleClass="defilement-transparent" VBox.vgrow="ALWAYS">
+            <VBox spacing="16">
+
+                <padding>
+                    <Insets top="4" right="4" bottom="4" left="4"/>
+                </padding>
+
+                <!-- ================= IDENTITÉ ================= -->
+                <VBox spacing="12" styleClass="carte">
+                    <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="10" styleClass="carte__entete">
+                        <StackPane styleClass="carte-stat__icone-fond"
+                                   minWidth="36" minHeight="36" maxWidth="36" maxHeight="36">
+                            <FontIcon iconLiteral="fa-id-card" styleClass="carte-stat__icone"/>
+                        </StackPane>
+                        <Label text="Identité" styleClass="carte__titre" maxWidth="Infinity"/>
+                    </HBox>
+
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <StackPane fx:id="zoneAvatar"
+                                   minWidth="72" minHeight="72" maxWidth="72" maxHeight="72"/>
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label fx:id="nomComplet" text="—" styleClass="t-section"/>
+                            <Label fx:id="roleAffiche" text="—" styleClass="t-legende"/>
+                            <Label fx:id="detailsCompte" text="—" wrapText="true" styleClass="t-petit"/>
+                        </VBox>
+                        <HBox spacing="8" alignment="CENTER_RIGHT">
+                            <Button fx:id="boutonPhoto" text="Changer la photo"
+                                    onAction="#onChoisirPhoto"
+                                    styleClass="btn, btn--secondaire, btn--icone-avant">
+                                <graphic>
+                                    <FontIcon iconLiteral="fa-camera" styleClass="btn__icone"/>
+                                </graphic>
+                            </Button>
+                            <Button fx:id="boutonSupprimerPhoto" text="Supprimer"
+                                    onAction="#onSupprimerPhoto"
+                                    styleClass="btn, btn--danger, btn--icone-avant">
+                                <graphic>
+                                    <FontIcon iconLiteral="fa-trash" styleClass="btn__icone"/>
+                                </graphic>
+                            </Button>
+                        </HBox>
+                    </HBox>
+
+                    <VBox spacing="8">
+                        <Label text="Avatars proposés" styleClass="t-legende"/>
+                        <FlowPane fx:id="zoneAvatarsPreset" hgap="10" vgap="10" prefWrapLength="520"/>
+                    </VBox>
+                </VBox>
+
+                <!-- ================= COORDONNÉES ================= -->
+                <VBox fx:id="carteCoordonnees" spacing="12" styleClass="carte">
+                    <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="10" styleClass="carte__entete">
+                        <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--info"
+                                   minWidth="36" minHeight="36" maxWidth="36" maxHeight="36">
+                            <FontIcon iconLiteral="fa-address-book"
+                                      styleClass="carte-stat__icone, carte-stat__icone--info"/>
+                        </StackPane>
+                        <Label text="Coordonnées" styleClass="carte__titre" maxWidth="Infinity"/>
+                    </HBox>
+
+                    <HBox spacing="16">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Téléphone" styleClass="t-legende"/>
+                            <TextField fx:id="champTelephone" promptText="+000 00 00 00 00"
+                                       styleClass="champ" minWidth="0"/>
+                        </VBox>
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Adresse e-mail" styleClass="t-legende"/>
+                            <TextField fx:id="champEmail" promptText="vous@exemple.com"
+                                       styleClass="champ" minWidth="0"/>
+                        </VBox>
+                    </HBox>
+
+                    <VBox spacing="4">
+                        <Label text="Adresse postale" styleClass="t-legende"/>
+                        <TextField fx:id="champAdresse" promptText="Rue, quartier, ville"
+                                   styleClass="champ"/>
+                    </VBox>
+
+                    <Label text="Votre nom, votre numéro d'adhérent et votre date d'inscription sont gérés par l'accueil."
+                           wrapText="true" styleClass="t-petit"/>
+                </VBox>
+
+                <!-- ================= SÉCURITÉ ================= -->
+                <VBox spacing="12" styleClass="carte">
+                    <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="10" styleClass="carte__entete">
+                        <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--alerte"
+                                   minWidth="36" minHeight="36" maxWidth="36" maxHeight="36">
+                            <FontIcon iconLiteral="fa-lock"
+                                      styleClass="carte-stat__icone, carte-stat__icone--alerte"/>
+                        </StackPane>
+                        <Label text="Sécurité" styleClass="carte__titre" maxWidth="Infinity"/>
+                    </HBox>
+
+                    <HBox spacing="16">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Mot de passe actuel" styleClass="t-legende"/>
+                            <ChampMotDePasse fx:id="champMotDePasseActuel"
+                                                                  promptText="Votre mot de passe actuel"/>
+                        </VBox>
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Nouveau mot de passe" styleClass="t-legende"/>
+                            <ChampMotDePasse fx:id="champNouveauMotDePasse"
+                                                                  promptText="Au moins 8 caractères et un chiffre"/>
+                        </VBox>
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Confirmation" styleClass="t-legende"/>
+                            <ChampMotDePasse fx:id="champConfirmationMotDePasse"
+                                                                  promptText="Répétez le nouveau mot de passe"/>
+                        </VBox>
+                    </HBox>
+
+                    <HBox spacing="16" alignment="CENTER_LEFT">
+                        <Label text="Le mot de passe actuel est exigé pour confirmer votre identité."
+                               wrapText="true" styleClass="t-petit" HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="boutonChangerMotDePasse" text="Changer le mot de passe"
+                                onAction="#onChangerMotDePasse"
+                                styleClass="btn, btn--secondaire, btn--icone-avant">
+                            <graphic>
+                                <FontIcon iconLiteral="fa-key" styleClass="btn__icone"/>
+                            </graphic>
+                        </Button>
+                    </HBox>
+                </VBox>
+
+                <Region minHeight="8"/>
+
+            </VBox>
+        </ScrollPane>
+
+    </VBox>
+</VBox>

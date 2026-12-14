@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sallesport.controller.DashboardMembreController"
+            fitToWidth="true"
+            styleClass="defilement-transparent">
+
+    <fx:define>
+        <ToggleGroup fx:id="groupeOngletsSeance"/>
+        <ToggleGroup fx:id="groupeJoursSeance"/>
+    </fx:define>
+
+    <VBox styleClass="coquille-contenu" spacing="20">
+
+        <fx:define>
+            <ToggleGroup fx:id="groupeOngletsSeance"/>
+            <ToggleGroup fx:id="groupeJoursSeance"/>
+        </fx:define>
+
+        <padding>
+            <Insets top="24" right="16" bottom="24" left="16"/>
+        </padding>
+
+        <HBox spacing="20" alignment="CENTER_LEFT" styleClass="carte--accueil">
+            <StackPane styleClass="accueil__icone-fond"
+                       minWidth="56" minHeight="56" maxWidth="56" maxHeight="56">
+                <FontIcon iconLiteral="fa-home" styleClass="accueil__icone"/>
+            </StackPane>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label fx:id="titrePage" text="Mon espace" styleClass="t-display"/>
+                <Label fx:id="descriptionPage" text="Votre parcours à la salle de sport."
+                       wrapText="true" styleClass="t-petit"/>
+            </VBox>
+        </HBox>
+
+        <!-- ================= IDENTITE ================= -->
+        <HBox fx:id="carteAccueil" spacing="20" alignment="CENTER_LEFT" styleClass="carte--accueil">
+
+            <StackPane fx:id="emplacementAvatarAccueil"/>
+
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label fx:id="nomMembre" text="—" styleClass="t-display"/>
+                <Label text="Espace en lecture seule : toute modification se fait à l'accueil de la salle."
+                       wrapText="true" styleClass="t-petit"/>
+            </VBox>
+
+            <Label fx:id="badgeJoursRestants" text="—" styleClass="badge, badge--neutre"/>
+
+        </HBox>
+
+        <!-- ================= INDICATEURS RAPIDES ================= -->
+        <GridPane fx:id="ligneIndicateurs" hgap="16" vgap="16"
+                  styleClass="page-indicateurs">
+
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.333"/>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.333"/>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.334"/>
+            </columnConstraints>
+
+            <HBox GridPane.columnIndex="0" spacing="12" alignment="CENTER_LEFT" styleClass="carte-stat">
+                <StackPane styleClass="carte-stat__icone-fond"
+                           minWidth="40" minHeight="40" maxWidth="40" maxHeight="40">
+                    <FontIcon iconLiteral="fa-hourglass-half" styleClass="carte-stat__icone"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Abonnement" styleClass="carte-stat__label"/>
+                    <Label fx:id="statJoursRestants" text="—" styleClass="carte-stat__valeur"/>
+                    <Label fx:id="statJoursRestantsMeta" text="Jours restants" styleClass="carte-stat__meta"/>
+                </VBox>
+            </HBox>
+
+            <HBox GridPane.columnIndex="1" spacing="12" alignment="CENTER_LEFT" styleClass="carte-stat">
+                <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--info"
+                           minWidth="40" minHeight="40" maxWidth="40" maxHeight="40">
+                    <FontIcon iconLiteral="fa-calendar" styleClass="carte-stat__icone, carte-stat__icone--info"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Prochaine séance" styleClass="carte-stat__label"/>
+                    <Label fx:id="statProchaineSeance" text="—" styleClass="carte-stat__valeur"/>
+                    <Label fx:id="statProchaineSeanceMeta" text="Aucune séance inscrite" styleClass="carte-stat__meta"/>
+                </VBox>
+            </HBox>
+
+            <HBox GridPane.columnIndex="2" spacing="12" alignment="CENTER_LEFT" styleClass="carte-stat">
+                <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--alerte"
+                           minWidth="40" minHeight="40" maxWidth="40" maxHeight="40">
+                    <FontIcon iconLiteral="fa-bell" styleClass="carte-stat__icone, carte-stat__icone--alerte"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Notifications" styleClass="carte-stat__label"/>
+                    <Label fx:id="statNotificationsNonLues" text="—" styleClass="carte-stat__valeur"/>
+                    <Label fx:id="statNotificationsMeta" text="Non lues" styleClass="carte-stat__meta"/>
+                </VBox>
+            </HBox>
+
+        </GridPane>
+
+        <!-- ================= PROCHAINE SEANCE (MISE EN AVANT) ================= -->
+        <VBox fx:id="carteProchaineSeance" spacing="12" styleClass="carte"
+              visible="false" managed="false">
+            <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="10" styleClass="carte__entete">
+                <Label text="Prochaine séance" styleClass="carte__titre" maxWidth="Infinity"/>
+                <FontIcon iconLiteral="fa-clock-o" styleClass="carte__sous-icone"/>
+            </HBox>
+            <VBox fx:id="blocProchaineSeance" spacing="4"/>
+        </VBox>
+
+        <!-- ================= MON ABONNEMENT ================= -->
+        <VBox fx:id="carteAbonnement" spacing="12" styleClass="carte">
+            <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="10" styleClass="carte__entete">
+                <Label text="Mon abonnement" styleClass="carte__titre" maxWidth="Infinity"/>
+                <FontIcon iconLiteral="fa-id-card" styleClass="carte__sous-icone"/>
+            </HBox>
+            <HBox spacing="24" alignment="CENTER_LEFT">
+                <VBox spacing="2">
+                    <Label fx:id="typeAbonnement" text="—" styleClass="t-section"/>
+                    <Label text="Formule en cours" styleClass="t-legende"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label fx:id="finAbonnement" text="—" styleClass="t-corps"/>
+                    <Label text="Date de fin" styleClass="t-legende"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label fx:id="statutAbonnement" text="—" styleClass="t-corps"/>
+                    <Label text="Statut en base" styleClass="t-legende"/>
+                </VBox>
+            </HBox>
+            <VBox fx:id="blocJaugeAbonnement" spacing="4"
+                  visible="false" managed="false">
+                <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="8">
+                    <Label text="Temps écoulé" styleClass="jauge-label--strong"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="texteJaugeAbonnement" text="—" styleClass="jauge-label"/>
+                </HBox>
+                <StackPane fx:id="pisteJaugeAbonnement" styleClass="jauge">
+                    <Region fx:id="jaugeAbonnement" styleClass="jauge__remplissage" minHeight="6"/>
+                </StackPane>
+                <Label fx:id="legendeJaugeAbonnement" text="" styleClass="jauge__legende"/>
+            </VBox>
+
+            <VBox fx:id="sectionHistoriqueAbonnements" spacing="4"
+                  visible="false" managed="false">
+                <Label text="Historique des abonnements" styleClass="carte__titre"/>
+                <VBox fx:id="blocHistoriqueAbonnements" spacing="4"/>
+            </VBox>
+        </VBox>
+
+        <!-- ================= MA CARTE D'ADHERENT ================= -->
+        <VBox fx:id="carteQrPresence" spacing="12" styleClass="carte"
+              visible="false" managed="false">
+            <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="10" styleClass="carte__entete">
+                <Label text="Ma carte d'adhérent" styleClass="carte__titre" maxWidth="Infinity"/>
+                <FontIcon iconLiteral="fa-id-card" styleClass="carte__sous-icone"/>
+            </HBox>
+
+            <Label text="Retrouvez votre carte d'adhérent et votre QR de pointage sur l'écran dédié."
+                   wrapText="true" styleClass="t-petit"/>
+            <HBox alignment="CENTER_LEFT">
+                <Button fx:id="boutonVoirCarte" text="Voir ma carte"
+                        onAction="#onVoirCarte" styleClass="btn, btn--primaire, btn--sm, btn--icone-avant">
+                    <graphic><FontIcon iconLiteral="fa-id-card-o" styleClass="btn__icone"/></graphic>
+                </Button>
+            </HBox>
+        </VBox>
+
+        <!-- ================= MES SEANCES ================= -->
+        <VBox fx:id="carteSeances" spacing="12" styleClass="carte">
+            <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="10" styleClass="carte__entete">
+                <Label fx:id="titreSeances" text="Mes prochaines séances"
+                       styleClass="carte__titre" maxWidth="Infinity"/>
+                <FontIcon iconLiteral="fa-calendar" styleClass="carte__sous-icone"/>
+            </HBox>
+            <VBox fx:id="blocSeances" spacing="4"/>
+            <Label fx:id="notePresences"
+                   text="Cette liste reflète vos inscriptions ; elle ne confirme pas à elle seule votre présence effective."
+                   wrapText="true" styleClass="t-petit" visible="false" managed="false"/>
+            <VBox fx:id="blocPlanningSeances" spacing="14" visible="false" managed="false">
+                <HBox spacing="8" styleClass="booking-tabs">
+                    <ToggleButton fx:id="ongletDecouvrir" text="Découvrir des séances"
+                                  toggleGroup="$groupeOngletsSeance" selected="true"
+                                  onAction="#onOngletDecouvrir"
+                                  styleClass="btn, btn--secondaire, booking-tab"/>
+                    <ToggleButton fx:id="ongletReservations" text="Mes réservations"
+                                  toggleGroup="$groupeOngletsSeance"
+                                  onAction="#onOngletReservations"
+                                  styleClass="btn, btn--secondaire, booking-tab"/>
+                </HBox>
+
+                <VBox fx:id="vueDecouvrirSeances" spacing="12">
+                    <HBox spacing="8">
+                        <TextField fx:id="rechercheSeances" promptText="Rechercher un cours ou un coach"
+                                   styleClass="champ" HBox.hgrow="ALWAYS"/>
+                        <ComboBox fx:id="filtreTypeSeance" promptText="Tous les types"
+                                  styleClass="champ, champ--filtre" prefWidth="180"/>
+                        <ComboBox fx:id="filtrePlacesSeance" promptText="Toutes les disponibilités"
+                                  styleClass="champ, champ--filtre" prefWidth="210"/>
+                    </HBox>
+                    <HBox spacing="8" alignment="CENTER_LEFT" styleClass="booking-week-nav">
+                        <Button text="Précédente" onAction="#onSemaineSeancesPrecedente"
+                                styleClass="btn, btn--secondaire, btn--sm"/>
+                        <Button text="Cette semaine" onAction="#onSemaineSeancesCourante"
+                                styleClass="btn, btn--secondaire, btn--sm"/>
+                        <Button text="Suivante" onAction="#onSemaineSeancesSuivante"
+                                styleClass="btn, btn--secondaire, btn--sm"/>
+                        <Label fx:id="semaineSeances" styleClass="t-legende"/>
+                    </HBox>
+                    <FlowPane fx:id="joursSemaineSeances" hgap="8" vgap="8"/>
+                    <Label fx:id="resumeCatalogueSeances" styleClass="t-petit"/>
+                    <VBox fx:id="listePlanningSeances" spacing="12"/>
+                </VBox>
+
+                <VBox fx:id="vueReservationsSeances" spacing="12" visible="false" managed="false">
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label fx:id="resumeReservationsSeances" styleClass="t-petit"
+                               HBox.hgrow="ALWAYS"/>
+                        <ComboBox fx:id="filtreReservationsSeances" styleClass="champ, champ--filtre"
+                                  prefWidth="190"/>
+                    </HBox>
+                    <VBox fx:id="listeReservationsSeances" spacing="12"/>
+                </VBox>
+            </VBox>
+        </VBox>
+
+        <VBox fx:id="blocPlanningSeances" spacing="16" styleClass="carte"
+              visible="false" managed="false">
+            <HBox alignment="CENTER_LEFT" spacing="10" styleClass="carte__entete">
+                <Label text="Réserver une séance" styleClass="carte__titre" HBox.hgrow="ALWAYS"/>
+                <FontIcon iconLiteral="fa-calendar" styleClass="carte__sous-icone"/>
+            </HBox>
+
+            <HBox spacing="8" styleClass="booking-tabs">
+                <ToggleButton fx:id="ongletDecouvrir" text="Découvrir les séances"
+                              toggleGroup="$groupeOngletsSeance" selected="true"
+                              onAction="#onOngletDecouvrir"
+                              styleClass="btn, btn--secondaire, booking-tab"/>
+                <ToggleButton fx:id="ongletReservations" text="Mes réservations"
+                              toggleGroup="$groupeOngletsSeance"
+                              onAction="#onOngletReservations"
+                              styleClass="btn, btn--secondaire, booking-tab"/>
+            </HBox>
+
+            <VBox fx:id="vueDecouvrirSeances" spacing="12">
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <TextField fx:id="rechercheSeances" promptText="Rechercher un cours, coach ou salle"
+                               styleClass="champ" HBox.hgrow="ALWAYS"/>
+                    <ComboBox fx:id="filtreTypeSeance" promptText="Tous les types"
+                              styleClass="champ, champ--filtre" prefWidth="180"/>
+                    <ComboBox fx:id="filtrePlacesSeance" promptText="Toutes les disponibilités"
+                              styleClass="champ, champ--filtre" prefWidth="210"/>
+                </HBox>
+
+                <HBox spacing="8" alignment="CENTER_LEFT" styleClass="booking-week-nav">
+                    <Button text="Précédente" onAction="#onSemaineSeancesPrecedente"
+                            styleClass="btn, btn--secondaire, btn--sm">
+                        <graphic><FontIcon iconLiteral="fa-angle-left" styleClass="btn__icone"/></graphic>
+                    </Button>
+                    <Button text="Cette semaine" onAction="#onSemaineSeancesCourante"
+                            styleClass="btn, btn--secondaire, btn--sm"/>
+                    <Button text="Suivante" onAction="#onSemaineSeancesSuivante"
+                            styleClass="btn, btn--secondaire, btn--sm">
+                        <graphic><FontIcon iconLiteral="fa-angle-right" styleClass="btn__icone"/></graphic>
+                    </Button>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="semaineSeances" styleClass="t-petit"/>
+                </HBox>
+
+                <FlowPane fx:id="joursSemaineSeances" hgap="8" vgap="8"/>
+                <Label fx:id="resumeCatalogueSeances" styleClass="t-legende"/>
+                <VBox fx:id="listePlanningSeances" spacing="12"/>
+            </VBox>
+
+            <VBox fx:id="vueReservationsSeances" spacing="12"
+                  visible="false" managed="false">
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Label fx:id="resumeReservationsSeances" styleClass="t-petit"
+                           HBox.hgrow="ALWAYS"/>
+                    <ComboBox fx:id="filtreReservationsSeances"
+                              styleClass="champ, champ--filtre" prefWidth="210"/>
+                </HBox>
+                <VBox fx:id="listeReservationsSeances" spacing="12"/>
+            </VBox>
+        </VBox>
+
+        <!-- ================= MES PAIEMENTS ================= -->
+        <VBox fx:id="cartePaiements" spacing="12" styleClass="carte">
+            <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="10" styleClass="carte__entete">
+                <Label fx:id="titrePaiements" text="Mes derniers paiements"
+                       styleClass="carte__titre" maxWidth="Infinity"/>
+                <FontIcon iconLiteral="fa-money" styleClass="carte__sous-icone"/>
+            </HBox>
+            <VBox fx:id="blocPaiements" spacing="4"/>
+        </VBox>
+
+        <!-- Les pages partagent les cartes et les styles du design system. -->
+        <VBox fx:id="carteProgramme" spacing="12" styleClass="carte"
+              visible="false" managed="false">
+            <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="10" styleClass="carte__entete">
+                <Label text="Mon programme" styleClass="carte__titre" maxWidth="Infinity"/>
+                <FontIcon iconLiteral="fa-list" styleClass="carte__sous-icone"/>
+            </HBox>
+            <VBox fx:id="contenuProgramme" spacing="4"/>
+        </VBox>
+
+        <VBox fx:id="carteProgression" spacing="12" styleClass="carte"
+              visible="false" managed="false">
+            <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="10" styleClass="carte__entete">
+                <Label text="Ma progression" styleClass="carte__titre" maxWidth="Infinity"/>
+                <FontIcon iconLiteral="fa-line-chart" styleClass="carte__sous-icone"/>
+            </HBox>
+            <VBox fx:id="syntheseProgression" spacing="12"/>
+
+            <VBox spacing="8" styleClass="ligne-liste">
+                <Label text="Déclarer une mesure" styleClass="carte__sous"/>
+                <ComboBox fx:id="exerciceAutoSaisie"
+                          promptText="Exercice d'une séance terminée"
+                          styleClass="champ" maxWidth="650"/>
+                <HBox spacing="8">
+                    <TextField fx:id="metriqueAutoSaisie" promptText="Métrique prescrite"
+                               styleClass="champ" editable="false" HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="uniteAutoSaisie" promptText="Unité"
+                               styleClass="champ" editable="false" HBox.hgrow="ALWAYS"/>
+                    <DatePicker fx:id="dateAutoSaisie" promptText="Date de la mesure"
+                                styleClass="champ"/>
+                </HBox>
+                <HBox spacing="8">
+                    <ComboBox fx:id="typeValeurAutoSaisie" promptText="Type de valeur"
+                              styleClass="champ"/>
+                    <TextField fx:id="valeurAutoSaisie" promptText="Valeur numérique"
+                               styleClass="champ" HBox.hgrow="ALWAYS"/>
+                    <ComboBox fx:id="valeurBinaireAutoSaisie" promptText="Résultat"
+                              styleClass="champ"/>
+                    <Button text="Soumettre à mon coach" onAction="#onSoumettrePerformance"
+                            styleClass="btn, btn--primaire"/>
+                </HBox>
+                <Label fx:id="messageAutoSaisie" wrapText="true" styleClass="t-petit"/>
+            </VBox>
+
+            <Label text="Historique de mon parcours" styleClass="carte__sous"/>
+            <VBox fx:id="contenuProgression" spacing="4"/>
+        </VBox>
+
+        <VBox fx:id="carteObjectifs" spacing="12" styleClass="carte"
+              visible="false" managed="false">
+            <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="10" styleClass="carte__entete">
+                <Label text="Mes objectifs" styleClass="carte__titre" maxWidth="Infinity"/>
+                <FontIcon iconLiteral="fa-check-circle" styleClass="carte__sous-icone"/>
+            </HBox>
+            <Label fx:id="objectifProfilMembre" wrapText="true" styleClass="t-petit"/>
+            <VBox fx:id="contenuObjectifs" spacing="4"/>
+            <VBox spacing="8">
+                <Label text="Proposer un objectif à votre coach" styleClass="carte__sous"/>
+                <TextField fx:id="titrePropositionObjectif"
+                           promptText="Ex. courir 5 km en moins de 30 minutes" styleClass="champ"/>
+                <TextArea fx:id="descriptionPropositionObjectif"
+                          promptText="Décrivez votre objectif (facultatif)"
+                          prefRowCount="2" wrapText="true" styleClass="champ"/>
+                <Label text="Votre objectif principal de profil sera transmis au coach avec la proposition."
+                       wrapText="true" styleClass="t-petit"/>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <DatePicker fx:id="echeancePropositionObjectif"
+                                promptText="Échéance souhaitée" styleClass="champ"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Envoyer à mon coach" onAction="#onProposerObjectif"
+                            styleClass="btn, btn--primaire"/>
+                </HBox>
+                <VBox fx:id="listePropositionsObjectifs" spacing="4"/>
+            </VBox>
+        </VBox>
+
+        <VBox fx:id="cartePresences" spacing="12" styleClass="carte"
+              visible="false" managed="false">
+            <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="10" styleClass="carte__entete">
+                <Label text="Mes présences" styleClass="carte__titre" maxWidth="Infinity"/>
+                <Label fx:id="resumePresences" text="" styleClass="t-legende"/>
+                <FontIcon iconLiteral="fa-calendar-check-o" styleClass="carte__sous-icone"/>
+            </HBox>
+            <VBox fx:id="contenuPresences" spacing="4"/>
+
+        </VBox>
+
+        <VBox fx:id="carteNotifications" spacing="12" styleClass="carte"
+              visible="false" managed="false">
+            <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="10" styleClass="carte__entete">
+                <Label text="Mes notifications" styleClass="carte__titre" maxWidth="Infinity"/>
+                <Button fx:id="boutonToutLire" text="Tout marquer comme lu"
+                        styleClass="btn, btn--secondaire, btn--sm" onAction="#onToutMarquerCommeLu"/>
+                <FontIcon iconLiteral="fa-bell" styleClass="carte__sous-icone"/>
+            </HBox>
+            <VBox fx:id="contenuNotifications" spacing="4"/>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

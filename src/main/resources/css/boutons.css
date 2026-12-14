@@ -1,0 +1,66 @@
+/* =========================================================================
+   GYMFIT - BOUTONS DE LA CHARTE BLEUE
+   Couche complémentaire au design system pour les écrans migrés.
+   Les deux classes sont volontairement autonomes : elles ne dépendent pas
+   du pont v1 (bridge.css), afin que le tableau de bord administrateur reste
+   utilisable si ce pont est supprimé.
+   ========================================================================= */
+
+/* Action secondaire : surface blanche, contour bleu, texte bleu. */
+.bouton-contour {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 8;
+    -fx-border-color: #2563EB;
+    -fx-border-radius: 8;
+    -fx-border-width: 1.5;
+    -fx-text-fill: #2563EB;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-pref-height: 36;
+    -fx-padding: 0 14;
+    -fx-cursor: hand;
+}
+.bouton-contour:hover {
+    -fx-background-color: #EFF6FF;
+}
+.bouton-contour:pressed {
+    -fx-background-color: #DBEAFE;
+}
+.bouton-contour:disabled {
+    -fx-opacity: 0.55;
+    -fx-cursor: default;
+}
+.bouton-contour .ikonli-font-icon,
+.bouton-contour .btn__icone {
+    -fx-icon-color: #2563EB;
+    -fx-fill: #2563EB;
+}
+
+/* Action principale : fond bleu, texte blanc. */
+.bouton-principal {
+    -fx-background-color: #2563EB;
+    -fx-background-radius: 8;
+    -fx-border-width: 0;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-pref-height: 36;
+    -fx-padding: 0 14;
+    -fx-cursor: hand;
+}
+.bouton-principal:hover {
+    -fx-background-color: #1D4ED8;
+}
+.bouton-principal:pressed {
+    -fx-background-color: #1E40AF;
+}
+.bouton-principal:disabled {
+    -fx-background-color: #E2E8F0;
+    -fx-text-fill: #64748B;
+    -fx-cursor: default;
+}
+.bouton-principal .ikonli-font-icon,
+.bouton-principal .btn__icone {
+    -fx-icon-color: #FFFFFF;
+    -fx-fill: #FFFFFF;
+}

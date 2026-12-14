@@ -1,0 +1,371 @@
+/* =========================================================================
+   GYMFIT - ECRANS
+   Couche 8 du design system.
+
+   Ce que contient cette couche :
+       8.1 Ecran de connexion
+
+   Un ecran a des regles TRES SPECIFIQUES qui n'ont rien a voir avec le
+   reste. C'est le seul endroit ou la couleur de marque peut occuper une
+   grande surface, parce que c'est le seul ecran sans donnee metier a
+   afficher et sans navigation par dessus.
+   ========================================================================= */
+
+/* ===================== 8.1 ECRAN DE CONNEXION =========================== */
+/* LOI N23 - LA CONNEXION N'EST PAS UN DASHBOARD. Elle ne montre aucun
+   chiffre metier : avant l'authentification, l'utilisateur n'a pas le
+   droit de voir l'activite de la salle. Les tuiles presentes ici sont
+   des faits stables et publics, jamais des mesures a falsifier.           */
+
+/* Les ecrans publics partagent la palette claire bleu/blanc de GymFit. */
+.connexion-fond {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, -gy-primaire-500 0%, -gy-primaire-800 100%);
+}
+.connexion-contenu {-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, -gy-primaire-500 0%, -gy-primaire-800 100%);}
+
+.connexion-formulaire {
+    -fx-background-color: -gy-surface;
+    -fx-border-color: -gy-bordure;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(23, 25, 31, 0.18), 24, 0.18, 0, 8);
+}
+.connexion__titre      { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.connexion__sous-titre { -fx-font-size: 13px; -fx-text-fill: -gy-texte-2; }
+
+.connexion-entete { -fx-padding: 4 0 2 0; }
+.connexion-entete__logo { -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 8, 0.3, 0, 2); }
+.connexion-entete__gym,
+.connexion-entete__fit   { -fx-font-size: 22px; -fx-font-weight: bold; -fx-font-style: italic; }
+.connexion-entete__gym   { -fx-text-fill: -gy-texte; }
+.connexion-entete__fit   { -fx-text-fill: -gy-primaire; }
+.connexion-entete__slogan {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gy-texte-2;
+}
+
+.connexion__lien {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+    -fx-font-size: 12px;
+    -fx-text-fill: -gy-primaire;
+    -fx-underline: true;
+    -fx-cursor: hand;
+}
+.connexion__lien:hover { -fx-text-fill: -gy-primaire-survol; }
+.connexion__lien:pressed { -fx-text-fill: -gy-primaire-presse; }
+
+.connexion-formulaire .champ__label { -fx-text-fill: -gy-texte; }
+.connexion-formulaire .champ__requis,
+.connexion-formulaire .champ__aide  { -fx-text-fill: -gy-texte-2; }
+
+.connexion-formulaire .separator .line { -fx-stroke: -gy-bordure; }
+.connexion-formulaire .t-legende { -fx-text-fill: -gy-texte-2; }
+
+.connexion-formulaire .btn--primaire {
+    -fx-background-color: -gy-primaire;
+    -fx-text-fill: white;
+}
+.connexion-formulaire .btn--primaire:hover { -fx-background-color: -gy-primaire-survol; }
+.connexion-formulaire .btn--primaire:pressed { -fx-background-color: -gy-primaire-presse; }
+.connexion-formulaire .btn:focused {
+    -fx-border-color: -gy-primaire;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
+}
+
+.connexion-formulaire .btn--primaire.btn--en-cours:disabled {
+    -fx-background-color: -gy-primaire-400;
+    -fx-text-fill: white;
+}
+.connexion-formulaire .btn__chargement { -fx-progress-color: white; }
+
+.connexion__bouton { -fx-max-width: Infinity; }
+
+.connexion-formulaire .btn { -fx-padding: 8 14; }
+.connexion-formulaire .champ { -fx-spacing: 4; }
+
+.connexion-formulaire .champ:focused,
+.connexion-formulaire .champ-boite:focus-within {
+    -fx-background-color: rgba(37, 99, 235, 0.12), -gy-surface;
+    -fx-border-color: -gy-primaire;
+}
+
+.connexion-formulaire .champ__action .ikonli-font-icon { -fx-icon-color: -gy-primaire; }
+.connexion-formulaire .champ__action:hover { -fx-background-color: -gy-primaire-50; }
+.connexion-formulaire .champ__action:hover .ikonli-font-icon { -fx-icon-color: -gy-primaire-700; }
+.connexion-formulaire .champ__icone { -fx-icon-size: 16; -fx-icon-color: -gy-primaire; }
+
+.connexion-formulaire .formulaire-erreur-global {
+    -fx-background-color: -gy-erreur-50;
+    -fx-border-color: -gy-erreur-200;
+}
+.connexion-formulaire .formulaire-erreur-global__titre { -fx-text-fill: -gy-erreur-700; }
+.connexion-formulaire .formulaire-erreur-global__liste  { -fx-text-fill: -gy-erreur-700; }
+
+.connexion__erreur { -fx-font-size: 12px; -fx-text-fill: -gy-erreur-texte; }
+.connexion__icone { -fx-fill: -gy-primaire; }
+
+.connexion__astuce {
+    -fx-background-color: -gy-surface-2;
+    -fx-background-radius: 10;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 12 14;
+}
+.connexion__astuce-texte { -fx-font-size: 11px; -fx-text-fill: -gy-texte-2; }
+.connexion__astuce-label { -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: -gy-texte-3; }
+
+.connexion__pied { -fx-font-size: 11px; -fx-text-fill: -gy-texte-3; }
+
+/* Elements partages par les panneaux de presentation des deux ecrans. */
+.login-root { -fx-background-color: -gy-fond; }
+.login-card {
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 10px;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(23, 25, 31, 0.18), 20, 0.2, 0, 5);
+}
+.login-title {
+    -fx-font-size: 38px;
+    -fx-font-weight: bold;
+    -fx-fill: -gy-texte;
+}
+.login-exit {
+    -fx-background-color: transparent;
+    -fx-text-fill: -gy-primaire;
+}
+.login-exit:hover { -fx-text-fill: -gy-primaire-survol; }
+.login-blue-label {
+    -fx-text-fill: -gy-primaire;
+    -fx-font-weight: bold;
+    -fx-font-size: 21px;
+}
+.login-label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 21px;
+}
+.login-intro-label {
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+}
+.login-intro-icon {
+    -fx-padding: 7px;
+    -fx-background-color: -gy-primaire-700;
+    -fx-background-radius: 50px;
+}
+.login-footer-label {
+    -fx-font-size: 10px;
+    -fx-text-fill: white;
+}
+
+.login-input-hbox {
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 10px;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-padding: 0 10 0 10;
+}
+.login-input-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 8px 15px;
+}
+.login-eye-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 4;
+    -fx-min-width: 28;
+    -fx-pref-width: 28;
+    -fx-max-width: 28;
+    -fx-min-height: 28;
+    -fx-pref-height: 28;
+    -fx-max-height: 28;
+}
+.login-eye-button:hover { -fx-background-color: transparent; }
+.login-button {
+    -fx-background-color: -gy-primaire;
+    -fx-background-radius: 10px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.login-button:hover { -fx-background-color: -gy-primaire-survol; }
+
+/* ============================================================
+   Marque sur l'accueil membre
+   ------------------------------------------------------------
+   Meme logo que l'ecran de connexion, en petit et sur fond clair :
+   l'espace membre est une page a fond blanc, donc le texte de marque
+   reprend les couleurs du theme (et non le blanc/dore de la connexion,
+   illisible ici).
+   ============================================================ */
+.membre-marque { -fx-padding: 0 0 4 0; }
+.membre-marque__logo {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 6, 0.3, 0, 1);
+}
+.membre-marque__gym {
+    -fx-font-size: 18px; -fx-font-weight: bold; -fx-font-style: italic;
+    -fx-text-fill: -gy-texte;
+}
+.membre-marque__fit {
+    -fx-font-size: 18px; -fx-font-weight: bold; -fx-font-style: italic;
+    -fx-text-fill: -gy-primaire;
+}
+
+/* ============================================================
+   Ecran "Carte d'adherent"
+   ------------------------------------------------------------
+   Carte visuelle en deux panneaux : identite a gauche, details a
+   droite. Les couleurs de la carte sont une composition marketing
+   controlee ; les donnees restent lisibles et les etats vides sont
+   geres sans casser la mise en page.
+   ============================================================ */
+.carte-adherent-page .entete-page { -fx-padding: 0 0 8 0; }
+
+.carte-membre {
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 24;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 24;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(23, 25, 31, 0.14), 28, 0.16, 0, 10);
+}
+
+.carte-membre__gauche {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, -gy-primaire-600 0%, -gy-primaire-900 100%);
+    -fx-background-radius: 24 0 0 24;
+    -fx-min-width: 320;
+}
+.carte-membre__gauche-contenu {
+    -fx-padding: 32 28;
+}
+.carte-membre__decor {
+    -fx-background-color: rgba(255, 255, 255, 0.10);
+    -fx-background-radius: 999;
+}
+.carte-membre__decor--haut {
+    -fx-max-width: 180;
+    -fx-max-height: 180;
+    -fx-pref-width: 180;
+    -fx-pref-height: 180;
+    -fx-translate-x: 50;
+    -fx-translate-y: -50;
+}
+.carte-membre__decor--bas {
+    -fx-max-width: 220;
+    -fx-max-height: 220;
+    -fx-pref-width: 220;
+    -fx-pref-height: 220;
+    -fx-translate-x: -70;
+    -fx-translate-y: 70;
+    -fx-background-color: rgba(255, 255, 255, 0.07);
+}
+.carte-membre__logo {
+    -fx-font-family: "Poppins", "Montserrat", "Segoe UI", sans-serif;
+    -fx-font-size: 32px;
+    -fx-font-weight: 700;
+    -fx-text-fill: white;
+}
+.carte-membre__marque {
+    -fx-font-family: "Poppins", "Montserrat", "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: rgba(255, 255, 255, 0.82);
+}
+.carte-membre__photo-cadre {
+    -fx-background-color: rgba(255, 255, 255, 0.14);
+    -fx-background-radius: 22;
+    -fx-border-color: rgba(255, 255, 255, 0.30);
+    -fx-border-radius: 22;
+    -fx-border-width: 1;
+    -fx-padding: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.18), 18, 0.2, 0, 6);
+}
+.carte-membre__initiales {
+    -fx-font-family: "Poppins", "Montserrat", "Segoe UI", sans-serif;
+    -fx-font-size: 44px;
+    -fx-font-weight: 700;
+    -fx-text-fill: white;
+}
+.carte-membre__badge {
+    -fx-font-family: "Poppins", "Montserrat", "Segoe UI", sans-serif;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -gy-dore-700;
+    -fx-background-color: rgba(255, 255, 255, 0.92);
+    -fx-background-radius: 999;
+    -fx-padding: 8 18;
+    -fx-border-color: rgba(255, 255, 255, 0.45);
+    -fx-border-radius: 999;
+    -fx-border-width: 1;
+}
+
+.carte-membre__droite {
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 0 24 24 0;
+    -fx-padding: 30 30 26 30;
+}
+
+.carte-info__liste { -fx-padding: 6 0 0 0; }
+.carte-info__ligne { -fx-min-height: 36; }
+.carte-info__icone-fond {
+    -fx-min-width: 34; -fx-min-height: 34;
+    -fx-max-width: 34; -fx-max-height: 34;
+    -fx-background-color: -gy-primaire-fond;
+    -fx-background-radius: 10;
+    -fx-alignment: center;
+}
+.carte-info__icone {
+    -fx-icon-size: 13;
+    -fx-fill: -gy-primaire;
+}
+.carte-info__libelle {
+    -fx-font-family: "Poppins", "Montserrat", "Segoe UI", sans-serif;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -gy-texte-3;
+}
+.carte-info__valeur {
+    -fx-font-family: "Poppins", "Montserrat", "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -gy-texte;
+}
+.carte-info__id {
+    -fx-font-family: "Poppins", "Montserrat", "Segoe UI", sans-serif;
+    -fx-font-size: 22px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -gy-primaire;
+}
+.carte-info__badge {
+    -fx-font-family: "Poppins", "Montserrat", "Segoe UI", sans-serif;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+    -fx-padding: 6 14;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-border-width: 1;
+}
+.carte-info__badge--actif {
+    -fx-text-fill: -gy-succes-texte;
+    -fx-background-color: -gy-succes-fond;
+    -fx-border-color: -gy-succes-bordure;
+}
+.carte-info__badge--expire {
+    -fx-text-fill: -gy-erreur-texte;
+    -fx-background-color: -gy-erreur-fond;
+    -fx-border-color: -gy-erreur-bordure;
+}
+.carte-info__qr-zone {
+    -fx-padding: 14 0 0 0;
+    -fx-border-color: -gy-bordure transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+.carte-info__aide {
+    -fx-font-size: 12px;
+    -fx-text-fill: -gy-texte-2;
+}

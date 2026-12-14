@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import com.sallesport.ui.form.BarreActions?>
+<?import com.sallesport.ui.form.Champ?>
+<?import com.sallesport.ui.form.ChampMontant?>
+<?import com.sallesport.ui.form.Formulaire?>
+<?import com.sallesport.ui.form.LigneFormulaire?>
+<?import com.sallesport.ui.form.SectionFormulaire?>
+
+<VBox styleClass="page-formulaire"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.sallesport.controller.AjouterCoachController">
+
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS"
+                styleClass="page-formulaire__defilement">
+        <VBox styleClass="page-formulaire__corps">
+
+            <VBox spacing="4" styleClass="entete-page">
+                <Label fx:id="labelTitre" text="Ajouter un coach" styleClass="entete-page__titre"/>
+                <Label fx:id="labelDescription" wrapText="true"
+                       text="La fiche sert à encadrer les séances et à suivre la charge du coach."
+                       styleClass="entete-page__description"/>
+            </VBox>
+
+            <VBox styleClass="formulaire-carte">
+                <Formulaire fx:id="formulaire" objet="le coach">
+
+                    <SectionFormulaire titre="Identité">
+                        <LigneFormulaire>
+                            <Champ fx:id="champNom" label="Nom" requis="true">
+                                <TextField fx:id="saisieNom" promptText="Ex. Diop"/>
+                            </Champ>
+                            <Champ fx:id="champPrenom" label="Prénom" requis="true">
+                                <TextField fx:id="saisiePrenom" promptText="Ex. Moussa"/>
+                            </Champ>
+                        </LigneFormulaire>
+                    </SectionFormulaire>
+
+                    <SectionFormulaire titre="Contact">
+                        <LigneFormulaire>
+                            <Champ fx:id="champTelephone" label="Téléphone" requis="true">
+                                <TextField fx:id="saisieTelephone" promptText="Ex. 77 000 00 01"/>
+                            </Champ>
+                            <Champ fx:id="champEmail" label="E-mail"
+                                   aide="Facultatif ; utile pour joindre le coach.">
+                                <TextField fx:id="saisieEmail" promptText="Ex. moussa.diop@gymfit.sn"/>
+                            </Champ>
+                        </LigneFormulaire>
+                    </SectionFormulaire>
+
+                    <SectionFormulaire titre="Encadrement">
+                        <LigneFormulaire>
+                            <Champ fx:id="champSpecialite" label="Spécialité" requis="true"
+                                   aide="Choisissez une spécialité existante, ou saisissez-en une nouvelle.">
+                                <ComboBox fx:id="comboSpecialite" editable="true"
+                                          promptText="Ex. Musculation"/>
+                            </Champ>
+                            <Champ fx:id="champDisponibilite" label="Disponibilité" requis="true"
+                                   aide="Un coach indisponible reste visible, mais n'est pas proposé.">
+                                <ComboBox fx:id="comboDisponibilite" promptText="Choisir…"/>
+                            </Champ>
+                        </LigneFormulaire>
+                    </SectionFormulaire>
+
+                    <SectionFormulaire titre="Rémunération">
+                        <Champ fx:id="champSalaire" label="Salaire mensuel"
+                               aide="Facultatif ; sert uniquement au calcul de la masse salariale.">
+                            <ChampMontant fx:id="saisieSalaire"/>
+                        </Champ>
+                    </SectionFormulaire>
+
+                </Formulaire>
+            </VBox>
+
+        </VBox>
+    </ScrollPane>
+
+    <BarreActions fx:id="barreActions">
+        <Button text="Annuler" onAction="#onAnnuler" styleClass="btn, btn--secondaire"/>
+        <Button fx:id="boutonEnregistrer" text="Enregistrer le coach" onAction="#onEnregistrer"
+                defaultButton="true" styleClass="btn, btn--primaire"/>
+    </BarreActions>
+
+</VBox>

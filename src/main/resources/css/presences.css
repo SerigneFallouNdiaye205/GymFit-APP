@@ -1,0 +1,642 @@
+/* =========================================================================
+   GYMFIT - ECRAN PRESENCES
+   Refonte du comptoir : compteurs compacts, lecture QR, resultat et flux.
+
+   Cet ecran a son propre vocabulaire visuel. Il ne redefinit pas les
+   composants communs : il assemble .carte, .btn et .lien du design system
+   autour de variables locales, pour garder le mode sombre coherent.
+   ========================================================================= */
+
+.racine-presences {
+    -pres-surface: #ffffff;
+    -pres-surface-2: #f9fafb;
+    -pres-bordure: #e5e7eb;
+    -pres-bordure-forte: #d1d5db;
+    -pres-texte: #17191f;
+    -pres-texte-2: #6b7280;
+    -pres-texte-3: #9ca3af;
+
+    -pres-succes: #16a34a;
+    -pres-succes-fond: #dcfce7;
+    -pres-succes-bordure: #86efac;
+
+    -pres-erreur: #dc2626;
+    -pres-erreur-fond: #fee2e2;
+    -pres-erreur-bordure: #fca5a5;
+
+    -pres-alerte: #d97706;
+    -pres-alerte-fond: #fef3c7;
+    -pres-alerte-bordure: #fcd34d;
+
+    -pres-accent: #2563eb;
+    -pres-accent-fond: #dbeafe;
+    -pres-accent-bordure: #3b82f6;
+
+    -pres-neutre: #6b7280;
+    -pres-neutre-fond: #f3f4f6;
+    -pres-neutre-bordure: #e5e7eb;
+}
+
+/* Variante sombre : elle n'est active que si la coquille porte la classe
+   posee par ThemeManager. Les surfaces reprennent les valeurs demandees
+   (#1f1f1f / #3a3a3a) sans casser les autres ecrans. */
+.theme-sombre .racine-presences {
+    -pres-surface: #1f1f1f;
+    -pres-surface-2: #171717;
+    -pres-bordure: #3a3a3a;
+    -pres-bordure-forte: #4a4a4a;
+    -pres-texte: #f5f5f5;
+    -pres-texte-2: #a3a3a3;
+    -pres-texte-3: #737373;
+
+    -pres-succes: #4ade80;
+    -pres-succes-fond: #0f2a1a;
+    -pres-succes-bordure: #166534;
+
+    -pres-erreur: #f87171;
+    -pres-erreur-fond: #2a1214;
+    -pres-erreur-bordure: #7f1d1d;
+
+    -pres-alerte: #fbbf24;
+    -pres-alerte-fond: #2a1f0c;
+    -pres-alerte-bordure: #78350f;
+
+    -pres-accent: #60a5fa;
+    -pres-accent-fond: #172a4a;
+    -pres-accent-bordure: #1e40af;
+
+    -pres-neutre: #a3a3a3;
+    -pres-neutre-fond: #262626;
+    -pres-neutre-bordure: #404040;
+}
+
+/* ===================== COMPTEURS ========================================= */
+
+.page__defilement {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-padding: 0;
+}
+.page__defilement .viewport { -fx-background-color: transparent; }
+.page__defilement > .corner { -fx-background-color: transparent; }
+
+.compteurs-presences {
+    -fx-min-height: 54;
+}
+
+.compteur {
+    -fx-background-color: -pres-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -pres-bordure;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 8 12;
+    -fx-spacing: 10;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.pastille-icone {
+    -fx-min-width: 34;
+    -fx-min-height: 34;
+    -fx-pref-width: 34;
+    -fx-pref-height: 34;
+    -fx-max-width: 34;
+    -fx-max-height: 34;
+    -fx-background-radius: 9;
+    -fx-alignment: center;
+}
+
+.pastille-icone--info {
+    -fx-background-color: -pres-accent-fond;
+}
+
+.pastille-icone--erreur {
+    -fx-background-color: -pres-erreur-fond;
+}
+
+.pastille-icone--succes {
+    -fx-background-color: -pres-succes-fond;
+}
+
+.compteur__icone {
+    -fx-icon-size: 16;
+}
+
+.compteur__icone--info {
+    -fx-icon-color: -pres-accent;
+}
+
+.compteur__icone--erreur {
+    -fx-icon-color: -pres-erreur;
+}
+
+.compteur__icone--succes {
+    -fx-icon-color: -pres-succes;
+}
+
+.compteur__label {
+    -fx-font-size: 11px;
+    -fx-text-fill: -pres-texte-2;
+}
+
+.compteur__valeur {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -pres-texte;
+}
+
+.compteur__valeur--info {
+    -fx-text-fill: -pres-accent;
+}
+
+.compteur__valeur--erreur {
+    -fx-text-fill: -pres-erreur;
+}
+
+.compteur__valeur--succes {
+    -fx-text-fill: -pres-succes;
+}
+
+/* En-tête de page resserré : sur un écran 720p, la hauteur gagnée profite
+   à la liste des pointages et au panneau de résultat. */
+.racine-presences .entete-page {
+    -fx-padding: 0 0 12 0;
+}
+
+/* ===================== GRILLE DES DEUX COLONNES ========================= */
+
+.grille-presences {
+    -fx-hgap: 12;
+    -fx-vgap: 12;
+}
+
+.colonne-presences {
+    -fx-spacing: 12;
+}
+
+.carte-scan {
+    -fx-background-color: -pres-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -pres-bordure;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 10 12;
+    -fx-spacing: 8;
+}
+
+/* ===================== MODES DE POINTAGE ================================= */
+
+.modes-scan {
+    -fx-hgap: 8;
+}
+
+.bouton-mode {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-border-color: -pres-bordure-forte;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-text-fill: -pres-texte-2;
+    -fx-font-size: 12px;
+    -fx-padding: 6 12;
+    -fx-cursor: hand;
+    -fx-content-display: LEFT;
+    -fx-graphic-text-gap: 7;
+}
+
+.bouton-mode:hover {
+    -fx-border-color: -pres-bordure-forte;
+    -fx-text-fill: -pres-texte;
+}
+
+.bouton-mode:selected,
+.bouton-mode-actif {
+    -fx-background-color: -pres-accent-fond;
+    -fx-border-color: -pres-accent-bordure;
+    -fx-border-width: 1.5;
+    -fx-text-fill: -pres-accent;
+}
+
+.bouton-mode__icone {
+    -fx-icon-size: 14;
+    -fx-icon-color: -pres-texte-2;
+}
+
+.bouton-mode:selected .bouton-mode__icone,
+.bouton-mode-actif .bouton-mode__icone {
+    -fx-icon-color: -pres-accent;
+}
+
+/* ===================== PANNEAU SCANNER =================================== */
+
+.zone-scan {
+    -fx-alignment: TOP_LEFT;
+}
+
+/* ===================== SAISIE MANUELLE =================================== */
+
+.bloc-saisie-manuelle {
+    -fx-background-color: -pres-surface-2;
+    -fx-background-radius: 8;
+    -fx-border-color: -pres-bordure;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 8 10;
+    -fx-spacing: 6;
+}
+
+.bloc-saisie-manuelle__titre {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -pres-texte-2;
+}
+
+.champ-manuel {
+    -fx-background-color: -pres-surface;
+    -fx-background-radius: 7;
+    -fx-border-color: -pres-bordure-forte;
+    -fx-border-radius: 7;
+    -fx-border-width: 1;
+    -fx-padding: 6 10;
+    -fx-font-size: 13px;
+    -fx-text-fill: -pres-texte;
+    -fx-prompt-text-fill: -pres-texte-3;
+}
+
+.champ-manuel:focused {
+    -fx-border-color: -pres-accent;
+    -fx-border-width: 2;
+}
+
+.bouton-pointer {
+    -fx-background-color: -pres-accent;
+    -fx-background-radius: 7;
+    -fx-border-width: 0;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 16;
+    -fx-cursor: hand;
+}
+
+.bouton-pointer:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+.bouton-pointer:pressed {
+    -fx-background-color: #1e40af;
+}
+
+.suggestions-adherents {
+    -fx-background-color: -pres-surface;
+    -fx-background-insets: 0;
+    -fx-border-color: -pres-bordure;
+    -fx-border-radius: 7;
+    -fx-border-width: 1;
+    -fx-padding: 2;
+}
+
+.suggestions-adherents .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 7 9;
+}
+
+.suggestions-adherents .list-cell:filled:hover {
+    -fx-background-color: -pres-surface-2;
+}
+
+.suggestions-adherents .list-cell:filled:selected {
+    -fx-background-color: -pres-accent-fond;
+}
+
+.suggestion-adherent__nom {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -pres-texte;
+}
+
+.suggestion-adherent__detail {
+    -fx-font-size: 10px;
+    -fx-text-fill: -pres-texte-2;
+}
+
+/* ===================== SCANNER QR ======================================== */
+
+.panneau-scanner {
+    -fx-spacing: 10;
+}
+
+.choix-camera {
+    -fx-background-color: -pres-surface;
+    -fx-border-color: -pres-bordure-forte;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-border-width: 1;
+}
+
+.apercu-camera {
+    -fx-background-color: -pres-surface-2;
+    -fx-background-radius: 8;
+    -fx-border-color: -pres-bordure;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-alignment: center;
+    -fx-min-height: 130;
+}
+
+.apercu-camera__vide {
+    -fx-font-size: 12px;
+    -fx-text-fill: -pres-texte-3;
+}
+
+/* ===================== PANNEAU DE RESULTAT ============================== */
+
+.panneau-resultat {
+    -fx-background-color: -pres-surface-2;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 12 14;
+    -fx-spacing: 8;
+}
+
+.panneau-neutre {
+    -fx-background-color: -pres-surface-2;
+    -fx-border-color: -pres-bordure;
+}
+
+.panneau-succes {
+    -fx-background-color: -pres-succes-fond;
+    -fx-border-color: -pres-succes-bordure;
+}
+
+.panneau-erreur {
+    -fx-background-color: -pres-erreur-fond;
+    -fx-border-color: -pres-erreur-bordure;
+}
+
+.panneau-alerte {
+    -fx-background-color: -pres-alerte-fond;
+    -fx-border-color: -pres-alerte-bordure;
+}
+
+.panneau-resultat__photo {
+    -fx-background-color: -pres-surface;
+    -fx-background-radius: 999;
+    -fx-border-color: -pres-bordure;
+    -fx-border-radius: 999;
+    -fx-border-width: 1;
+    -fx-alignment: center;
+}
+
+.panneau-resultat__photo-icone {
+    -fx-icon-size: 22;
+    -fx-icon-color: -pres-texte-3;
+}
+
+.panneau-resultat__eyebrow {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -pres-texte-2;
+}
+
+.panneau-resultat__nom {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -pres-texte;
+}
+
+.panneau-resultat__meta {
+    -fx-font-size: 12px;
+    -fx-text-fill: -pres-texte-2;
+}
+
+.panneau-resultat__heure {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -pres-texte-2;
+}
+
+.panneau-resultat__icone {
+    -fx-icon-size: 18;
+    -fx-icon-color: -pres-texte-3;
+}
+
+.panneau-resultat__motif {
+    -fx-font-size: 12px;
+    -fx-text-fill: -pres-texte-2;
+}
+
+.panneau-succes .panneau-resultat__eyebrow,
+.panneau-succes .panneau-resultat__nom,
+.panneau-succes .panneau-resultat__heure,
+.panneau-succes .panneau-resultat__icone {
+    -fx-text-fill: -pres-succes;
+    -fx-icon-color: -pres-succes;
+}
+
+.panneau-succes .panneau-resultat__meta,
+.panneau-succes .panneau-resultat__motif {
+    -fx-text-fill: -pres-succes;
+}
+
+.panneau-erreur .panneau-resultat__eyebrow,
+.panneau-erreur .panneau-resultat__nom,
+.panneau-erreur .panneau-resultat__heure,
+.panneau-erreur .panneau-resultat__icone {
+    -fx-text-fill: -pres-erreur;
+    -fx-icon-color: -pres-erreur;
+}
+
+.panneau-erreur .panneau-resultat__meta,
+.panneau-erreur .panneau-resultat__motif {
+    -fx-text-fill: -pres-erreur;
+}
+
+.panneau-alerte .panneau-resultat__eyebrow,
+.panneau-alerte .panneau-resultat__nom,
+.panneau-alerte .panneau-resultat__heure,
+.panneau-alerte .panneau-resultat__icone {
+    -fx-text-fill: -pres-alerte;
+    -fx-icon-color: -pres-alerte;
+}
+
+.panneau-alerte .panneau-resultat__meta,
+.panneau-alerte .panneau-resultat__motif {
+    -fx-text-fill: -pres-alerte;
+}
+
+/* ===================== LISTE DES DERNIERS POINTAGES ===================== */
+
+.liste-pointages {
+    -fx-background-color: -pres-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -pres-bordure;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 10 12;
+    -fx-spacing: 6;
+}
+
+.liste-pointages__entete {
+    -fx-spacing: 8;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.liste-pointages__titre {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -pres-texte;
+}
+
+.liste-pointages__compte {
+    -fx-font-size: 12px;
+    -fx-text-fill: -pres-texte-2;
+}
+
+.ligne-pointage-entete {
+    -fx-padding: 0 4 4 4;
+    -fx-border-color: transparent transparent -pres-bordure transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.ligne-pointage-entete__cellule {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -pres-texte-3;
+}
+
+.liste-pointages__defilement {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-padding: 0;
+}
+
+.liste-pointages__defilement .viewport {
+    -fx-background-color: transparent;
+}
+
+.liste-pointages__corps {
+    -fx-background-color: transparent;
+    -fx-spacing: 0;
+}
+
+.ligne-pointage {
+    -fx-padding: 5 4;
+    -fx-border-color: transparent transparent -pres-bordure transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-alignment: CENTER_LEFT;
+    -fx-min-height: 46;
+}
+
+.ligne-pointage__heure {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -pres-texte;
+}
+
+.ligne-pointage__adherent {
+    -fx-spacing: 1;
+}
+
+.ligne-pointage__nom {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -pres-texte;
+}
+
+.ligne-pointage__sous-titre {
+    -fx-font-size: 11px;
+    -fx-text-fill: -pres-texte-2;
+}
+
+.ligne-pointage__sous-titre--erreur {
+    -fx-text-fill: -pres-erreur;
+}
+
+.ligne-pointage__sous-titre--alerte {
+    -fx-text-fill: -pres-alerte;
+}
+
+.ligne-pointage__cellule {
+    -fx-alignment: CENTER;
+}
+
+.ligne-pointage__annuler {
+    -fx-background-color: transparent;
+    -fx-border-color: -pres-bordure-forte;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-border-width: 1;
+    -fx-text-fill: -pres-texte-2;
+    -fx-font-size: 10px;
+    -fx-padding: 4 8;
+    -fx-cursor: hand;
+}
+
+.ligne-pointage__annuler:hover {
+    -fx-border-color: -pres-erreur;
+    -fx-text-fill: -pres-erreur;
+}
+
+.liste-pointages__vide {
+    -fx-font-size: 12px;
+    -fx-text-fill: -pres-texte-3;
+    -fx-padding: 18 4;
+}
+
+.liste-pointages__pied {
+    -fx-spacing: 8;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.liste-pointages__mise-a-jour {
+    -fx-font-size: 10px;
+    -fx-text-fill: -pres-texte-3;
+}
+
+/* ===================== BADGES DE L'ECRAN ================================ */
+
+.badge-succes,
+.badge-erreur,
+.badge-alerte,
+.badge-info,
+.badge-neutre {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 8;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-border-width: 1;
+    -fx-alignment: CENTER;
+}
+
+.badge-succes {
+    -fx-background-color: -pres-succes-fond;
+    -fx-text-fill: -pres-succes;
+    -fx-border-color: -pres-succes-bordure;
+}
+
+.badge-erreur {
+    -fx-background-color: -pres-erreur-fond;
+    -fx-text-fill: -pres-erreur;
+    -fx-border-color: -pres-erreur-bordure;
+}
+
+.badge-alerte {
+    -fx-background-color: -pres-alerte-fond;
+    -fx-text-fill: -pres-alerte;
+    -fx-border-color: -pres-alerte-bordure;
+}
+
+.badge-info {
+    -fx-background-color: -pres-accent-fond;
+    -fx-text-fill: -pres-accent;
+    -fx-border-color: -pres-accent-bordure;
+}
+
+.badge-neutre {
+    -fx-background-color: -pres-neutre-fond;
+    -fx-text-fill: -pres-neutre;
+    -fx-border-color: -pres-neutre-bordure;
+}

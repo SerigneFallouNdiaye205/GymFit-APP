@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="14"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.sallesport.controller.HonorairesCoachController">
+
+    <padding>
+        <Insets top="20" right="16" bottom="20" left="16"/>
+    </padding>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Mes honoraires" styleClass="titre"/>
+    </HBox>
+
+    <Label fx:id="messageCompte" wrapText="true" styleClass="t-petit, t-erreur"/>
+
+    <Label fx:id="resumeCoach" wrapText="true" styleClass="t-sous-titre"/>
+
+    <HBox spacing="14" styleClass="page-indicateurs">
+        <VBox spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="surface, bordure, r-12, pad-4">
+            <Label text="Honoraires mensuels" styleClass="t-petit"/>
+            <Label fx:id="kpiMensuel" text="–" styleClass="t-page"/>
+        </VBox>
+        <VBox spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="surface, bordure, r-12, pad-4">
+            <Label text="Séances ce mois" styleClass="t-petit"/>
+            <Label fx:id="kpiSeancesMois" text="0" styleClass="t-page"/>
+        </VBox>
+        <VBox spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="surface, bordure, r-12, pad-4">
+            <Label text="Adhérents suivis" styleClass="t-petit"/>
+            <Label fx:id="kpiAdherents" text="0" styleClass="t-page"/>
+        </VBox>
+        <VBox spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="surface, bordure, r-12, pad-4">
+            <Label text="Disponibilité" styleClass="t-petit"/>
+            <Label fx:id="kpiDisponibilite" text="–" styleClass="t-page"/>
+        </VBox>
+    </HBox>
+
+    <VBox spacing="8" styleClass="surface, bordure, r-12, pad-4">
+        <Label text="Détail des séances du mois" styleClass="t-sous-titre"/>
+        <Label fx:id="listeSeancesMois" wrapText="true" styleClass="t-petit"/>
+    </VBox>
+
+    <Region VBox.vgrow="ALWAYS"/>
+
+</VBox>

@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import com.sallesport.ui.data.BoutonRetour?>
+
+<VBox styleClass="page"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.sallesport.controller.ParametresController">
+
+    <VBox styleClass="page__corps" VBox.vgrow="ALWAYS">
+
+
+        <HBox styleClass="entete-page">
+
+            <BoutonRetour fx:id="boutonRetour"/>
+            <VBox spacing="4">
+                <Label text="Paramètres de la plateforme" styleClass="entete-page__titre"/>
+                <Label text="Réglez l'identité de la salle, la sécurité des comptes, l'apparence et la maintenance."
+                       wrapText="true" styleClass="entete-page__description"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="boutonEnregistrer" text="Enregistrer les modifications"
+                    onAction="#onEnregistrer"
+                    styleClass="btn, btn--primaire, btn--icone-avant">
+                <graphic>
+                    <FontIcon iconLiteral="fa-save" styleClass="btn__icone"/>
+                </graphic>
+            </Button>
+        </HBox>
+
+        <ScrollPane fitToWidth="true" styleClass="defilement-transparent" VBox.vgrow="ALWAYS">
+            <VBox spacing="16">
+
+                <padding>
+                    <Insets top="4" right="4" bottom="4" left="4"/>
+                </padding>
+
+                <VBox spacing="12" styleClass="carte">
+                    <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="10" styleClass="carte__entete">
+                        <StackPane styleClass="carte-stat__icone-fond"
+                                   minWidth="36" minHeight="36" maxWidth="36" maxHeight="36">
+                            <FontIcon iconLiteral="fa-building" styleClass="carte-stat__icone"/>
+                        </StackPane>
+                        <Label text="Identité de la salle" styleClass="carte__titre" maxWidth="Infinity"/>
+                    </HBox>
+
+                    <HBox spacing="16">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Nom de la salle" styleClass="t-legende"/>
+                            <TextField fx:id="champNomSalle" promptText="GymFit" styleClass="champ"/>
+                        </VBox>
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Devise monétaire" styleClass="t-legende"/>
+                            <TextField fx:id="champDevise" promptText="FCFA" styleClass="champ"/>
+                        </VBox>
+                    </HBox>
+
+                    <VBox spacing="4">
+                        <Label text="Slogan" styleClass="t-legende"/>
+                        <TextField fx:id="champSlogan" promptText="PLUS FORT CHAQUE JOUR" styleClass="champ"/>
+                    </VBox>
+
+                    <VBox spacing="4">
+                        <Label text="Adresse" styleClass="t-legende"/>
+                        <TextField fx:id="champAdresse" promptText="Rue, quartier, ville" styleClass="champ"/>
+                    </VBox>
+
+                    <HBox spacing="16">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Téléphone" styleClass="t-legende"/>
+                            <TextField fx:id="champTelephone" promptText="+000 00 00 00 00" styleClass="champ"/>
+                        </VBox>
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Adresse e-mail" styleClass="t-legende"/>
+                            <TextField fx:id="champEmail" promptText="contact@salle.com" styleClass="champ"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="12" styleClass="carte">
+                    <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="10" styleClass="carte__entete">
+                        <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--alerte"
+                                   minWidth="36" minHeight="36" maxWidth="36" maxHeight="36">
+                            <FontIcon iconLiteral="fa-shield" styleClass="carte-stat__icone, carte-stat__icone--alerte"/>
+                        </StackPane>
+                        <Label text="Sécurité des comptes" styleClass="carte__titre" maxWidth="Infinity"/>
+                    </HBox>
+
+                    <HBox spacing="16">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Durée de session (minutes)" styleClass="t-legende"/>
+                            <TextField fx:id="champSessionMinutes" promptText="30" styleClass="champ"/>
+                        </VBox>
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Longueur minimale du mot de passe" styleClass="t-legende"/>
+                            <TextField fx:id="champMdpLongueur" promptText="8" styleClass="champ"/>
+                        </VBox>
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Tentatives avant blocage" styleClass="t-legende"/>
+                            <TextField fx:id="champTentativesMax" promptText="5" styleClass="champ"/>
+                        </VBox>
+                    </HBox>
+
+                    <CheckBox fx:id="caseSuspendreAuto"
+                              text="Suspendre automatiquement un compte quand les tentatives maximales sont atteintes"
+                              wrapText="true"/>
+                </VBox>
+
+                <VBox spacing="12" styleClass="carte">
+                    <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="10" styleClass="carte__entete">
+                        <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--info"
+                                   minWidth="36" minHeight="36" maxWidth="36" maxHeight="36">
+                            <FontIcon iconLiteral="fa-paint-brush" styleClass="carte-stat__icone, carte-stat__icone--info"/>
+                        </StackPane>
+                        <Label text="Apparence" styleClass="carte__titre" maxWidth="Infinity"/>
+                    </HBox>
+
+                    <HBox spacing="16">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Thème" styleClass="t-legende"/>
+                            <ComboBox fx:id="choixTheme" maxWidth="Infinity" styleClass="champ, champ--filtre"/>
+                        </VBox>
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Densité d'affichage" styleClass="t-legende"/>
+                            <ComboBox fx:id="choixDensite" maxWidth="Infinity" styleClass="champ, champ--filtre"/>
+                        </VBox>
+                    </HBox>
+                    <Label fx:id="noteTheme" text="" wrapText="true" styleClass="t-petit"/>
+                </VBox>
+
+                <VBox spacing="12" styleClass="carte">
+                    <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="10" styleClass="carte__entete">
+                        <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--succes"
+                                   minWidth="36" minHeight="36" maxWidth="36" maxHeight="36">
+                            <FontIcon iconLiteral="fa-wrench" styleClass="carte-stat__icone, carte-stat__icone--succes"/>
+                        </StackPane>
+                        <Label text="Maintenance et sauvegarde" styleClass="carte__titre" maxWidth="Infinity"/>
+                    </HBox>
+
+                    <VBox spacing="4" maxWidth="320">
+                        <Label text="Seuil d'alerte des abonnements (jours)" styleClass="t-legende"/>
+                        <TextField fx:id="champSeuilAlertes" promptText="7" styleClass="champ"/>
+                    </VBox>
+
+                    <Separator/>
+
+                    <HBox spacing="16" alignment="CENTER_LEFT">
+                        <VBox spacing="2" HBox.hgrow="ALWAYS">
+                            <Label text="État de la base de données" styleClass="ligne-liste__titre"/>
+                            <Label fx:id="etatBase" text="—" wrapText="true" styleClass="ligne-liste__meta"/>
+                        </VBox>
+                        <Button text="Vérifier la connexion" onAction="#onVerifierBase"
+                                styleClass="btn, btn--secondaire"/>
+                    </HBox>
+
+                    <HBox spacing="16" alignment="CENTER_LEFT">
+                        <VBox spacing="2" HBox.hgrow="ALWAYS">
+                            <Label text="Exporter un récapitulatif" styleClass="ligne-liste__titre"/>
+                            <Label text="Génère un fichier CSV des adhérents à l'emplacement choisi."
+                                   wrapText="true" styleClass="ligne-liste__meta"/>
+                        </VBox>
+                        <Button text="Exporter les adhérents" onAction="#onExporterAdherents"
+                                styleClass="btn, btn--secondaire"/>
+                    </HBox>
+
+                    <Separator/>
+
+                    <HBox spacing="16" alignment="CENTER_LEFT">
+                        <VBox spacing="2" HBox.hgrow="ALWAYS">
+                            <Label text="Paramètres actuels" styleClass="ligne-liste__titre"/>
+                            <Label fx:id="resumeParametres" text="—" wrapText="true" styleClass="ligne-liste__meta"/>
+                        </VBox>
+                        <Button text="Rétablir les valeurs par défaut" onAction="#onReinitialiser"
+                                styleClass="btn, btn--secondaire"/>
+                    </HBox>
+                </VBox>
+
+                <Region minHeight="8"/>
+
+            </VBox>
+        </ScrollPane>
+
+    </VBox>
+</VBox>

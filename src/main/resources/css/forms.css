@@ -1,0 +1,674 @@
+/* =========================================================================
+   GYMFIT - FORM SYSTEM
+   Couche 4 bis du design system (etape 02).
+
+   Ce que contient cette couche :
+       F.1  Anatomie d'un champ (label, requis, aide, erreur, compteur)
+       F.2  Boite de saisie : dimensions et etats
+       F.3  Champs composes (recherche, mot de passe, montant, nombre)
+       F.4  Zone de texte
+       F.5  Listes deroulantes (simple, recherche, multiple)
+       F.6  Calendrier, plage de dates, heure
+       F.7  Case a cocher, bouton radio, interrupteur
+       F.8  Formulaire : sections, lignes, barre d'actions
+       F.9  Bouton en cours d'envoi
+
+   REGLE DE CONCEPTION : on ne concoit jamais un champ isolement. On concoit
+   son contexte, ses etats, son contenu, son comportement, son retour et son
+   parcours complet. Le rendu vit ici ; le comportement (quand valider,
+   quand afficher l'erreur) vit dans com.sallesport.ui.form.Champ.
+
+   GRILLE VERTICALE D'UN CHAMP (section 43 de la spec) :
+
+       Label
+         8 px
+       Boite de saisie        44 px (standard) | 36 px (compact) | 48 px (large)
+         6 px
+       Aide ou erreur
+         20 px
+       Champ suivant
+
+   ETATS DE LA BOITE DE SAISIE :
+
+       repos       fond blanc, bordure #D1D5DB
+       survol      bordure #9CA3AF, fond inchange
+       focus       bordure #1F6FEB + anneau #BFDBFE de 3 px
+       rempli      identique au repos : une valeur n'est pas un etat
+       erreur      bordure #DC2626, anneau rouge pale au focus
+       desactive   fond #F3F4F6, bordure #E5E7EB, texte #9CA3AF
+       lecture     fond #F9FAFB, texte lisible (ce n'est pas "desactive")
+
+   Note JavaFX 21 : aucune transition CSS n'existe avant JavaFX 23. Les
+   seules animations du form system (interrupteur, ouverture d'une liste)
+   sont donc jouees en Java, avec les durees de la spec.
+   ========================================================================= */
+
+/* ===================== F.1 ANATOMIE D'UN CHAMP ========================== */
+
+.champ-groupe { -fx-spacing: 0; -fx-fill-width: true; }
+
+.champ-groupe__entete { -fx-alignment: BOTTOM_LEFT; -fx-spacing: 4; -fx-padding: 0 0 8 0; }
+.champ__label {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -gy-texte-fort;
+}
+/* L'asterisque est discret : il signale, il ne crie pas. La legende
+   "* Champs obligatoires" est donnee une seule fois par formulaire. */
+.champ__requis { -fx-font-size: 13px; -fx-text-fill: -gy-texte-3; }
+.champ__label-annexe { -fx-font-size: 12px; -fx-text-fill: -gy-texte-3; }
+
+.champ-groupe__message { -fx-spacing: 6; -fx-padding: 6 0 0 0; -fx-alignment: TOP_LEFT; }
+.champ__aide   { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+.champ__erreur { -fx-font-size: 12px; -fx-text-fill: -gy-erreur-texte; }
+.champ__erreur-icone { -fx-font-size: 12px; -fx-icon-color: -gy-erreur-600; }
+.champ__compteur { -fx-font-size: 12px; -fx-text-fill: -gy-texte-3; }
+/* Pas de rouge avant que ce soit reellement un probleme (section 28). */
+.champ__compteur--proche  { -fx-text-fill: -gy-alerte-texte; }
+.champ__compteur--depasse { -fx-text-fill: -gy-erreur-texte; -fx-font-weight: bold; }
+
+/* Indicateur de succes : uniquement quand l'information est utile
+   (adresse e-mail verifiee...), jamais sur chaque champ valide. */
+.champ__succes { -fx-font-size: 14px; -fx-icon-color: -gy-succes-600; }
+
+/* La coche se pose dans la boite : la saisie lui laisse la place. */
+.champ-groupe:valide .champ { -fx-padding: 0 38 0 12; }
+
+/* Legende globale des champs obligatoires. */
+.formulaire__legende { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+
+/* ===================== F.2 BOITE DE SAISIE =============================== */
+/* .champ       : un controle natif (TextField, PasswordField, ComboBox,
+                  DatePicker, TextArea) qui porte lui-meme la boite.
+   .champ-boite : un conteneur qui porte la boite pour un champ compose
+                  (icone + saisie + action). Sa saisie interne est
+                  transparente : c'est le conteneur qui recoit le focus
+                  visuel, via :focus-within.                               */
+
+.champ,
+.champ-boite {
+    -fx-background-color: -gy-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: -gy-bordure-forte;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-border-insets: 0;
+    -fx-pref-height: 44;
+    -fx-min-height: 44;
+    -fx-max-height: 44;
+    -fx-font-size: 14px;
+    -fx-text-fill: -gy-texte;
+    -fx-prompt-text-fill: -gy-texte-3;
+    -fx-highlight-fill: -gy-primaire-200;
+    -fx-highlight-text-fill: -gy-texte;
+    -fx-padding: 0 12;
+    -fx-cursor: text;
+}
+.champ-boite { -fx-spacing: 8; -fx-alignment: CENTER_LEFT; -fx-padding: 0 6 0 12; }
+
+/* Tailles : on ne choisit pas une dimension champ par champ. */
+.champ--compact, .champ-boite.champ--compact { -fx-pref-height: 36; -fx-min-height: 36; -fx-max-height: 36; -fx-font-size: 13px; }
+.champ--large,   .champ-boite.champ--large   { -fx-pref-height: 48; -fx-min-height: 48; -fx-max-height: 48; }
+/* Filtre de barre d'outils : aligne sur le champ de recherche (40 px). */
+.champ--filtre { -fx-pref-height: 40; -fx-min-height: 40; -fx-max-height: 40; }
+
+/* Survol : presque imperceptible, la bordure seule. */
+.champ:hover,
+.champ-boite:hover { -fx-border-color: -gy-bordure-survol; }
+
+/* Focus : bordure primaire + anneau exterieur. L'anneau est un fond
+   dessine en retrait negatif, donc il ne decale aucun pixel du contenu. */
+.champ:focused,
+.champ:focus-within,
+.champ-boite:focus-within {
+    -fx-border-color: -gy-primaire;
+    -fx-background-color: -gy-focus-anneau, -gy-surface;
+    -fx-background-insets: -3, 0;
+    -fx-background-radius: 11, 8;
+}
+
+/* Desactive : clairement indisponible, mais jamais invisible. */
+.champ:disabled,
+.champ-boite:disabled {
+    -fx-opacity: 1;
+    -fx-background-color: -gy-surface-creuse;
+    -fx-border-color: -gy-bordure;
+    -fx-text-fill: -gy-texte-desactive;
+    -fx-cursor: default;
+}
+
+/* Lecture seule : l'information existe, elle ne se modifie pas ici.
+   Pseudo-classe JavaFX : :readonly (et non :read-only). */
+.champ:readonly {
+    -fx-background-color: -gy-surface-2;
+    -fx-border-color: -gy-bordure;
+    -fx-text-fill: -gy-texte;
+    -fx-cursor: default;
+}
+.champ:readonly:focused {
+    -fx-background-color: -gy-surface-2;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: -gy-bordure-survol;
+}
+
+/* Erreur : la couleur n'est jamais seule, le message est sous le champ. */
+.champ-groupe:erreur .champ,
+.champ-groupe:erreur .champ-boite { -fx-border-color: -gy-erreur-600; }
+.champ-groupe:erreur .champ:focused,
+.champ-groupe:erreur .champ:focus-within,
+.champ-groupe:erreur .champ-boite:focus-within {
+    -fx-border-color: -gy-erreur-600;
+    -fx-background-color: -gy-erreur-100, -gy-surface;
+}
+
+/* La regle globale ":focused" de base.css ne doit pas dessiner une
+   seconde bordure a l'interieur d'une boite deja focalisee. */
+.champ-saisie,
+.champ-boite > .champ-saisie,
+.champ-boite > .champ-saisie:focused,
+.champ > .text-field,
+.champ > .text-field:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-width: 0;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-pref-height: 40;
+    -fx-font-size: 14px;
+    -fx-text-fill: -gy-texte;
+    -fx-prompt-text-fill: -gy-texte-3;
+    -fx-highlight-fill: -gy-primaire-200;
+    -fx-highlight-text-fill: -gy-texte;
+}
+.champ--compact > .champ-saisie { -fx-font-size: 13px; -fx-pref-height: 32; }
+.champ-boite:disabled > .champ-saisie { -fx-text-fill: -gy-texte-desactive; -fx-opacity: 1; }
+
+/* ===================== F.3 CHAMPS COMPOSES ============================== */
+
+/* Icone de tete (recherche, calendrier...) : 16 px, gris, mais elle
+   s'eclaircit pas : elle passe au texte secondaire au focus. */
+.champ__icone { -fx-icon-size: 16; -fx-icon-color: -gy-texte-3; }
+.champ-boite:focus-within .champ__icone { -fx-icon-color: -gy-texte-2; }
+.champ-boite:disabled .champ__icone { -fx-icon-color: -gy-texte-desactive; }
+
+/* Action de queue (effacer, afficher le mot de passe, pas +/-) : cible
+   de 32 px, sans fond au repos. */
+.champ__action {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+    -fx-min-width: 32; -fx-min-height: 32;
+    -fx-pref-width: 32; -fx-pref-height: 32;
+    -fx-max-width: 32; -fx-max-height: 32;
+    -fx-cursor: hand;
+}
+.champ__action .ikonli-font-icon { -fx-icon-size: 14; -fx-icon-color: -gy-texte-3; }
+.champ__action:hover { -fx-background-color: -gy-surface-creuse; }
+.champ__action:hover .ikonli-font-icon { -fx-icon-color: -gy-texte; }
+.champ__action:pressed { -fx-background-color: -gy-bordure; }
+.champ__action:focused { -fx-border-width: 0; }
+.champ__action:focus-visible { -fx-background-color: -gy-primaire-fond; }
+.champ__action:focus-visible .ikonli-font-icon { -fx-icon-color: -gy-primaire; }
+
+/* Recherche : sa propre personnalite, hauteur 40 (spec : 40 a 44). */
+.champ-recherche { -fx-pref-height: 40; -fx-min-height: 40; -fx-max-height: 40; }
+.champ-recherche > .champ-saisie { -fx-pref-height: 36; }
+
+/* Montant : la devise est une donnee fixe, visuellement separee de la
+   saisie. On ne tape pas "FCFA". */
+.champ__suffixe {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -gy-texte-2;
+    -fx-padding: 0 8 0 12;
+    -fx-border-color: transparent transparent transparent -gy-bordure;
+    -fx-border-width: 0 0 0 1;
+    -fx-min-height: 24;
+    -fx-alignment: CENTER;
+}
+.champ-montant > .champ-saisie { -fx-alignment: CENTER_RIGHT; -fx-font-weight: 600; }
+
+/* Nombre : deux pas empiles, fins, a droite. */
+.champ__pas { -fx-spacing: 0; -fx-alignment: CENTER; }
+.champ__pas > .champ__action {
+    -fx-min-height: 18; -fx-pref-height: 18; -fx-max-height: 18;
+    -fx-min-width: 28; -fx-pref-width: 28; -fx-max-width: 28;
+    -fx-background-radius: 4;
+}
+.champ__pas .ikonli-font-icon { -fx-icon-size: 10; }
+
+/* ===================== F.4 ZONE DE TEXTE ================================ */
+/* Hauteur minimale de 4 lignes ; elle ne devient jamais un rectangle
+   disproportionne (hauteur maximale bornee). */
+
+.champ.text-area {
+    -fx-pref-height: 112;
+    -fx-min-height: 112;
+    -fx-max-height: 240;
+    -fx-padding: 0;
+    -fx-cursor: text;
+}
+.champ.text-area > .scroll-pane { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; }
+.champ.text-area > .scroll-pane > .viewport { -fx-background-color: transparent; }
+.champ.text-area > .scroll-pane > .viewport > .content {
+    -fx-background-color: transparent;
+    -fx-padding: 10 12;
+}
+.champ.text-area:disabled > .scroll-pane > .viewport > .content { -fx-background-color: transparent; }
+
+/* ===================== F.5 LISTES DEROULANTES =========================== */
+/* Un select ne ressemble pas a un champ texte banal : il porte un chevron,
+   et sa liste ouverte montre la selection en bleu pale + coche.            */
+
+.champ.combo-box-base { -fx-padding: 0; -fx-cursor: hand; }
+.champ.combo-box-base.date-picker { -fx-cursor: text; }
+.champ.combo-box > .list-cell,
+.champ.combo-box > .list-cell:focused,
+.champ.combo-box > .list-cell:focus-visible {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0 0 0 12;
+    -fx-text-fill: -gy-texte;
+    -fx-font-size: 14px;
+}
+.champ.combo-box:disabled > .list-cell { -fx-text-fill: -gy-texte-desactive; }
+.champ.combo-box > .list-cell.champ__invite { -fx-text-fill: -gy-texte-3; }
+.champ > .text-field { -fx-padding: 0 0 0 12; }
+
+.champ.combo-box-base > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0 14 0 8;
+}
+/* Chevron plein de 10 x 6 : forme ecrite ici pour ne pas dependre du
+   triangle de modena, trop lourd. */
+.champ.combo-box-base > .arrow-button > .arrow {
+    -fx-background-color: -gy-texte-2;
+    -fx-shape: "M1.4 0 L5 3.6 L8.6 0 L10 1.4 L5 6.4 L0 1.4 Z";
+    -fx-scale-shape: true;
+    -fx-padding: 3.2 5;
+}
+.champ.combo-box-base:showing > .arrow-button > .arrow { -fx-rotate: 180; }
+.champ.combo-box-base:disabled > .arrow-button > .arrow { -fx-background-color: -gy-texte-desactive; }
+
+/* Icone calendrier a la place du chevron pour le selecteur de date. */
+.champ.date-picker > .arrow-button > .arrow {
+    -fx-shape: "M3 0h2v2h6V0h2v2h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h2zM2 6v8h12V6z";
+    -fx-padding: 7;
+}
+.champ.date-picker:showing > .arrow-button > .arrow { -fx-rotate: 0; -fx-background-color: -gy-primaire; }
+
+/* Liste ouverte : calque flottant, donc ombre legere (loi n4). */
+.combo-box-popup > .list-view,
+.liste-flottante {
+    -fx-background-color: -gy-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 4;
+    -fx-effect: dropshadow(gaussian, -gy-ombre-flottante, 20, 0.10, 0, 6);
+}
+.combo-box-popup > .list-view { -fx-translate-y: 4; }
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell,
+.liste-flottante .list-cell {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-padding: 9 10;
+    -fx-font-size: 14px;
+    -fx-text-fill: -gy-texte;
+    -fx-cursor: hand;
+}
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:hover,
+.liste-flottante .list-cell:filled:hover { -fx-background-color: -gy-surface-2; }
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected {
+    -fx-background-color: -gy-primaire-fond;
+    -fx-text-fill: -gy-primaire-700;
+}
+/* Liste avec recherche : la selection de la liste est le CURSEUR clavier
+   (gris) ; la valeur choisie porte le bleu et la coche (option--choisie). */
+.liste-flottante .list-cell:filled:selected,
+.liste-flottante .list-cell:filled:focused:selected { -fx-background-color: -gy-surface-creuse; -fx-text-fill: -gy-texte; }
+.liste-flottante .list-cell.option--choisie { -fx-background-color: -gy-primaire-fond; }
+.liste-flottante .list-cell.option--choisie:selected { -fx-background-color: -gy-primaire-100; }
+.liste-flottante .list-cell.option--choisie .option__titre { -fx-text-fill: -gy-primaire-700; -fx-font-weight: 600; }
+.liste-flottante .list-cell:empty { -fx-background-color: transparent; -fx-cursor: default; }
+.liste-flottante,
+.liste-flottante:focused { -fx-border-color: -gy-bordure; }
+.liste-flottante > .virtual-flow > .clipped-container > .sheet { -fx-background-color: transparent; }
+.liste-flottante > .placeholder { -fx-padding: 16; }
+
+.option__titre { -fx-font-size: 14px; -fx-text-fill: -gy-texte; }
+.option__description { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+.option__coche { -fx-icon-size: 12; -fx-icon-color: -gy-primaire; }
+.combo-box-popup .list-cell:selected .option__titre { -fx-text-fill: -gy-primaire-700; -fx-font-weight: 600; }
+
+/* Panneau d'une liste avec recherche : le champ de recherche en tete,
+   la liste dessous, et un etat vide qui dit ce qui n'a pas ete trouve. */
+.panneau-flottant {
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 10;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 8;
+    -fx-spacing: 6;
+    -fx-effect: dropshadow(gaussian, -gy-ombre-flottante, 24, 0.10, 0, 8);
+}
+.panneau-flottant .liste-flottante { -fx-effect: null; -fx-border-width: 0; -fx-padding: 0; }
+.panneau-flottant__vide { -fx-font-size: 13px; -fx-text-fill: -gy-texte-2; -fx-padding: 12 8; }
+.panneau-flottant__pied {
+    -fx-spacing: 8;
+    -fx-alignment: CENTER_RIGHT;
+    -fx-padding: 8 0 0 0;
+    -fx-border-color: -gy-bordure-legere transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* Declencheur d'une liste personnalisee : il se lit comme un select. */
+.champ-select { -fx-cursor: hand; -fx-padding: 0 12 0 12; }
+.champ-select__valeur { -fx-font-size: 14px; -fx-text-fill: -gy-texte; }
+.champ-select__valeur--invite { -fx-text-fill: -gy-texte-3; }
+.champ-select__chevron { -fx-icon-size: 12; -fx-icon-color: -gy-texte-2; }
+.champ-select:disabled .champ-select__valeur { -fx-text-fill: -gy-texte-desactive; }
+
+/* Selection multiple : les valeurs deviennent des puces, trois au plus,
+   puis un compteur "+N". */
+.puce {
+    -fx-background-color: -gy-surface-creuse;
+    -fx-background-radius: 6;
+    -fx-padding: 3 4 3 8;
+    -fx-spacing: 4;
+    -fx-alignment: CENTER_LEFT;
+}
+.puce__texte { -fx-font-size: 12px; -fx-font-weight: 600; -fx-text-fill: -gy-texte-fort; }
+.puce__retirer {
+    -fx-background-color: transparent;
+    -fx-padding: 2;
+    -fx-min-width: 16; -fx-min-height: 16;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+.puce__retirer .ikonli-font-icon { -fx-icon-size: 9; -fx-icon-color: -gy-texte-2; }
+.puce__retirer:hover { -fx-background-color: -gy-bordure; }
+.puce__retirer:focused { -fx-border-width: 0; }
+.puce--plus { -fx-padding: 3 8; }
+
+.case-option { -fx-padding: 6 8; -fx-background-radius: 6; -fx-cursor: hand; }
+.case-option:hover { -fx-background-color: -gy-surface-2; }
+
+/* ===================== F.6 CALENDRIER, PLAGE, HEURE ==================== */
+
+.date-picker-popup {
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 8;
+    -fx-effect: dropshadow(gaussian, -gy-ombre-flottante, 24, 0.10, 0, 8);
+}
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 6 4 8 4;
+}
+.date-picker-popup > * > .spinner { -fx-spacing: 4; -fx-alignment: CENTER; }
+.date-picker-popup > * > .spinner > .label {
+    -fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: -gy-texte;
+}
+.date-picker-popup > * > .spinner > .button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-padding: 6 8;
+    -fx-cursor: hand;
+}
+.date-picker-popup > * > .spinner > .button:hover { -fx-background-color: -gy-surface-creuse; }
+.date-picker-popup > * > .spinner > .button > .left-arrow,
+.date-picker-popup > * > .spinner > .button > .right-arrow { -fx-background-color: -gy-texte-2; }
+.date-picker-popup > * > .calendar-grid { -fx-background-color: transparent; -fx-padding: 0; -fx-hgap: 2; -fx-vgap: 2; }
+.date-picker-popup > * > .day-name-cell,
+.date-picker-popup > * > .week-number-cell {
+    -fx-font-size: 12px; -fx-font-weight: 600; -fx-text-fill: -gy-texte-3;
+    -fx-background-color: transparent; -fx-padding: 6 0;
+}
+.date-picker-popup > * > .date-cell {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+    -fx-border-width: 0;
+    -fx-font-size: 13px;
+    -fx-text-fill: -gy-texte;
+    -fx-padding: 7 0;
+    -fx-alignment: CENTER;
+    -fx-cursor: hand;
+}
+.date-picker-popup > * > .date-cell:hover { -fx-background-color: -gy-surface-2; }
+.date-picker-popup > * > .date-cell:focused { -fx-background-color: -gy-surface-creuse; }
+.date-picker-popup > * > .previous-month,
+.date-picker-popup > * > .next-month { -fx-text-fill: -gy-texte-3; }
+.date-picker-popup > * > .today {
+    -fx-border-color: -gy-primaire-200;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-font-weight: 600;
+}
+.date-picker-popup > * > .selected,
+.date-picker-popup > * > .selected:hover,
+.date-picker-popup > * > .selected:focused {
+    -fx-background-color: -gy-primaire;
+    -fx-text-fill: -gy-sur-dore;
+    -fx-font-weight: 600;
+}
+.date-picker-popup > * > .date-cell:disabled { -fx-opacity: 1; -fx-text-fill: -gy-texte-desactive; -fx-cursor: default; }
+/* Jours compris dans une plage selectionnee (PlageDates). */
+.date-picker-popup > * > .dans-plage { -fx-background-color: -gy-primaire-fond; -fx-text-fill: -gy-primaire-700; }
+
+.plage__presets { -fx-spacing: 2; -fx-padding: 4 12 4 4; -fx-min-width: 150; }
+.plage__preset {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 8 10;
+    -fx-font-size: 13px;
+    -fx-text-fill: -gy-texte-fort;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+.plage__preset:hover { -fx-background-color: -gy-surface-2; }
+.plage__preset:focused { -fx-border-width: 0; }
+.plage__preset:focus-visible { -fx-background-color: -gy-primaire-fond; }
+.plage__calendriers { -fx-spacing: 12; }
+.plage__titre-calendrier { -fx-font-size: 12px; -fx-font-weight: 600; -fx-text-fill: -gy-texte-3; -fx-padding: 4 4 0 4; }
+.plage__separateur { -fx-background-color: -gy-bordure-legere; -fx-pref-width: 1; -fx-max-width: 1; }
+.plage__resume { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+
+/* ===================== F.7 CASE, RADIO, INTERRUPTEUR ==================== */
+/* Case = selection. Interrupteur = activation immediate. Ne pas echanger. */
+
+.check-box,
+.radio-button {
+    -fx-font-size: 14px;
+    -fx-text-fill: -gy-texte;
+    -fx-label-padding: 0 0 0 10;
+    -fx-cursor: hand;
+    -fx-padding: 2 0;
+}
+.check-box:focused, .radio-button:focused { -fx-border-width: 0; }
+
+/* Case : 18 px, bordure #9CA3AF, pleine en primaire une fois cochee. */
+.check-box > .box {
+    -fx-background-color: -gy-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-color: -gy-bordure-survol;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 4;
+    -fx-padding: 2.5;
+}
+.check-box > .box > .mark { -fx-background-color: transparent; -fx-padding: 6; }
+.check-box:hover > .box { -fx-border-color: -gy-texte-2; }
+.check-box:selected > .box,
+.check-box:indeterminate > .box { -fx-background-color: -gy-primaire; -fx-border-color: -gy-primaire; }
+.check-box:selected:hover > .box { -fx-background-color: -gy-primaire-survol; -fx-border-color: -gy-primaire-survol; }
+.check-box:selected > .box > .mark { -fx-background-color: -gy-sur-dore; }
+.check-box:indeterminate > .box > .mark {
+    -fx-background-color: -gy-sur-dore;
+    -fx-shape: "M0 0 H10 V2 H0 Z";
+}
+.check-box:focus-visible > .box {
+    -fx-background-color: -gy-focus-anneau, -gy-surface;
+    -fx-background-insets: -3, 0;
+    -fx-background-radius: 6, 4;
+}
+.check-box:selected:focus-visible > .box { -fx-background-color: -gy-focus-anneau, -gy-primaire; }
+
+/* Radio : cercle, point primaire au centre. */
+.radio-button > .radio {
+    -fx-background-color: -gy-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999;
+    -fx-border-color: -gy-bordure-survol;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 999;
+    -fx-padding: 4.5;
+}
+.radio-button > .radio > .dot { -fx-background-color: transparent; -fx-background-radius: 999; -fx-padding: 4; }
+.radio-button:hover > .radio { -fx-border-color: -gy-texte-2; }
+.radio-button:selected > .radio { -fx-border-color: -gy-primaire; }
+.radio-button:selected > .radio > .dot { -fx-background-color: -gy-primaire; }
+.radio-button:focus-visible > .radio {
+    -fx-background-color: -gy-focus-anneau, -gy-surface;
+    -fx-background-insets: -3, 0;
+}
+
+.check-box:disabled,
+.radio-button:disabled { -fx-opacity: 1; -fx-text-fill: -gy-texte-desactive; -fx-cursor: default; }
+.check-box:disabled > .box,
+.radio-button:disabled > .radio { -fx-background-color: -gy-surface-creuse; -fx-border-color: -gy-bordure; }
+.check-box:disabled:selected > .box { -fx-background-color: -gy-bordure-forte; -fx-border-color: -gy-bordure-forte; }
+.radio-button:disabled:selected > .radio > .dot { -fx-background-color: -gy-bordure-forte; }
+
+/* Groupe de choix : radios ou cases empiles, 12 px entre chaque. */
+.groupe-choix { -fx-spacing: 10; -fx-padding: 2 0; }
+.groupe-choix--ligne { -fx-spacing: 24; }
+
+/* Interrupteur : piste 36 x 20, pouce 16. Le glissement du pouce est
+   anime en Java (120 ms). */
+.interrupteur {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 2 0;
+    -fx-font-size: 14px;
+    -fx-text-fill: -gy-texte;
+    -fx-graphic-text-gap: 12;
+    -fx-content-display: RIGHT;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+.interrupteur:hover, .interrupteur:selected, .interrupteur:pressed,
+.interrupteur:selected:hover { -fx-background-color: transparent; }
+.interrupteur:focused { -fx-border-width: 0; }
+.interrupteur__piste {
+    -fx-min-width: 36; -fx-pref-width: 36; -fx-max-width: 36;
+    -fx-min-height: 20; -fx-pref-height: 20; -fx-max-height: 20;
+    -fx-background-color: -gy-bordure-forte;
+    -fx-background-radius: 999;
+    -fx-padding: 2;
+    -fx-alignment: CENTER_LEFT;
+}
+.interrupteur:hover .interrupteur__piste { -fx-background-color: -gy-bordure-survol; }
+.interrupteur:selected .interrupteur__piste { -fx-background-color: -gy-primaire; }
+.interrupteur:selected:hover .interrupteur__piste { -fx-background-color: -gy-primaire-survol; }
+.interrupteur:focus-visible .interrupteur__piste {
+    -fx-background-color: -gy-focus-anneau, -gy-bordure-forte;
+    -fx-background-insets: -3, 0;
+    -fx-background-radius: 999, 999;
+}
+.interrupteur:selected:focus-visible .interrupteur__piste { -fx-background-color: -gy-focus-anneau, -gy-primaire; }
+.interrupteur__pouce {
+    -fx-min-width: 16; -fx-pref-width: 16; -fx-max-width: 16;
+    -fx-min-height: 16; -fx-pref-height: 16; -fx-max-height: 16;
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 999;
+    -fx-effect: dropshadow(gaussian, rgba(17, 24, 39, 0.25), 3, 0, 0, 1);
+}
+.interrupteur:disabled { -fx-opacity: 1; -fx-text-fill: -gy-texte-desactive; }
+.interrupteur:disabled .interrupteur__piste { -fx-background-color: -gy-surface-creuse; }
+.interrupteur:disabled:selected .interrupteur__piste { -fx-background-color: -gy-primaire-200; }
+
+/* Ligne de preference : libelle + description a gauche, interrupteur a
+   droite. C'est le seul usage legitime de l'interrupteur. */
+.ligne-preference { -fx-spacing: 16; -fx-alignment: CENTER_LEFT; -fx-padding: 12 0; }
+.ligne-preference__titre { -fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: -gy-texte; }
+.ligne-preference__texte { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+
+/* ===================== F.8 FORMULAIRE ==================================== */
+/* Un formulaire long est decoupe en sections : c'est ce qui cree la
+   hierarchie cognitive (section 31). Deux colonnes uniquement quand les
+   champs sont naturellement lies (section 32).                             */
+
+.formulaire { -fx-spacing: 32; -fx-fill-width: true; }
+.formulaire__corps { -fx-spacing: 32; }
+
+.formulaire-section { -fx-spacing: 20; }
+.formulaire-section__entete {
+    -fx-spacing: 4;
+    -fx-padding: 0 0 12 0;
+    -fx-border-color: transparent transparent -gy-bordure transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.formulaire-section__titre { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.formulaire-section__description { -fx-font-size: 13px; -fx-text-fill: -gy-texte-2; }
+
+.formulaire-ligne { -fx-spacing: 16; -fx-alignment: TOP_LEFT; }
+
+/* Carte de formulaire : la surface blanche qui porte les sections. */
+.formulaire-carte {
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 28 32 32 32;
+}
+
+/* Page de formulaire : contenu defilant + barre d'actions collante. */
+.page-formulaire { -fx-background-color: transparent; }
+.page-formulaire__defilement,
+.page-formulaire__defilement > .viewport { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; }
+.page-formulaire__defilement:focused { -fx-border-width: 0; }
+.page-formulaire__corps { -fx-padding: 24 16 32 16; -fx-spacing: 0; -fx-max-width: 820; }
+
+/* Barre d'actions collante : discrete, blanche, filet superieur. Le
+   bouton primaire est a droite ; une action dangereuse est a gauche,
+   loin de lui (section 34). */
+.barre-actions {
+    -fx-background-color: -gy-surface;
+    -fx-border-color: -gy-bordure transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 12 16;
+    -fx-spacing: 12;
+    -fx-alignment: CENTER_RIGHT;
+    -fx-min-height: 64;
+}
+.barre-actions__statut { -fx-font-size: 12px; -fx-text-fill: -gy-texte-3; }
+.barre-actions__statut--modifie { -fx-text-fill: -gy-alerte-texte; }
+
+/* ===================== F.9 BOUTON EN COURS D'ENVOI ====================== */
+/* Le bouton ne disparait jamais : il se desactive, garde sa couleur et
+   dit ce qu'il fait ("Enregistrement..."). Le formulaire n'est pas vide. */
+
+/* Bouton haut (48 px) : action unique d'un ecran epure (connexion). */
+.btn--haut { -fx-pref-height: 48; -fx-min-height: 48; -fx-font-size: 14px; }
+
+.btn--en-cours:disabled { -fx-opacity: 1; -fx-cursor: wait; }
+.btn--primaire.btn--en-cours:disabled { -fx-background-color: -gy-primaire-400; -fx-text-fill: -gy-sur-dore; }
+.btn--secondaire.btn--en-cours:disabled { -fx-text-fill: -gy-texte-2; }
+.btn__chargement { -fx-progress-color: -gy-sur-dore; }
+.btn--secondaire .btn__chargement { -fx-progress-color: -gy-primaire; }
+.btn__chargement > .spinner { -fx-padding: 0; }

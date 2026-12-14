@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import com.sallesport.ui.form.ChampRecherche?>
+<?import com.sallesport.ui.data.BoutonRetour?>
+
+
+<VBox styleClass="page"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.sallesport.controller.GestionUtilisateursController">
+
+    <VBox styleClass="page__corps" VBox.vgrow="ALWAYS">
+
+        <HBox styleClass="entete-page">
+            <BoutonRetour fx:id="boutonRetour"/>
+            <VBox spacing="4">
+                <Label text="Comptes utilisateurs" styleClass="entete-page__titre"/>
+                <Label text="Un compte par personne, un identifiant définitif : créez les accès de l'équipe et suspendez-les sans jamais les supprimer."
+                       wrapText="true" styleClass="entete-page__description"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="boutonNouveau" text="Nouveau compte" onAction="#onNouveauCompte"
+                    styleClass="btn, btn--primaire, btn--icone-avant">
+                <graphic>
+                    <FontIcon iconLiteral="fa-user-plus" styleClass="btn__icone"/>
+                </graphic>
+            </Button>
+        </HBox>
+
+        <HBox spacing="16" styleClass="page-indicateurs">
+
+            <HBox spacing="12" alignment="CENTER_LEFT" styleClass="carte-stat"
+                 HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--info"
+                           minWidth="40" minHeight="40" maxWidth="40" maxHeight="40">
+                    <FontIcon iconLiteral="fa-user-secret"
+                              styleClass="carte-stat__icone, carte-stat__icone--info"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Comptes" styleClass="carte-stat__label"/>
+                    <Label fx:id="kpiComptes" text="—" styleClass="carte-stat__valeur"/>
+                    <Label fx:id="metaComptes" text="accès de l'équipe" styleClass="carte-stat__meta"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="12" alignment="CENTER_LEFT" styleClass="carte-stat"
+                 HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--succes"
+                           minWidth="40" minHeight="40" maxWidth="40" maxHeight="40">
+                    <FontIcon iconLiteral="fa-check-circle"
+                              styleClass="carte-stat__icone, carte-stat__icone--succes"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Actifs" styleClass="carte-stat__label"/>
+                    <Label fx:id="kpiActifs" text="—" styleClass="carte-stat__valeur"/>
+                    <Label fx:id="metaActifs" text="peuvent se connecter" styleClass="carte-stat__meta"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="12" alignment="CENTER_LEFT" styleClass="carte-stat"
+                 HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--alerte"
+                           minWidth="40" minHeight="40" maxWidth="40" maxHeight="40">
+                    <FontIcon iconLiteral="fa-headphones"
+                              styleClass="carte-stat__icone, carte-stat__icone--alerte"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Réceptionnistes" styleClass="carte-stat__label"/>
+                    <Label fx:id="kpiReceptionnistes" text="—" styleClass="carte-stat__valeur"/>
+                    <Label fx:id="metaReceptionnistes" text="accueil et encaissement" styleClass="carte-stat__meta"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="12" alignment="CENTER_LEFT" styleClass="carte-stat"
+                 HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--info"
+                           minWidth="40" minHeight="40" maxWidth="40" maxHeight="40">
+                    <FontIcon iconLiteral="fa-ban"
+                              styleClass="carte-stat__icone, carte-stat__icone--info"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Suspendus" styleClass="carte-stat__label"/>
+                    <Label fx:id="kpiSuspendus" text="—" styleClass="carte-stat__valeur"/>
+                    <Label fx:id="metaSuspendus" text="réactivables à tout moment" styleClass="carte-stat__meta"/>
+                </VBox>
+            </HBox>
+
+        </HBox>
+
+        <VBox styleClass="carte-tableau" VBox.vgrow="ALWAYS">
+
+            <HBox styleClass="barre-outils">
+                <ChampRecherche fx:id="recherche" prefWidth="300"
+                                promptText="Rechercher un identifiant, un rôle"/>
+                <ComboBox fx:id="filtreRole" prefWidth="190" styleClass="champ, champ--filtre"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="indicationTempsReel" styleClass="barre-outils__compte"/>
+                <Button text="Actualiser" onAction="#onActualiser"
+                        styleClass="btn, btn--secondaire, btn--sm, btn--icone-avant">
+                    <graphic>
+                        <FontIcon iconLiteral="fa-refresh" styleClass="btn__icone"/>
+                    </graphic>
+                </Button>
+                <Label fx:id="labelCompte" styleClass="barre-outils__compte"/>
+            </HBox>
+
+            <StackPane fx:id="zoneTableau" styleClass="zone-tableau" VBox.vgrow="ALWAYS">
+                <TableView fx:id="tableComptes" styleClass="table, table--confort">
+                    <columns>
+                        <TableColumn fx:id="colCompte" text="COMPTE" prefWidth="300"/>
+                        <TableColumn fx:id="colRole" text="RÔLE" prefWidth="190"/>
+                        <TableColumn fx:id="colStatut" text="STATUT" prefWidth="140"/>
+                        <TableColumn fx:id="colConnexion" text="DERNIÈRE CONNEXION" prefWidth="230"/>
+                        <TableColumn fx:id="colActions" text="" prefWidth="64" minWidth="64" maxWidth="64"
+                                     sortable="false" resizable="false" reorderable="false"/>
+                    </columns>
+                </TableView>
+            </StackPane>
+        </VBox>
+
+    </VBox>
+</VBox>

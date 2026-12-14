@@ -1,0 +1,7 @@
+/* Échelle d'espacement unique (GymFit) */
+.root {
+    -espace-xs: 4px;
+    -espace-s: 8px;
+    -espace-m: 16px;
+    -espace-l: 24px;
+}

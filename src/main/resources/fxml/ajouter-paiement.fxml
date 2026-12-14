@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import com.sallesport.ui.form.BarreActions?>
+<?import com.sallesport.ui.form.Champ?>
+<?import com.sallesport.ui.form.ChampMontant?>
+<?import com.sallesport.ui.form.Formulaire?>
+<?import com.sallesport.ui.form.LigneFormulaire?>
+<?import com.sallesport.ui.form.SectionFormulaire?>
+<?import com.sallesport.ui.form.SelectRecherche?>
+
+<VBox styleClass="page-formulaire"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.sallesport.controller.AjouterPaiementController">
+
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS"
+                styleClass="page-formulaire__defilement">
+        <VBox styleClass="page-formulaire__corps">
+
+            <VBox spacing="4" styleClass="entete-page">
+                <Label fx:id="labelTitre" text="Enregistrer un paiement" styleClass="entete-page__titre"/>
+                <Label fx:id="labelDescription" wrapText="true"
+                       text="Le montant est défini par l'abonnement choisi et ne peut pas être modifié."
+                       styleClass="entete-page__description"/>
+            </VBox>
+
+            <VBox styleClass="formulaire-carte">
+                <Formulaire fx:id="formulaire" objet="le paiement">
+
+                    <SectionFormulaire titre="Adhérent et abonnement">
+                        <Champ fx:id="champMembre" label="Adhérent" requis="true">
+                            <SelectRecherche fx:id="selectMembre" promptText="Rechercher un adhérent…"/>
+                        </Champ>
+                        <Champ fx:id="champAbonnement" label="Abonnement" requis="true"
+                               aide="Seuls les abonnements actifs de l'adhérent sont proposés.">
+                            <ComboBox fx:id="comboAbonnement" promptText="Choisissez d'abord l'adhérent"/>
+                        </Champ>
+                        <Label fx:id="labelSituation" wrapText="true" styleClass="t-petit"/>
+                    </SectionFormulaire>
+
+                    <SectionFormulaire titre="Règlement">
+                        <LigneFormulaire>
+                            <Champ fx:id="champMontant" label="Montant" requis="true">
+                                <ChampMontant fx:id="saisieMontant"/>
+                            </Champ>
+                            <Champ fx:id="champMode" label="Mode de paiement" requis="true">
+                                <ComboBox fx:id="comboModePaiement" promptText="Choisir…"/>
+                            </Champ>
+                        </LigneFormulaire>
+                        <LigneFormulaire>
+                            <Champ fx:id="champDate" label="Date d'encaissement" requis="true"
+                                   aide="Aujourd'hui par défaut ; ajustable pour une saisie différée.">
+                                <DatePicker fx:id="saisieDate"/>
+                            </Champ>
+                            <Champ fx:id="champStatut" label="Statut" requis="true"
+                                   aide="« En attente » tant que le règlement n'est pas confirmé.">
+                                <ComboBox fx:id="comboStatut" promptText="Choisir…"/>
+                            </Champ>
+                        </LigneFormulaire>
+                        <VBox fx:id="zonePaiementOperateur" managed="false" visible="false" spacing="10" styleClass="carte, carte--compacte">
+                            <Label text="Paiement en ligne" styleClass="t-petit"/>
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <Label fx:id="labelBadgeOperateur" text="OM"/>
+                                <Label fx:id="labelNomOperateur" text="Orange Money"/>
+                            </HBox>
+                            <ImageView fx:id="imageQrPaiement" fitWidth="180" fitHeight="180" preserveRatio="true"/>
+                            <Label fx:id="labelStatutPaiement" text="En attente" wrapText="true" styleClass="t-petit"/>
+                            <Label fx:id="labelLienPaiementTitre" text="Lien de paiement" styleClass="t-petit"/>
+                            <HBox spacing="8">
+                                <Button fx:id="boutonGenererQr" text="Générer le QR de paiement" onAction="#onGenererQr" styleClass="btn, btn--primaire"/>
+                                <Button fx:id="boutonOuvrirPaiement" text="Ouvrir le paiement" onAction="#onOuvrirPaiement" disable="true" styleClass="btn, btn--secondaire"/>
+                                <Button fx:id="boutonCopierLien" text="Copier le lien" onAction="#onCopierLien" disable="true" styleClass="btn, btn--secondaire"/>
+                                <Button fx:id="boutonVerifierPaiement" text="Vérifier le paiement" onAction="#onVerifierPaiement"
+                                        disable="true" styleClass="btn, btn--secondaire"/>
+                                <Button fx:id="boutonVoirFacture" text="Voir la facture" onAction="#onVoirFacture"
+                                        managed="false" visible="false" styleClass="btn, btn--primaire"/>
+                            </HBox>
+                            <Label fx:id="labelLienPaiement" wrapText="true" styleClass="t-petit"/>
+                            <Label fx:id="labelNotePaiement" wrapText="true" styleClass="t-petit"/>
+                        </VBox>
+                        <Champ fx:id="champReference" label="Référence"
+                               aide="Identifiant du règlement (bordereau, transaction). Proposée automatiquement.">
+                            <TextField fx:id="saisieReference" promptText="Référence du règlement"/>
+                        </Champ>
+                    </SectionFormulaire>
+
+                </Formulaire>
+            </VBox>
+
+        </VBox>
+    </ScrollPane>
+
+    <BarreActions fx:id="barreActions">
+        <Button text="Annuler" onAction="#onAnnuler" styleClass="btn, btn--secondaire"/>
+        <Button fx:id="boutonEnregistrer" text="Enregistrer le paiement" onAction="#onEnregistrer"
+                defaultButton="true" styleClass="btn, btn--primaire"/>
+    </BarreActions>
+
+</VBox>

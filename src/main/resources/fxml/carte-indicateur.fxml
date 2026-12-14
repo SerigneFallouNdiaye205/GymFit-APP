@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<!--
+    Indicateur du tableau de bord admin, partageant le style carte-stat
+    des autres écrans.
+-->
+<HBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.sallesport.controller.CarteIndicateurController"
+      alignment="CENTER_LEFT"
+      spacing="12"
+      maxWidth="Infinity"
+      styleClass="carte-stat">
+
+    <StackPane fx:id="iconeFond"
+               minWidth="40" minHeight="40" maxWidth="40" maxHeight="40"
+               styleClass="carte-stat__icone-fond">
+        <FontIcon fx:id="icone" iconLiteral="fa-users"
+                  styleClass="carte-stat__icone"/>
+    </StackPane>
+
+    <VBox spacing="2" maxWidth="Infinity" HBox.hgrow="ALWAYS">
+        <Label fx:id="libelle" text="Indicateur"
+               styleClass="carte-stat__label"/>
+        <HBox alignment="BASELINE_LEFT" spacing="4">
+            <Label fx:id="valeur" text="—"
+                   styleClass="carte-stat__valeur"/>
+            <Label fx:id="devise" text="FCFA"
+                   managed="false" visible="false"
+                   styleClass="carte-stat__devise"/>
+        </HBox>
+        <Label fx:id="meta" text="—"
+               styleClass="carte-stat__meta"/>
+        <StackPane fx:id="slotCourbe" alignment="CENTER_LEFT"
+                   minWidth="84" minHeight="30" prefWidth="84" prefHeight="30"
+                   maxWidth="84" maxHeight="30"/>
+    </VBox>
+</HBox>

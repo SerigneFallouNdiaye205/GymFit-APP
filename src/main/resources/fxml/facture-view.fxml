@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<!--
+  Aperçu de facture GymFit, largeur fixe 760 px.
+  Alimenté par FactureViewController.afficher(FactureDetail).
+  Le même modèle est reproduit en PDF par FacturePdfService.
+-->
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.sallesport.ui.facture.FactureViewController"
+           styleClass="fond-apercu">
+
+    <VBox fx:id="carteFacture" styleClass="facture-carte"
+          prefWidth="760" minWidth="760" maxWidth="760">
+
+        <!-- ============================ EN-TETE ============================ -->
+        <StackPane styleClass="entete" prefHeight="150" minHeight="150" maxHeight="150">
+            <HBox alignment="CENTER_LEFT" styleClass="entete-contenu">
+                <HBox alignment="CENTER_LEFT" spacing="18" HBox.hgrow="ALWAYS">
+                    <StackPane styleClass="cercle-logo"
+                               prefWidth="74" prefHeight="74"
+                               minWidth="74" minHeight="74"
+                               maxWidth="74" maxHeight="74">
+                        <ImageView fitWidth="54" fitHeight="54" preserveRatio="true" smooth="true">
+                            <image>
+                                <Image url="@../images/logo-gymfit.png"/>
+                            </image>
+                        </ImageView>
+                    </StackPane>
+                    <VBox alignment="CENTER_LEFT" spacing="2">
+                        <Label text="GYMFIT" styleClass="marque"/>
+                        <Label text="Plus fort ensemble" styleClass="slogan"/>
+                    </VBox>
+                </HBox>
+
+                <VBox alignment="CENTER_RIGHT" spacing="3" styleClass="bloc-document">
+                    <Label fx:id="titreDocument" text="Facture" styleClass="titre-document"/>
+                    <Label fx:id="numeroFacture" text="N° FAC-2026-0042" styleClass="sous-titre-document"/>
+                    <Label fx:id="dateFacture" text="27 novembre 2026" styleClass="sous-titre-document"/>
+                    <Label fx:id="mentionAvoir" text="" styleClass="sous-titre-document"
+                           visible="false" managed="false"/>
+                </VBox>
+            </HBox>
+            <Region styleClass="bande-bas" minHeight="6" maxHeight="6"
+                    StackPane.alignment="BOTTOM_CENTER"/>
+        </StackPane>
+
+        <!-- ========================= CARTES ========================= -->
+        <VBox styleClass="contenu-facture" spacing="20">
+            <HBox styleClass="rangee-cartes" spacing="20">
+                <VBox styleClass="carte" HBox.hgrow="ALWAYS" spacing="4">
+                    <HBox alignment="CENTER_LEFT" spacing="8" styleClass="entete-carte">
+                        <FontIcon iconLiteral="fas-user" iconSize="16" styleClass="icone-carte"/>
+                        <Label text="Facturé à" styleClass="titre-carte"/>
+                    </HBox>
+                    <Label fx:id="adherentNom" text="Awa Ndiaye" styleClass="valeur-principale"/>
+                    <Label fx:id="adherentNumero" text="Adhérent n° 0042" styleClass="valeur-secondaire"/>
+                    <Label fx:id="adherentTelephone" text="+221 77 123 45 67" styleClass="valeur-secondaire"/>
+                </VBox>
+
+                <VBox styleClass="carte" HBox.hgrow="ALWAYS" spacing="4">
+                    <HBox alignment="CENTER_LEFT" spacing="8" styleClass="entete-carte">
+                        <FontIcon iconLiteral="fas-wallet" iconSize="16" styleClass="icone-carte"/>
+                        <Label text="Paiement" styleClass="titre-carte"/>
+                    </HBox>
+                    <Label fx:id="modePaiement" text="Wave" styleClass="valeur-principale"/>
+                    <Label fx:id="referencePaiement" text="Réf. PAY-20261127-213152"
+                           styleClass="valeur-secondaire"/>
+                    <HBox spacing="8">
+                        <Label fx:id="statutPill" text="Payé" styleClass="pastille"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+
+            <!-- ===================== TABLEAU DES LIGNES ===================== -->
+            <VBox styleClass="bloc-tableau">
+                <HBox styleClass="entete-tableau" alignment="CENTER_LEFT"
+                      minHeight="60" prefHeight="60" maxHeight="60">
+                    <Label text="Désignation" styleClass="entete-tableau-texte"
+                           HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    <Label text="Qté" styleClass="entete-tableau-texte"
+                           prefWidth="70" minWidth="70" alignment="CENTER"/>
+                    <Label text="Prix" styleClass="entete-tableau-texte"
+                           prefWidth="160" minWidth="160" alignment="CENTER_RIGHT"/>
+                </HBox>
+                <VBox fx:id="conteneurLignes" styleClass="lignes-facture"/>
+            </VBox>
+
+            <!-- ========================= TOTAUX ========================= -->
+            <HBox styleClass="rangee-totaux">
+                <Region HBox.hgrow="ALWAYS"/>
+                <VBox styleClass="bloc-totaux" prefWidth="370" minWidth="330" maxWidth="370"
+                      spacing="6">
+                    <HBox styleClass="ligne-total" alignment="CENTER_LEFT">
+                        <Label text="Sous-total" styleClass="libelle-total"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="sousTotal" text="15 000 FCFA" styleClass="valeur-total"/>
+                    </HBox>
+                    <HBox styleClass="ligne-total" alignment="CENTER_LEFT">
+                        <Label text="Remise" styleClass="libelle-remise"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="remise" text="0 FCFA" styleClass="valeur-remise"/>
+                    </HBox>
+                    <HBox styleClass="bloc-total-final" alignment="CENTER_LEFT"
+                          minHeight="76" prefHeight="76" maxHeight="76">
+                        <Label fx:id="libelleTotal" text="Total payé"
+                               styleClass="libelle-total-final"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="montantTotal" text="15 000 FCFA"
+                               styleClass="montant-total-final"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- ============================ PIED ============================ -->
+        <HBox styleClass="pied" alignment="CENTER_LEFT">
+            <VBox spacing="3" HBox.hgrow="ALWAYS">
+                <Label text="Merci pour votre confiance" styleClass="pied-titre"/>
+                <Label fx:id="piedTexte" text="Cette facture fait office de reçu de paiement."
+                       styleClass="pied-texte" wrapText="true"/>
+            </VBox>
+            <ImageView fx:id="qrCode" fitWidth="64" fitHeight="64"
+                       smooth="false" styleClass="qr-code"/>
+        </HBox>
+    </VBox>
+</StackPane>

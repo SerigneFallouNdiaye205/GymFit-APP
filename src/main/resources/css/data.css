@@ -1,0 +1,598 @@
+/* =========================================================================
+   GYMFIT - DONNEES
+   Couche 5 du design system.
+
+   Ce que contient cette couche :
+       5.1 Tableaux (comparer)
+       5.2 Cartes statistiques (decider)
+       5.3 Listes (parcourir)
+       5.4 Chronologie (comprendre)
+       5.5 Jauges et progression
+       5.6 Graphiques
+       5.7 Filtres et pagination
+
+   LOI N10 - GRAMMAIRE DE PRESENTATION. Un ecran choisit UNE forme selon la
+   question que l'utilisateur se pose :
+
+       Tableau   comparer      plusieurs lignes, meme structure
+       Liste     parcourir     des elements heterogenes, un ordre de lecture
+       Carte     decider       un element qui demande une decision
+       Detail    comprendre    UN objet, en profondeur
+
+   LOI N11 - UN TABLEAU N'EXPOSE PAS TOUTES LES COLONNES SQL. Une table
+   montre ce qui sert a comparer. Le reste vit dans la fiche de detail ou
+   dans le panneau lateral, declenche par un clic.
+
+   LOI N12 - ALIGNEMENT. Le type de donnee dicte l'alignement, pas le gout :
+
+       texte      a gauche    on lit des phrases
+       montant    a droite    on compare des chiffres
+       nombre     a droite    idem
+       statut     a gauche    le statut qualifie la ligne, il ne s'aligne pas
+       action     a droite    la main va a droite
+
+   LOI N13 - LA COULEUR N'EST PAS LA DONNEE. "Abonnement ACTIF" est un
+   fait metier. Le vert est une representation d'interface. Le domaine
+   expose ACTIVE, la couche UI decide de la couleur.
+   ========================================================================= */
+
+/* ===================== 5.1 TABLEAUX ====================================== */
+
+.table {
+    -fx-background-color: -gy-surface;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 12;
+    -fx-table-cell-border-color: transparent;
+    -fx-font-size: 13px;
+}
+.table .column-header-background { -fx-background-color: -gy-surface-2; }
+.table .column-header,
+.table .filler {
+    -fx-background-color: transparent;
+    -fx-size: 40;
+    -fx-border-color: transparent transparent -gy-bordure transparent;
+    -fx-border-width: 0 0 1 0;
+}
+/* L'en-tete s'aligne sur le contenu de sa colonne (gauche, 16 px), jamais
+   centre au-dessus d'un texte aligne a gauche. */
+.table .column-header .label { -fx-text-fill: -gy-texte-2; -fx-font-size: 11px; -fx-font-weight: 600; -fx-padding: 0 16; -fx-alignment: CENTER_LEFT; }
+/* Tri : une fleche discrete, jamais trois icones enormes. */
+.table .column-header .arrow {
+    -fx-background-color: -gy-texte-3;
+    -fx-shape: "M5 0 L10 6 L0 6 Z";
+    -fx-scale-shape: true;
+    -fx-padding: 2.5 4;
+}
+.table .column-header:hover { -fx-background-color: -gy-surface-creuse; }
+.table .table-row-cell {
+    -fx-background-color: -gy-surface;
+    -fx-border-color: transparent transparent -gy-surface-2 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.table .table-row-cell:hover { -fx-background-color: -gy-surface-2; }
+.table .table-row-cell:selected { -fx-background-color: -gy-primaire-fond; }
+.table .table-row-cell:filled:selected { -fx-background-color: -gy-primaire-fond; }
+.table .table-cell {
+    -fx-text-fill: -gy-texte;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 16;
+    -fx-border-color: transparent;
+}
+.table .table-cell:selected { -fx-text-fill: -gy-texte; }
+.table .placeholder .label { -fx-text-fill: -gy-texte-3; -fx-font-size: 13px; }
+
+/* Alignes denses : utile sur un poste de reception, ou l'ecran doit
+   montrer plus de lignes sans reduire la lisibilite. */
+.table--dense .table-cell { -fx-padding: 7 12; }
+.table--dense .column-header,
+.table--dense .filler { -fx-size: 34; }
+
+/* Colonnes de donnees typées : l'alignement est une consequence du type,
+   donc il vit dans la classe et pas dans le code de chaque ecran. */
+.table .table-cell.monnaie,
+.table .table-cell.nombre { -fx-alignment: CENTER_RIGHT; }
+.table .table-cell.action   { -fx-alignment: CENTER_RIGHT; }
+.table .table-cell.statut   { -fx-alignment: CENTER_LEFT; }
+.table .table-cell.date     { -fx-alignment: CENTER_LEFT; }
+.table .table-cell.identite { -fx-alignment: CENTER_LEFT; }
+
+.table-outils { -fx-padding: 0 0 12 0; }
+.table-pied { -fx-padding: 12 4 0 4; -fx-alignment: CENTER_LEFT; }
+.table-pied__compte { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+.table-pied__note   { -fx-font-size: 11px; -fx-text-fill: -gy-texte-3; }
+
+/* ===================== 5.2 CARTES STATISTIQUES =========================== */
+/* Un nombre est une information, pas un objet. Il ne devient pas une
+   carte enorme avec une ombre et un pourcentage invente.                   */
+
+.carte-stat {
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 16 20;
+    -fx-spacing: 6;
+}
+.carte-stat__label { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+.carte-stat__valeur { -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.carte-stat__devise { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+/* Les trois compteurs de l'ecran Presences : bleu pour les presents, rouge
+   pour les refus, neutre pour le portefeuille d'abonnements. */
+.carte-stat__valeur--info  { -fx-text-fill: -gy-info-texte; }
+.carte-stat__valeur--erreur { -fx-text-fill: -gy-erreur-texte; }
+.carte-stat__meta   { -fx-font-size: 11px; -fx-text-fill: -gy-texte-3; }
+/* Tons de la variation placee sous la valeur. Declares APRES la regle
+   generale : a specificite egale, la derniere regle gagne. Le vert et le
+   rouge sont ceux de la maquette (#35C875 / #EF4444). */
+.carte-stat__meta--succes { -fx-text-fill: -gy-succes-texte; }
+.carte-stat__meta--erreur { -fx-text-fill: -gy-erreur-texte; }
+.carte-stat__icone-fond {
+    -fx-min-width: 40; -fx-min-height: 40;
+    -fx-max-width: 40; -fx-max-height: 40;
+    -fx-background-color: -gy-primaire-fond;
+    -fx-background-radius: 10;
+    -fx-alignment: center;
+}
+.carte-stat__icone { -fx-font-size: 16px; -fx-fill: -gy-primaire-600; }
+.carte-stat__icone-fond--succes { -fx-background-color: -gy-succes-fond; }
+.carte-stat__icone--succes { -fx-fill: -gy-succes-600; }
+/* Accent dore : reserve a la carte des revenus (l'argent encaisse),
+   la marque dorée ne se disperse pas dans toutes les cartes. */
+.carte-stat__icone-fond--dore { -fx-background-color: -gy-dore-fond; }
+.carte-stat__icone--dore { -fx-fill: -gy-dore-700; }
+.carte-stat__icone-fond--alerte { -fx-background-color: -gy-alerte-fond; }
+.carte-stat__icone--alerte { -fx-fill: -gy-alerte-700; }
+.carte-stat__icone-fond--erreur { -fx-background-color: -gy-erreur-fond; }
+.carte-stat__icone--erreur { -fx-fill: -gy-erreur-600; }
+.carte-stat__icone-fond--info { -fx-background-color: -gy-info-fond; }
+.carte-stat__icone--info { -fx-fill: -gy-info-600; }
+.carte-stat--cliquable { -fx-cursor: hand; }
+.carte-stat--cliquable:hover { -fx-border-color: -gy-primaire-200; }
+
+/* ===================== 5.3 LISTES ======================================== */
+/* Une liste sert a parcourir, pas a comparer. Les elements n'ont pas la
+   meme structure, donc pas de colonnes.                                     */
+
+.ligne-liste {
+    -fx-background-color: -gy-surface;
+    -fx-border-color: transparent transparent -gy-surface-2 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 12 4;
+    -fx-spacing: 12;
+}
+.ligne-liste:hover { -fx-background-color: -gy-surface-2; }
+.ligne-liste--plate { -fx-background-color: transparent; -fx-border-width: 0; }
+.ligne-liste--derniere { -fx-border-width: 0; }
+.ligne-liste--cliquable { -fx-cursor: hand; }
+.ligne-liste__titre { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.ligne-liste__meta  { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+.ligne-liste__heure { -fx-font-size: 11px; -fx-text-fill: -gy-texte-3; }
+.ligne-liste__pave {
+    -fx-min-width: 30; -fx-min-height: 30;
+    -fx-max-width: 30; -fx-max-height: 30;
+    -fx-background-color: -gy-surface-creuse;
+    -fx-background-radius: 8;
+    -fx-alignment: center;
+}
+.ligne-liste__pave--succes   { -fx-background-color: -gy-succes-fond; }
+.ligne-liste__pave--alerte   { -fx-background-color: -gy-alerte-fond; }
+.ligne-liste__pave--erreur   { -fx-background-color: -gy-erreur-fond; }
+.ligne-liste__pave--info     { -fx-background-color: -gy-info-fond; }
+.ligne-liste__pave--primaire { -fx-background-color: -gy-primaire-fond; }
+.ligne-liste__pave--neutre   { -fx-background-color: -gy-surface-creuse; }
+.ligne-liste__glyphe { -fx-font-size: 13px; -fx-fill: -gy-texte-2; }
+.ligne-liste__glyphe--succes   { -fx-fill: -gy-succes-600; }
+.ligne-liste__glyphe--alerte   { -fx-fill: -gy-alerte-700; }
+.ligne-liste__glyphe--erreur   { -fx-fill: -gy-erreur-600; }
+.ligne-liste__glyphe--info     { -fx-fill: -gy-info-600; }
+.ligne-liste__glyphe--primaire { -fx-fill: -gy-primaire; }
+.ligne-liste__glyphe--neutre   { -fx-fill: -gy-texte-3; }
+
+.groupe-liste__titre {
+    -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: -gy-texte-3;
+    -fx-padding: 12 0 6 0;
+}
+
+.booking-tabs { -fx-padding: 0 0 4 0; }
+.booking-tab:selected,
+.booking-day:selected {
+    -fx-background-color: -gy-primaire-fond;
+    -fx-border-color: -gy-primaire-200;
+    -fx-text-fill: -gy-primaire-700;
+}
+.booking-week-nav { -fx-padding: 2 0; }
+.booking-card {
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 14;
+}
+.booking-card:hover { -fx-border-color: -gy-primaire-200; }
+.booking-card__date {
+    -fx-min-width: 58; -fx-pref-width: 58; -fx-max-width: 58;
+    -fx-min-height: 68; -fx-background-color: -gy-primaire-fond;
+    -fx-background-radius: 10;
+}
+.booking-card__weekday { -fx-font-size: 10px; -fx-text-fill: -gy-primaire-700; }
+.booking-card__day { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.booking-card__month { -fx-font-size: 10px; -fx-text-fill: -gy-texte-2; }
+.booking-card__title { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.booking-card__time { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -gy-primaire-700; }
+.booking-card__meta,
+.booking-card__type,
+.booking-card__availability,
+.booking-card__notice { -fx-font-size: 11px; -fx-text-fill: -gy-texte-2; }
+.booking-card__type {
+    -fx-background-color: -gy-surface-2; -fx-background-radius: 999;
+    -fx-padding: 3 8;
+}
+.booking-card__progress { -fx-pref-height: 7; -fx-max-height: 7; }
+.booking-card__progress .track { -fx-background-color: -gy-surface-creuse; -fx-background-radius: 999; }
+.booking-card__progress .bar { -fx-background-color: -gy-primaire; -fx-background-radius: 999; }
+.booking-card__notice {
+    -fx-background-color: -gy-erreur-fond; -fx-background-radius: 8;
+    -fx-padding: 8 10; -fx-text-fill: -gy-erreur-texte;
+}
+
+/* Barre d'accent a gauche d'une ligne : elle porte un statut. Elle ne
+   remplace jamais le texte du statut. */
+.barre-accent {
+    -fx-pref-width: 3; -fx-max-width: 3;
+    -fx-min-height: 30;
+    -fx-background-color: -gy-primaire;
+    -fx-background-radius: 999;
+}
+.barre-accent--succes  { -fx-background-color: -gy-succes-600; }
+.barre-accent--alerte  { -fx-background-color: -gy-alerte-500; }
+.barre-accent--erreur  { -fx-background-color: -gy-erreur-600; }
+.barre-accent--neutre  { -fx-background-color: -gy-bordure; }
+
+/* ===================== 5.4 CHRONOLOGIE ================================== */
+/* L'ordre du temps est l'information. Le trait relie, la pastille marque
+   l'evenement, le texte dit ce qui s'est passe.                            */
+
+.chrono-sep {
+    -fx-pref-width: 1; -fx-max-width: 1;
+    -fx-min-height: 24;
+    -fx-background-color: -gy-bordure;
+}
+.chrono__point {
+    -fx-min-width: 8; -fx-min-height: 8;
+    -fx-max-width: 8; -fx-max-height: 8;
+    -fx-background-radius: 999;
+    -fx-background-color: -gy-primaire;
+}
+.chrono__point--succes { -fx-background-color: -gy-succes-600; }
+.chrono__point--alerte { -fx-background-color: -gy-alerte-500; }
+.chrono__point--erreur { -fx-background-color: -gy-erreur-600; }
+.chrono__point--neutre { -fx-background-color: -gy-texte-3; }
+
+.activite__heure { -fx-min-width: 46; -fx-font-size: 11px; -fx-text-fill: -gy-texte-3; }
+.activite__titre { -fx-font-size: 13px; -fx-text-fill: -gy-texte; }
+.activite__detail { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+.activite__acteur { -fx-font-size: 11px; -fx-text-fill: -gy-texte-3; }
+
+/* ===================== 5.5 JAUGES ======================================== */
+/* Une jauge sert a repondre a "progresse-t-on vers l'objectif ?".
+   Elle n'affiche pas un pourcentage sans source.                            */
+
+.jauge {
+    -fx-pref-height: 6; -fx-max-height: 6;
+    -fx-background-color: -gy-surface-creuse;
+    -fx-background-radius: 999;
+}
+.jauge__remplissage {
+    -fx-background-color: -gy-primaire;
+    -fx-background-radius: 999;
+}
+.jauge__remplissage--succes { -fx-background-color: -gy-succes-600; }
+.jauge__remplissage--alerte { -fx-background-color: -gy-alerte-500; }
+.jauge__remplissage--erreur { -fx-background-color: -gy-erreur-600; }
+.jauge__legende { -fx-font-size: 11px; -fx-text-fill: -gy-texte-3; }
+
+.jauge-bloc__entete { -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 6 0; }
+.jauge-bloc__valeur { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+
+/* ===================== 5.6 GRAPHIQUES =================================== */
+/* Thème bleu & blanc : les graphiques restent lisibles, calmes et cohérents.
+   Courbe = évolution, barres = comparaison, camembert = composition.        */
+
+.graphique { -fx-background-color: transparent; -fx-padding: 4 8 0 0; }
+.graphique .chart-plot-background { -fx-background-color: transparent; }
+.graphique .chart-content { -fx-padding: 8 4 4 4; }
+
+/* Axes : discrets, gris-bleu, sans ticks agressifs */
+.graphique .axis { -fx-tick-label-fill: -gy-texte-2; -fx-font-size: 11px; }
+.graphique .axis-tick-mark,
+.graphique .axis-minor-tick-mark { -fx-stroke: transparent; }
+.graphique .axis:bottom { -fx-border-color: transparent transparent -gy-bordure-legere transparent; -fx-border-width: 0 0 1 0; }
+.graphique .axis:left   { -fx-border-color: transparent transparent transparent -gy-bordure-legere; -fx-border-width: 0 0 0 1; }
+.graphique .axis-label { -fx-text-fill: -gy-texte-2; -fx-font-size: 11px; }
+
+/* Grille : pointillés très légers, fond blanc propre */
+.graphique .chart-vertical-grid-lines,
+.graphique .chart-horizontal-grid-lines {
+    -fx-stroke: derive(-gy-bordure, 15%);
+    -fx-stroke-dash-array: 4 6;
+    -fx-stroke-width: 1px;
+}
+.graphique .chart-vertical-zero-line,
+.graphique .chart-horizontal-zero-line { -fx-stroke: -gy-bordure-legere; }
+
+/* Mini-courbe (sparkline) : bleu, résolu via sonde */
+.sparkline { -fx-background-color: transparent; }
+.sparkline__sonde { -fx-background-color: -gy-primaire; }
+
+/* Ligne principale : bleu vif, trait net */
+.graphique .default-color0.chart-series-line,
+.graphique .default-color0.chart-line {
+    -fx-stroke: -gy-primaire;
+    -fx-stroke-width: 2.8px;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+/* Points : disque bleu avec anneau blanc pour rester lisible sur grille */
+.graphique .default-color0.chart-line-symbol {
+    -fx-background-color: white, -gy-primaire;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 999;
+    -fx-padding: 5px;
+}
+/* Zone sous courbe (AreaChart) : voile bleu vers blanc/transparent */
+.graphique .default-color0.chart-series-area-line { -fx-stroke: -gy-primaire; -fx-stroke-width: 2.5px; }
+.graphique .default-color0.chart-series-area-fill,
+.graphique .default-color0.chart-area {
+    -fx-fill: linear-gradient(to bottom, rgba(37, 99, 235, 0.18), rgba(37, 99, 235, 0.02));
+    -fx-stroke: transparent;
+}
+
+/* Barres : dégradé bleu, coins supérieurs arrondis */
+.graphique .default-color0.chart-bar {
+    -fx-background-color: linear-gradient(to bottom, -gy-primaire-400, -gy-primaire-600);
+    -fx-background-radius: 6 6 0 0;
+    -fx-background-insets: 0;
+    -fx-border-width: 0;
+}
+.graphique .default-color0.chart-bar:hover {
+    -fx-background-color: linear-gradient(to bottom, -gy-primaire-300, -gy-primaire-500);
+}
+/* Semaine/valeur courante : bleu plus soutenu */
+.graphique .default-color0.chart-bar:courante {
+    -fx-background-color: linear-gradient(to bottom, -gy-primaire-500, -gy-primaire-700);
+}
+
+/* Série secondaire : bleu très clair/grisé pour contraste doux */
+.graphique .default-color1.chart-bar {
+    -fx-background-color: linear-gradient(to bottom, -gy-primaire-200, -gy-primaire-300);
+    -fx-background-radius: 6 6 0 0;
+    -fx-border-width: 0;
+}
+.graphique .default-color1.chart-series-line,
+.graphique .default-color1.chart-line { -fx-stroke: -gy-primaire-300; -fx-stroke-width: 2.5px; }
+.graphique .default-color1.chart-line-symbol {
+    -fx-background-color: white, -gy-primaire-300;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 999;
+    -fx-padding: 4px;
+}
+
+/* Camembert : dégradé de bleus, séparateurs blancs */
+.graphique .chart-pie {
+    -fx-border-color: white;
+    -fx-border-width: 2px;
+}
+.graphique .default-color0.chart-pie  { -fx-pie-color: -gy-primaire-700; }
+.graphique .default-color1.chart-pie  { -fx-pie-color: -gy-primaire-600; }
+.graphique .default-color2.chart-pie  { -fx-pie-color: -gy-primaire-500; }
+.graphique .default-color3.chart-pie  { -fx-pie-color: -gy-primaire-400; }
+.graphique .default-color4.chart-pie  { -fx-pie-color: -gy-primaire-300; }
+.graphique .default-color5.chart-pie  { -fx-pie-color: -gy-primaire-200; }
+.graphique .default-color6.chart-pie  { -fx-pie-color: -gy-primaire-100; }
+.graphique .default-color7.chart-pie  { -fx-pie-color: -gy-primaire-800; }
+.graphique .default-color8.chart-pie  { -fx-pie-color: #60A5FA; }
+.graphique .default-color9.chart-pie  { -fx-pie-color: #93C5FD; }
+.graphique .default-color10.chart-pie { -fx-pie-color: #BFDBFE; }
+.graphique .default-color11.chart-pie { -fx-pie-color: #DBEAFE; }
+.graphique .chart-pie-label { -fx-fill: -gy-texte-2; -fx-font-size: 11px; }
+.graphique .chart-pie-label-line { -fx-stroke: -gy-bordure-forte; }
+
+.graphique-legende, .graphique .chart-legend {
+    -fx-background-color: transparent;
+    -fx-font-size: 11px;
+}
+.graphique .chart-legend-item { -fx-text-fill: -gy-texte-2; }
+.graphique .chart-legend-item-symbol { -fx-background-radius: 999; }
+
+/* Le graphique porte toujours sa question et sa lecture. */
+.graphique-bloc__question { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.graphique-bloc__lecture  { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+.graphique-bloc__contexte { -fx-font-size: 11px; -fx-text-fill: -gy-texte-3; }
+.graphique-bloc__action   { -fx-padding: 8 0 0 0; }
+
+/* Echelle monochromatique pour une carte de chaleur : du bleu tres clair
+   au bleu principal. Jamais un arc-en-ciel. */
+.heatmap__case {
+    -fx-background-radius: 3;
+    -fx-border-color: -gy-surface;
+    -fx-border-width: 1;
+}
+.heatmap__case--niveau-1 { -fx-background-color: -gy-primaire-50; }
+.heatmap__case--niveau-2 { -fx-background-color: -gy-primaire-100; }
+.heatmap__case--niveau-3 { -fx-background-color: -gy-primaire-200; }
+.heatmap__case--niveau-4 { -fx-background-color: -gy-primaire-400; }
+.heatmap__case--niveau-5 { -fx-background-color: -gy-primaire-600; }
+.heatmap__legende { -fx-font-size: 11px; -fx-text-fill: -gy-texte-3; }
+
+/* ===================== 5.7 FILTRES ET PAGINATION ========================= */
+/* La barre de filtres est une carte : elle regroupe ce qui restreint la
+   vue. Les filtres actifs deviennent des puces retirables.                   */
+
+.barre-filtres {
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 12;
+}
+.barre-filtres__ligne { -fx-alignment: CENTER_LEFT; }
+.barre-filtres__separateur { -fx-background-color: -gy-bordure-legere; -fx-pref-width: 1; -fx-max-width: 1; }
+.barre-filtres__actions { -fx-alignment: CENTER_RIGHT; }
+
+.pagination { -fx-alignment: CENTER_RIGHT; }
+.pagination__page {
+    -fx-min-width: 32; -fx-min-height: 32;
+    -fx-max-width: 32; -fx-max-height: 32;
+    -fx-background-color: transparent;
+    -fx-text-fill: -gy-texte-2;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-border-width: 0;
+    -fx-cursor: hand;
+}
+.pagination__page:hover { -fx-background-color: -gy-surface-creuse; }
+.pagination__page:focused { -fx-border-color: -gy-focus; -fx-border-width: 2; }
+.pagination__page--active { -fx-background-color: -gy-primaire-fond; -fx-text-fill: -gy-primaire; }
+.pagination__page:disabled { -fx-text-fill: -gy-texte-desactive; -fx-opacity: 0.5; -fx-cursor: default; }
+.pagination__resume { -fx-font-size: 13px; -fx-text-fill: -gy-texte-2; }
+.pagination__fleche { -fx-icon-size: 14; -fx-icon-color: -gy-texte-2; }
+.pagination__ellipse { -fx-font-size: 13px; -fx-text-fill: -gy-texte-3; -fx-min-width: 24; -fx-alignment: CENTER; }
+.pagination__page:focus-visible { -fx-background-color: -gy-primaire-fond; }
+.pagination__page--active:hover { -fx-background-color: -gy-primaire-fond; }
+
+/* ===================== 5.8 TABLEAU DE GESTION ============================ */
+/* Le tableau est une carte : barre d'outils en tete, tableau, pagination
+   en pied. Il est concu pour etre SCANNE, pas lu mot a mot :
+       nom -> statut -> anomalie -> action.                                  */
+
+.carte-tableau {
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+}
+.carte-tableau > .table,
+.carte-tableau .table {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.carte-tableau .table:focused { -fx-border-width: 0; }
+.carte-tableau .table .column-header-background {
+    -fx-border-color: -gy-bordure transparent -gy-bordure transparent;
+    -fx-border-width: 1 0 1 0;
+}
+.carte-tableau .table .column-header,
+.carte-tableau .table .filler { -fx-border-width: 0; }
+
+/* Barre d'outils : recherche a gauche, filtres, puis le compte. Les
+   filtres vivent ici, pas dans le tableau. */
+.barre-outils { -fx-padding: 16; -fx-spacing: 12; -fx-alignment: CENTER_LEFT; }
+.barre-outils__compte { -fx-font-size: 13px; -fx-text-fill: -gy-texte-2; }
+.barre-outils--membres { -fx-padding: 16; -fx-hgap: 8; -fx-vgap: 8; -fx-alignment: CENTER_LEFT; }
+.barre-outils__recherche { -fx-min-width: 200px; -fx-pref-height: 36px; }
+.barre-outils__filtre { -fx-min-width: 150px; -fx-pref-height: 36px; }
+.barre-outils__btn { -fx-pref-height: 36px; -fx-min-width: 0; }
+
+/* Liste des adherents : trois indicateurs puis le titre du tableau. */
+.page-indicateurs { -fx-padding: 0 0 16 0; }
+.statistiques-adherents { -fx-padding: 0 0 16 0; }
+.statistiques-adherents--membres { -fx-hgap: 16; -fx-padding: 0 0 16 0; }
+.barre-info-tableau { -fx-padding: 8 0; -fx-alignment: CENTER_LEFT; }
+.barre-info-tableau__texte { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+.carte-stat--membre { -fx-min-height: 84; -fx-max-height: 96; -fx-padding: 16; }
+.carte-stat--membre .carte-stat__valeur { -fx-font-size: 24px; }
+.carte-stat--membre .carte-stat__label { -fx-font-size: 12px; }
+.carte-stat--membre .carte-stat__meta { -fx-font-size: 12px; }
+.carte-stat__icone-fond--membre { -fx-min-width: 36; -fx-min-height: 36; -fx-max-width: 36; -fx-max-height: 36; }
+.barre-titre-tableau {
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 12;
+    -fx-padding: 0 16 12 16;
+}
+
+.zone-tableau { -fx-min-height: 240; }
+.carte-tableau .pagination {
+    -fx-padding: 12 16;
+    -fx-border-color: -gy-bordure transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* Densite confortable : avatar + deux lignes, hauteur fixee en Java. */
+.table--confort .table-cell { -fx-padding: 8 16; }
+.table--cliquable .table-row-cell:filled { -fx-cursor: hand; }
+.table--cliquable .table-row-cell:filled:selected { -fx-background-color: -gy-primaire-fond; }
+.table .table-row-cell:filled:focused:selected { -fx-background-color: -gy-primaire-fond; }
+
+/* Cellule d'identite : photo + nom + identifiant. Evite trois colonnes. */
+.cellule-identite { -fx-spacing: 12; -fx-alignment: CENTER_LEFT; }
+.cellule-identite__nom { -fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: -gy-texte; }
+.cellule-identite__meta { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+
+/* Cellule a deux lignes : valeur + precision grise. */
+.cellule-double { -fx-spacing: 2; -fx-alignment: CENTER_LEFT; }
+.cellule-double__valeur { -fx-font-size: 13px; -fx-text-fill: -gy-texte; }
+.cellule-double__precision { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+/* Exception first : seule l'anomalie ressort, jamais toute la ligne. */
+.cellule-double__precision--alerte { -fx-text-fill: -gy-alerte-texte; -fx-font-weight: 600; }
+.cellule-double__precision--erreur { -fx-text-fill: -gy-erreur-texte; -fx-font-weight: 600; }
+
+/* Squelette de tableau pendant le chargement. */
+.squelette-tableau { -fx-background-color: transparent; }
+.cellule-objectif-vide { -fx-font-size: 13px; -fx-text-fill: -gy-texte-3; }
+
+/* Pile d'avatars. */
+.avatar-pile { -fx-alignment: CENTER_LEFT; }
+.avatar-pile__vide { -fx-font-size: 12px; -fx-text-fill: -gy-texte-3; }
+.avatar-pile__item { -fx-cursor: hand; }
+.avatar-pile__item:focus-visible { -fx-background-color: -gy-primaire; }
+.avatar-pile__item:focused { -fx-border-width: 0; }
+
+/* Fiche detail (panneau lateral) : sections empilees, label gris,
+   valeur noire. */
+.fiche { -fx-spacing: 24; }
+.fiche__section { -fx-spacing: 12; }
+.fiche__titre-section { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: -gy-texte-3; }
+.fiche__identite { -fx-spacing: 14; -fx-alignment: CENTER_LEFT; -fx-padding: 4 0 0 0; }
+.fiche__nom { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.fiche__meta { -fx-font-size: 13px; -fx-text-fill: -gy-texte-2; }
+.fiche__vide { -fx-font-size: 13px; -fx-text-fill: -gy-texte-3; }
+.fiche__encadre {
+    -fx-background-color: -gy-surface-2;
+    -fx-background-radius: 10;
+    -fx-border-color: -gy-bordure-legere;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 14 16;
+    -fx-spacing: 6;
+}
+.fiche__valeur-forte { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.fiche__ligne { -fx-spacing: 12; -fx-alignment: CENTER_LEFT; -fx-padding: 10 0; -fx-border-color: transparent transparent -gy-bordure-legere transparent; -fx-border-width: 0 0 1 0; }
+.fiche__ligne--derniere { -fx-border-width: 0; }
+
+/* Reçu : texte technique aligne (monospace), lisible et copiable tel quel. */
+.recu { -fx-font-family: "Consolas"; -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+
+/* Durée restante d'un abonnement : une barre fine, puis le nombre de jours.
+   Le ton ne colore que la barre : le texte reste lisible en toute theme. */
+.duree-restante { -fx-spacing: 4; -fx-alignment: CENTER_LEFT; }
+.progress-abonnement { -fx-pref-height: 6; -fx-min-height: 6; -fx-max-height: 6; }
+.progress-abonnement > .track {
+    -fx-background-color: -gy-surface-creuse;
+    -fx-background-radius: 999;
+}
+.progress-abonnement > .bar {
+    -fx-background-radius: 999;
+    -fx-background-insets: 0;
+}
+.progress-abonnement--succes > .bar { -fx-background-color: -gy-succes-vif; }
+.progress-abonnement--alerte > .bar { -fx-background-color: -gy-alerte-vif; }
+.progress-abonnement--erreur > .bar { -fx-background-color: -gy-erreur-vif; }
+.progress-abonnement--neutre > .bar { -fx-background-color: -gy-neutre-300; }

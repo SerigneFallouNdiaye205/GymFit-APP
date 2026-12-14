@@ -1,0 +1,206 @@
+/* =========================================================================
+   GYMFIT - COULEURS (MODE SOMBRE)
+   Variante de tokens.css. Memes NOMS de jetons, autres VALEURS.
+
+   Pourquoi un fichier separe plutot qu'une surcharge :
+   JavaFX resout les looked-up colors au chargement de la feuille ; empiler
+   deux .root qui declarent les memes jetons donne un resultat dependant de
+   l'ordre et difficile a tester. ThemeManager charge donc UNE seule feuille
+   de jetons selon le mode : tokens.css en clair, ce fichier en sombre.
+   Les huit autres couches (base, layout, components...) ne changent pas :
+   elles ne connaissent que les noms.
+
+   Identite : fond noir/gris tres sombre, action bleue (#2563EB) comme en
+   mode clair. Le dore reste un accent de marque.
+
+   Palette de reference (maquette GymFit) - ces six valeurs sont contractuelles :
+      fond #08090B | cartes #15171C | secondaire #1A1D23
+      bleu #2563EB   | blanc #FFFFFF   | gris #A7AFBA
+      vert #35C875  | rouge #EF4444
+   ========================================================================= */
+
+.root {
+    /* ---------------------------------------------------------------------
+       1.1 PRIMITIVES - NEUTRES
+       Echelle INVERSEE par rapport au mode clair : neutre-0 devient le plus
+       sombre. Les couches metier qui consomment une primitive (graphiques)
+       s'inversent donc automatiquement, sans modification.
+       --------------------------------------------------------------------- */
+    -gy-neutre-0:   #08090B;   /* noir principal : le fond de la scene */
+    -gy-neutre-50:  #0F1013;
+    -gy-neutre-100: #15171C;   /* noir des cartes */
+    -gy-neutre-200: #1A1D23;   /* noir secondaire : creux, aplats, lignes */
+    -gy-neutre-300: #2A2C31;
+    -gy-neutre-400: #3A3D44;
+    -gy-neutre-500: #8B8F98;
+    -gy-neutre-600: #A7AFBA;   /* gris secondaire : le texte courant */
+    -gy-neutre-700: #C4C7CD;
+    -gy-neutre-800: #DFE1E5;
+    -gy-neutre-900: #FFFFFF;   /* blanc : le texte de reference */
+
+    /* ---------------------------------------------------------------------
+       1.2 PRIMITIVES - BLEU (COULEUR D'ACTION DE LA CHARTE)
+       Les variantes de survol et focus sont eclaircies pour rester visibles
+       sur les surfaces sombres.
+       --------------------------------------------------------------------- */
+    -gy-primaire-50:  #111D33;
+    -gy-primaire-100: #172A4A;
+    -gy-primaire-200: #1E3A66;
+    -gy-primaire-300: #27539A;
+    -gy-primaire-400: #3B82F6;
+    -gy-primaire-500: #2563EB;
+    -gy-primaire-600: #2563EB;   /* action principale, bleu initial */
+    -gy-primaire-700: #3B82F6;   /* survol : plus CLAIR sur fond sombre */
+    -gy-primaire-800: #60A5FA;   /* presse */
+    -gy-primaire-900: #93C5FD;
+
+    /* Dore de marque : en sombre, l'accent garde sa teinte vive, et le
+       texte d'accent remonte vers le clair pour rester lisible. */
+    -gy-dore-400:  #FFC928;
+    -gy-dore-700:  #FFD54F;
+    -gy-dore-fond: #2A2410;
+
+    /* ---------------------------------------------------------------------
+       1.3 PRIMITIVES - ETATS SEMANTIQUES
+       Les etats gardent leur teinte (vert, orange, rouge) mais perdent de
+       la saturation : sur fond noir, un vert vif "bave" et devient
+       desagreable. Les textes d'etat sont volontairement clairs.
+       --------------------------------------------------------------------- */
+    -gy-succes-50:  #10241B;
+    -gy-succes-100: #143528;
+    -gy-succes-200: #1D5B41;
+    -gy-succes-500: #35C875;   /* vert de marque : statuts positifs */
+    -gy-succes-600: #35C875;   /* aplat vert : meme teinte que la maquette */
+    -gy-succes-700: #6EE7B7;
+    -gy-succes-800: #A7F3D0;
+
+    -gy-alerte-50:  #2A1F0C;
+    -gy-alerte-100: #3D2C10;
+    -gy-alerte-200: #6B4C15;
+    -gy-alerte-500: #FBBF24;
+    -gy-alerte-600: #F59E0B;
+    -gy-alerte-700: #FCD34D;
+    -gy-alerte-800: #FDE68A;
+
+    -gy-erreur-50:  #2A1214;
+    -gy-erreur-100: #3D181B;
+    -gy-erreur-200: #6B2429;
+    -gy-erreur-500: #EF4444;   /* rouge de marque : erreurs et statuts negatifs */
+    -gy-erreur-600: #EF4444;   /* aplat rouge : meme teinte que la maquette */
+    -gy-erreur-700: #FCA5A5;
+    -gy-erreur-800: #FECACA;
+
+    /* Information : famille neutre froide, pour ne pas introduire de bleu
+       dans un produit devenu dore. */
+    -gy-info-50:  #14161A;
+    -gy-info-100: #1C2026;
+    -gy-info-500: #94A3B8;
+    -gy-info-600: #B4BCC9;
+    -gy-info-700: #CBD2DC;
+
+    /* ---------------------------------------------------------------------
+       1.4 JETONS SEMANTIQUES - SURFACES
+       Le fond de la scene est le plus sombre, les cartes remontent d'un cran.
+       La profondeur vient toujours de la bordure (loi n4).
+       --------------------------------------------------------------------- */
+    -gy-fond:           -gy-neutre-0;    /* #08090B */
+    -gy-surface:        -gy-neutre-100;  /* #15171C - les cartes */
+    -gy-surface-2:      -gy-neutre-200;  /* #1A1D23 - le secondaire */
+    -gy-surface-creuse: #0C0D0F;
+
+    /* ---------------------------------------------------------------------
+       1.5 JETONS SEMANTIQUES - BORDURES
+       --------------------------------------------------------------------- */
+    -gy-bordure:        #2A2C31;
+    -gy-bordure-legere: #232428;
+    -gy-bordure-forte:  #3A3D44;
+    -gy-bordure-survol: #4A4E56;
+
+    /* ---------------------------------------------------------------------
+       1.6 JETONS SEMANTIQUES - TEXTE
+       Inverse : -gy-texte est clair, -gy-texte-inverse est sombre (il sert
+       sur les aplats dores, ou le texte doit rester noir).
+       --------------------------------------------------------------------- */
+    -gy-texte:           -gy-neutre-900;  /* #FFFFFF */
+    -gy-texte-2:         -gy-neutre-600;  /* #A7AFBA */
+    -gy-texte-3:         -gy-neutre-500;
+    -gy-texte-fort:      -gy-neutre-700;
+    -gy-texte-desactive: #6B6F77;
+    -gy-texte-inverse:   -gy-neutre-0;
+    -gy-texte-lien:      -gy-primaire-500;
+
+    /* ---------------------------------------------------------------------
+       1.7 JETONS SEMANTIQUES - ACTION
+       Le bleu porte l'action. Survol et presse ECLAIRCISSENT : sur fond
+       sombre, assombrir un bouton le fait disparaitre.
+       --------------------------------------------------------------------- */
+    -gy-primaire:        -gy-primaire-500;
+    -gy-primaire-survol: -gy-primaire-700;
+    -gy-primaire-presse: -gy-primaire-800;
+    -gy-primaire-fond:   -gy-primaire-50;
+    -gy-focus:           -gy-primaire-400;
+    -gy-focus-anneau:    -gy-primaire-200;
+
+    /* ---------------------------------------------------------------------
+       1.8 JETONS SEMANTIQUES - ETATS METIER
+       Memes trois canaux qu'en clair : fond, bordure, texte.
+       --------------------------------------------------------------------- */
+    -gy-succes-fond:     -gy-succes-50;
+    -gy-succes-bordure:  -gy-succes-200;
+    -gy-succes-texte:    -gy-succes-500;   /* #35C875 - le vert de la maquette */
+    -gy-succes-vif:      -gy-succes-500;
+
+    -gy-alerte-fond:     -gy-alerte-50;
+    -gy-alerte-bordure:  -gy-alerte-200;
+    -gy-alerte-texte:    -gy-alerte-700;
+    -gy-alerte-vif:      -gy-alerte-500;
+
+    -gy-erreur-fond:     -gy-erreur-50;
+    -gy-erreur-bordure:  -gy-erreur-200;
+    -gy-erreur-texte:    -gy-erreur-500;   /* #EF4444 - le rouge de la maquette */
+    -gy-erreur-vif:      -gy-erreur-500;
+
+    -gy-info-fond:       -gy-info-50;
+    -gy-info-bordure:    -gy-info-100;
+    -gy-info-texte:      -gy-info-700;
+    -gy-info-vif:        -gy-info-500;
+
+    -gy-neutre-fond:     -gy-neutre-200;
+    -gy-neutre-bordure:  -gy-neutre-300;
+    -gy-neutre-texte:    -gy-neutre-600;
+
+    /* ---------------------------------------------------------------------
+       1.9 JETONS - LA BARRE LATERALE
+       Memes noms qu'en clair, valeurs du monde sombre : la sidebar reste
+       le milieu le plus sombre de l'application, et le survol porte un
+       voile bleu comme en clair (charte).
+       --------------------------------------------------------------------- */
+    -gy-sidebar:            -gy-neutre-100;             /* #15171C */
+    -gy-sidebar-texte:      -gy-texte-2;                /* #A7AFBA */
+    -gy-sidebar-texte-forte: -gy-neutre-900;            /* #FFFFFF */
+    -gy-sidebar-texte-faible: -gy-texte-3;              /* #8B8F98 */
+    -gy-sidebar-survol:     rgba(37, 99, 235, 0.16);    /* voile bleu au survol */
+    -gy-sidebar-divise:     #23262C;
+    -gy-sidebar-actif:      -gy-primaire-50;            /* fond de l'item actif */
+    -gy-sidebar-actif-texte: -gy-primaire-700;          /* texte de l'item actif */
+
+    /* Texte pose sur l'aplat primaire : blanc pour le bleu. */
+    -gy-sur-dore:           -gy-neutre-0;
+
+    /* ---------------------------------------------------------------------
+       1.10 OMBRES
+       Renforcees : sur fond noir, une ombre a 10 % est invisible. Ce sont
+       elles qui detachent un dialogue ou un menu de la page.
+       --------------------------------------------------------------------- */
+    -gy-ombre-flottante: rgba(0, 0, 0, 0.55);
+    -gy-ombre-dialogue:  rgba(0, 0, 0, 0.70);
+    -gy-ombre-voile:     rgba(0, 0, 0, 0.65);
+
+    /* ---------------------------------------------------------------------
+       1.10 BASE GLOBALE
+       --------------------------------------------------------------------- */
+    -fx-font-family: "Montserrat";
+    -fx-font-size: 12px;
+    -fx-background-color: -gy-fond;
+    -fx-accent: -gy-primaire;
+}

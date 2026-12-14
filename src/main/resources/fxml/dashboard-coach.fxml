@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sallesport.controller.DashboardCoachController"
+            fitToWidth="true"
+            styleClass="defilement-transparent">
+    <VBox styleClass="coquille-contenu" spacing="20">
+        <padding>
+            <Insets top="24" right="16" bottom="24" left="16"/>
+        </padding>
+
+        <HBox spacing="16" alignment="CENTER_LEFT" styleClass="carte--accueil">
+            <StackPane styleClass="accueil__icone-fond">
+                <FontIcon iconLiteral="fa-calendar-check-o" styleClass="accueil__icone"/>
+            </StackPane>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Séance du jour" styleClass="t-display"/>
+                <Label fx:id="dateJour" styleClass="t-petit"/>
+            </VBox>
+            <Button text="Mon programme" onAction="#onOuvrirProgramme"
+                    styleClass="btn, btn--secondaire, btn--icone-avant">
+                <graphic>
+                    <FontIcon iconLiteral="fa-list" styleClass="btn__icone"/>
+                </graphic>
+            </Button>
+        </HBox>
+
+        <Label fx:id="messageCompte" wrapText="true" visible="false" managed="false"
+               styleClass="formulaire-erreur-global"/>
+
+        <HBox spacing="16" styleClass="page-indicateurs">
+            <HBox spacing="12" alignment="CENTER_LEFT" styleClass="carte-stat"
+                  HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--info">
+                    <FontIcon iconLiteral="fa-calendar-check-o"
+                              styleClass="carte-stat__icone, carte-stat__icone--info"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Séances aujourd'hui" styleClass="carte-stat__label"/>
+                    <Label fx:id="kpiSeancesJour" text="0" styleClass="carte-stat__valeur"/>
+                    <Label text="programmées aujourd'hui" styleClass="carte-stat__meta"/>
+                </VBox>
+            </HBox>
+            <HBox spacing="12" alignment="CENTER_LEFT" styleClass="carte-stat"
+                  HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--succes">
+                    <FontIcon iconLiteral="fa-users"
+                              styleClass="carte-stat__icone, carte-stat__icone--succes"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Adhérents suivis" styleClass="carte-stat__label"/>
+                    <Label fx:id="kpiMembresSuivis" text="0" styleClass="carte-stat__valeur"/>
+                    <Label text="affectés à votre suivi" styleClass="carte-stat__meta"/>
+                </VBox>
+            </HBox>
+            <HBox spacing="12" alignment="CENTER_LEFT" styleClass="carte-stat"
+                  HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--alerte">
+                    <FontIcon iconLiteral="fa-calendar"
+                              styleClass="carte-stat__icone, carte-stat__icone--alerte"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Séances à venir" styleClass="carte-stat__label"/>
+                    <Label fx:id="kpiSeancesAVenir" text="0" styleClass="carte-stat__valeur"/>
+                    <Label text="dans votre planning" styleClass="carte-stat__meta"/>
+                </VBox>
+            </HBox>
+            <HBox spacing="12" alignment="CENTER_LEFT" styleClass="carte-stat"
+                  HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--dore">
+                    <FontIcon iconLiteral="fa-user-plus"
+                              styleClass="carte-stat__icone, carte-stat__icone--dore"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Inscriptions à venir" styleClass="carte-stat__label"/>
+                    <Label fx:id="kpiInscritsAVenir" text="0" styleClass="carte-stat__valeur"/>
+                    <Label text="hors liste d'attente" styleClass="carte-stat__meta"/>
+                </VBox>
+            </HBox>
+        </HBox>
+
+        <HBox spacing="16">
+            <VBox spacing="16" styleClass="carte" HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--info">
+                        <FontIcon iconLiteral="fa-calendar-check-o"
+                                  styleClass="carte-stat__icone, carte-stat__icone--info"/>
+                    </StackPane>
+                    <VBox spacing="3" HBox.hgrow="ALWAYS">
+                        <Label text="Prochaine séance" styleClass="carte__titre"/>
+                        <Label fx:id="prochaineDetails" styleClass="carte__sous"/>
+                    </VBox>
+                    <VBox alignment="CENTER_RIGHT" spacing="2">
+                        <Label fx:id="prochainePlaces" styleClass="t-sous-titre"/>
+                        <Label fx:id="prochaineAttente" styleClass="carte__sous"/>
+                    </VBox>
+                </HBox>
+
+                <Label fx:id="prochaineNom" styleClass="entete-section__titre"/>
+                <VBox fx:id="participantsProchaine" spacing="0"/>
+
+                <HBox spacing="8">
+                    <Button fx:id="btnAppel" text="Faire l'appel" onAction="#onFaireAppel"
+                            styleClass="btn, btn--primaire, btn--icone-avant">
+                        <graphic>
+                            <FontIcon iconLiteral="fa-check-square-o" styleClass="btn__icone"/>
+                        </graphic>
+                    </Button>
+                    <Button text="Voir mes séances" onAction="#onOuvrirSeances"
+                            styleClass="btn, btn--secondaire"/>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="16" prefWidth="340" minWidth="300">
+                <VBox spacing="8" styleClass="carte">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label text="Mon planning du jour" styleClass="carte__titre" HBox.hgrow="ALWAYS"/>
+                        <FontIcon iconLiteral="fa-calendar" styleClass="carte__sous-icone"/>
+                    </HBox>
+                    <VBox fx:id="planningJourContainer" spacing="0"/>
+                </VBox>
+
+                <VBox spacing="8" styleClass="carte">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label text="Adhérents à suivre" styleClass="carte__titre" HBox.hgrow="ALWAYS"/>
+                        <Button text="Voir le suivi" onAction="#onOuvrirSuivi"
+                                styleClass="btn, btn--secondaire, btn--sm"/>
+                    </HBox>
+                    <VBox fx:id="membresSuivisContainer" spacing="0"/>
+                </VBox>
+            </VBox>
+        </HBox>
+
+    </VBox>
+</ScrollPane>

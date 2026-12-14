@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import com.sallesport.ui.data.BoutonRetour?>
+
+<VBox styleClass="page"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.sallesport.controller.ProgrammeController">
+
+    <VBox styleClass="page__corps" VBox.vgrow="ALWAYS">
+        <HBox styleClass="entete-page">
+            <BoutonRetour fx:id="boutonRetour"/>
+            <VBox spacing="4">
+                <Label text="Programme des séances" styleClass="entete-page__titre"/>
+                <Label text="Consultez les cours programmés et filtrez le planning par date ou par coach."
+                       styleClass="entete-page__description"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Gérer les séances" onAction="#onGererSeances"
+                    styleClass="btn, btn--primaire, btn--icone-avant">
+                <graphic>
+                    <FontIcon iconLiteral="fa-calendar" styleClass="btn__icone"/>
+                </graphic>
+            </Button>
+        </HBox>
+
+        <VBox styleClass="carte-tableau" VBox.vgrow="ALWAYS">
+            <HBox styleClass="barre-outils">
+                <DatePicker fx:id="filtreDate" styleClass="champ, champ--filtre"
+                            promptText="Toutes les dates"/>
+                <ComboBox fx:id="filtreCoach" prefWidth="220" styleClass="champ, champ--filtre"
+                          promptText="Tous les coachs"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="labelCompte" styleClass="barre-outils__compte"/>
+            </HBox>
+
+            <StackPane styleClass="zone-tableau" VBox.vgrow="ALWAYS">
+                <TableView fx:id="tableProgramme" styleClass="table, table--confort">
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                    <columns>
+                        <TableColumn fx:id="colonneDate" text="DATE" prefWidth="125"/>
+                        <TableColumn fx:id="colonneHeureDebut" text="DÉBUT" prefWidth="90"/>
+                        <TableColumn fx:id="colonneHeureFin" text="FIN" prefWidth="90"/>
+                        <TableColumn fx:id="colonneNomSeance" text="SÉANCE" prefWidth="190"/>
+                        <TableColumn fx:id="colonneCoach" text="COACH" prefWidth="170"/>
+                        <TableColumn fx:id="colonneSalle" text="SALLE" prefWidth="100"/>
+                        <TableColumn fx:id="colonneCapacite" text="CAPACITÉ" prefWidth="100"/>
+                        <TableColumn fx:id="colonneInscrits" text="INSCRITS" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </StackPane>
+        </VBox>
+    </VBox>
+</VBox>

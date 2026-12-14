@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import com.sallesport.ui.data.BarrePagination?>
+<?import com.sallesport.ui.data.BoutonRetour?>
+<?import com.sallesport.ui.form.ChampRecherche?>
+
+
+<VBox styleClass="page"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.sallesport.controller.GestionPaiementsController">
+
+    <VBox styleClass="page__corps" VBox.vgrow="ALWAYS">
+
+        <HBox styleClass="entete-page">
+            <BoutonRetour fx:id="boutonRetour"/>
+            <VBox spacing="4">
+                <Label text="Paiements" styleClass="entete-page__titre"/>
+                <Label text="Consultez et suivez les règlements des adhérents."
+                       styleClass="entete-page__description"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="boutonExporter" text="Exporter" onAction="#onExporter"
+                    styleClass="btn, btn--secondaire, btn--icone-avant">
+                <graphic>
+                    <FontIcon iconLiteral="fa-download" styleClass="btn__icone"/>
+                </graphic>
+            </Button>
+            <Button fx:id="boutonEncaisser" text="Encaisser un paiement" onAction="#onNouveauPaiement"
+                    styleClass="btn, btn--primaire, btn--icone-avant">
+                <graphic>
+                    <FontIcon iconLiteral="fa-money" styleClass="btn__icone"/>
+                </graphic>
+            </Button>
+        </HBox>
+
+        <HBox spacing="16" styleClass="page-indicateurs">
+
+            <HBox spacing="12" alignment="CENTER_LEFT" styleClass="carte-stat"
+                 HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--succes"
+                           minWidth="40" minHeight="40" maxWidth="40" maxHeight="40">
+                    <FontIcon iconLiteral="fa-check-circle"
+                              styleClass="carte-stat__icone, carte-stat__icone--succes"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Total encaissé" styleClass="carte-stat__label"/>
+                    <Label fx:id="totalEncaisse" text="—" styleClass="carte-stat__valeur"/>
+                    <Label fx:id="metaEncaisse" text="selon les filtres" styleClass="carte-stat__meta"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="12" alignment="CENTER_LEFT" styleClass="carte-stat"
+                 HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--info"
+                           minWidth="40" minHeight="40" maxWidth="40" maxHeight="40">
+                    <FontIcon iconLiteral="fa-clock-o"
+                              styleClass="carte-stat__icone, carte-stat__icone--info"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Caisse du jour" styleClass="carte-stat__label"/>
+                    <Label fx:id="caisseDuJour" text="—" styleClass="carte-stat__valeur"/>
+                    <Label fx:id="metaCaisse" text="aujourd'hui" styleClass="carte-stat__meta"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="12" alignment="CENTER_LEFT" styleClass="carte-stat"
+                 HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <StackPane styleClass="carte-stat__icone-fond, carte-stat__icone-fond--alerte"
+                           minWidth="40" minHeight="40" maxWidth="40" maxHeight="40">
+                    <FontIcon iconLiteral="fa-hourglass-half"
+                              styleClass="carte-stat__icone, carte-stat__icone--alerte"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="En attente" styleClass="carte-stat__label"/>
+                    <Label fx:id="montantEnAttente" text="—" styleClass="carte-stat__valeur"/>
+                    <Label fx:id="metaEnAttente" text="à confirmer" styleClass="carte-stat__meta"/>
+                </VBox>
+            </HBox>
+
+        </HBox>
+
+        <VBox styleClass="carte-tableau" VBox.vgrow="ALWAYS">
+
+            <HBox styleClass="barre-outils">
+                <ChampRecherche fx:id="recherche" prefWidth="320"
+                                promptText="Rechercher un adhérent ou une référence"/>
+                <ComboBox fx:id="filtreMode" prefWidth="160" styleClass="champ, champ--filtre"/>
+                <ComboBox fx:id="filtreStatut" prefWidth="150" styleClass="champ, champ--filtre"/>
+                <ComboBox fx:id="filtrePeriode" prefWidth="170" styleClass="champ, champ--filtre"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="labelCompte" styleClass="barre-outils__compte"/>
+            </HBox>
+
+            <StackPane fx:id="zoneTableau" styleClass="zone-tableau" VBox.vgrow="ALWAYS">
+                <TableView fx:id="tablePaiements" styleClass="table, table--confort, table--cliquable">
+                    <columns>
+                        <TableColumn fx:id="colAdherent" text="ADHÉRENT" prefWidth="230"/>
+                        <TableColumn fx:id="colMontant" text="MONTANT" prefWidth="130"/>
+                        <TableColumn fx:id="colMode" text="MODE" prefWidth="160"/>
+                        <TableColumn fx:id="colDate" text="DATE" prefWidth="170"/>
+                        <TableColumn fx:id="colReference" text="RÉFÉRENCE" prefWidth="170"/>
+                        <TableColumn fx:id="colStatut" text="STATUT" prefWidth="110"/>
+                        <TableColumn fx:id="colActions" text="" prefWidth="64" minWidth="64" maxWidth="64"
+                                     sortable="false" resizable="false" reorderable="false"/>
+                    </columns>
+                </TableView>
+            </StackPane>
+
+            <BarrePagination fx:id="pagination"/>
+        </VBox>
+
+    </VBox>
+</VBox>

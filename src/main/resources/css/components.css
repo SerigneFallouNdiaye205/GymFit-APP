@@ -1,0 +1,789 @@
+/* =========================================================================
+   GYMFIT - COMPOSANTS
+   Couche 4 du design system.
+
+   Ce que contient cette couche :
+       4.1 Cartes
+       4.2 Boutons
+       4.3 Champs et formulaires
+       4.4 Badges et pastilles
+       4.5 Personnes (avatar, pile, apercu)
+       4.6 Onglets
+
+   Loi n3 : un composant n'est pas termine tant qu'il n'a pas ses etats.
+   Chaque famille ci-dessous couvre defaut / survol / focus / presse /
+   desactive. Les etats d'ERREUR et de CHARGEMENT vivent dans states.css,
+   parce qu'ils se combinent a tous les composants.
+   ========================================================================= */
+
+/* ===================== 4.1 CARTES ======================================== */
+/* Une carte = surface blanche + bordure subtile. Pas d'ombre par defaut :
+   la profondeur vient de la surface et de l'espace (loi n4). L'ombre est
+   reservee aux couches flottantes, dans feedback.css.                      */
+
+.carte {
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 20;
+}
+.carte--compacte { -fx-padding: 16; }
+.carte--plate    { -fx-border-color: transparent; -fx-background-color: -gy-surface-2; }
+.carte--flottante {
+    -fx-effect: dropshadow(gaussian, -gy-ombre-flottante, 24, 0.10, 0, 6);
+}
+.carte--cliquable { -fx-cursor: hand; }
+.carte--cliquable:hover { -fx-border-color: -gy-primaire-200; }
+
+.carte__titre { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.carte__sous  { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+.carte__entete { -fx-alignment: CENTER_LEFT; }
+.carte__espaceur { -fx-hgrow: 1; }
+.carte__pied { -fx-padding: 16 0 0 0; -fx-border-color: transparent transparent -gy-bordure-legere transparent; -fx-border-width: 0 0 1 0; }
+.carte__sous-icone { -fx-fill: -gy-texte-3; -fx-font-size: 13px; }
+.carte-stat__contenu { -fx-spacing: 3; }
+.carte-stat__ligne-valeur { -fx-alignment: CENTER_LEFT; -fx-spacing: 8; }
+
+/* Bloc d'accueil : qui je suis et ce qui m'attend aujourd'hui. Ce n'est
+   pas une carte de statistiques, c'est une phrase. */
+.carte--accueil {
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 24;
+}
+.accueil__icone-fond {
+    -fx-min-width: 56; -fx-min-height: 56;
+    -fx-max-width: 56; -fx-max-height: 56;
+    -fx-background-color: -gy-primaire-fond;
+    -fx-background-radius: 12;
+    -fx-alignment: center;
+}
+.accueil__icone { -fx-fill: -gy-primaire; -fx-font-size: 20px; }
+
+/* -------------------- 4.1.2 RETOUR DE SCAN ------------------------------- */
+/* Bandeau du comptoir : il reste affiche jusqu'au scan suivant, pour que le
+   receptionniste puisse lire le resultat sans se presser. La couleur ne
+   porte jamais seule l'information : l'icone et le texte disent la meme
+   chose (loi n2). */
+.bandeau-scan {
+    -fx-padding: 10 14;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+}
+.bandeau-scan--succes        { -fx-background-color: -gy-succes-fond; -fx-border-color: -gy-succes-bordure; }
+.bandeau-scan--avertissement { -fx-background-color: -gy-alerte-fond; -fx-border-color: -gy-alerte-bordure; }
+.bandeau-scan--erreur        { -fx-background-color: -gy-erreur-fond; -fx-border-color: -gy-erreur-bordure; }
+.bandeau-scan--info          { -fx-background-color: -gy-info-fond;   -fx-border-color: -gy-info-bordure; }
+
+.bandeau-scan__icone { -fx-icon-size: 22; }
+.bandeau-scan--succes .bandeau-scan__icone        { -fx-icon-color: -gy-succes-texte; }
+.bandeau-scan--avertissement .bandeau-scan__icone { -fx-icon-color: -gy-alerte-texte; }
+.bandeau-scan--erreur .bandeau-scan__icone        { -fx-icon-color: -gy-erreur-texte; }
+.bandeau-scan--info .bandeau-scan__icone          { -fx-icon-color: -gy-info-texte; }
+
+.bandeau-scan__titre { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.bandeau-scan--succes .bandeau-scan__titre        { -fx-text-fill: -gy-succes-texte; }
+.bandeau-scan--avertissement .bandeau-scan__titre { -fx-text-fill: -gy-alerte-texte; }
+.bandeau-scan--erreur .bandeau-scan__titre        { -fx-text-fill: -gy-erreur-texte; }
+.bandeau-scan__detail { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+
+/* -------------------- 4.1.2 bis MODES DE LECTURE ------------------------- */
+/* Bascule USB / camera du comptoir. L'etat selectionne ne repose pas sur la
+   seule couleur : le libelle et l'icone restent lisibles dans les deux cas. */
+.mode-scan,
+.scan-mode {
+    -fx-background-color: -gy-surface-2;
+    -fx-background-radius: 8;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-text-fill: -gy-texte-2;
+    -fx-font-size: 12px;
+    -fx-padding: 6 12;
+    -fx-cursor: hand;
+}
+.mode-scan .btn__icone,
+.scan-mode .btn__icone { -fx-icon-color: -gy-texte-2; }
+.mode-scan:hover,
+.scan-mode:hover { -fx-border-color: -gy-bordure-survol; }
+.mode-scan:selected,
+.scan-mode:selected {
+    -fx-background-color: -gy-primaire-fond;
+    -fx-border-color: -gy-primaire;
+    -fx-text-fill: -gy-primaire;
+}
+.mode-scan:selected .btn__icone,
+.scan-mode:selected .btn__icone { -fx-icon-color: -gy-primaire; }
+
+.panneau-scan {
+    -fx-padding: 16 18;
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+}
+
+.apercu-camera,
+.apercu-webcam {
+    -fx-background-color: -gy-surface-2;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-border-width: 1;
+    -fx-min-height: 250;
+    -fx-alignment: center;
+}
+
+/* Cadre de visee : il aide a placer le QR sans masquer l'apercu. */
+.camera-viseur {
+    -fx-min-width: 220;
+    -fx-min-height: 220;
+    -fx-max-width: 220;
+    -fx-max-height: 220;
+    -fx-background-color: transparent;
+    -fx-border-color: -gy-primaire;
+    -fx-border-width: 2;
+    -fx-border-style: dashed;
+    -fx-border-radius: 12;
+}
+
+/* Invitation au scan : rappelle que le champ attend une carte. */
+.scan-attente {
+    -fx-padding: 12 14;
+    -fx-background-color: -gy-surface-2;
+    -fx-background-radius: 10;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+}
+
+.scan-attente__fond {
+    -fx-min-width: 44;
+    -fx-min-height: 44;
+    -fx-max-width: 44;
+    -fx-max-height: 44;
+    -fx-background-color: -gy-primaire-fond;
+    -fx-background-radius: 999;
+}
+
+.scan-attente__icone {
+    -fx-icon-size: 22;
+    -fx-icon-color: -gy-primaire;
+}
+
+.scan-attente__titre {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gy-texte;
+}
+
+/* Saisie de secours : bloc discret, visuellement séparé du scan. */
+.scan-manuel {
+    -fx-padding: 14;
+    -fx-background-color: -gy-surface-2;
+    -fx-background-radius: 10;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+}
+
+/* Etat du lecteur : vert quand il attend une carte, orange pendant la
+   lecture. Le libelle reste explicite, la couleur ne porte jamais seule
+   l'information. */
+.etat-scanner {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 10;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-border-width: 1;
+}
+.etat-scanner--pret {
+    -fx-background-color: -gy-succes-fond;
+    -fx-text-fill: -gy-succes-texte;
+    -fx-border-color: -gy-succes-bordure;
+}
+.etat-scanner--lecture {
+    -fx-background-color: -gy-alerte-fond;
+    -fx-text-fill: -gy-alerte-texte;
+    -fx-border-color: -gy-alerte-bordure;
+}
+
+/* Résultat du dernier scan, juste sous la zone de lecture. Neutre au repos,
+   puis vert / orange / rouge selon l'issue. */
+.resultat-scan {
+    -fx-padding: 14 16;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+}
+.resultat-scan--neutre {
+    -fx-background-color: -gy-surface-2;
+    -fx-border-color: -gy-bordure;
+}
+.resultat-scan--succes {
+    -fx-background-color: -gy-succes-fond;
+    -fx-border-color: -gy-succes-bordure;
+}
+.resultat-scan--avertissement {
+    -fx-background-color: -gy-alerte-fond;
+    -fx-border-color: -gy-alerte-bordure;
+}
+.resultat-scan--erreur {
+    -fx-background-color: -gy-erreur-fond;
+    -fx-border-color: -gy-erreur-bordure;
+}
+.resultat-scan__photo {
+    -fx-background-radius: 999;
+}
+.resultat-scan__nom {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gy-texte;
+}
+.resultat-scan--succes .resultat-scan__nom        { -fx-text-fill: -gy-succes-texte; }
+.resultat-scan--avertissement .resultat-scan__nom { -fx-text-fill: -gy-alerte-texte; }
+.resultat-scan--erreur .resultat-scan__nom        { -fx-text-fill: -gy-erreur-texte; }
+.resultat-scan__meta {
+    -fx-font-size: 12px;
+    -fx-text-fill: -gy-texte-2;
+}
+.resultat-scan__jours {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gy-primaire;
+}
+.resultat-scan__motif {
+    -fx-font-size: 12px;
+    -fx-text-fill: -gy-texte-2;
+}
+.resultat-scan__icone { -fx-icon-size: 32; -fx-icon-color: -gy-texte-3; }
+.resultat-scan--succes .resultat-scan__icone        { -fx-icon-color: -gy-succes-600; }
+.resultat-scan--avertissement .resultat-scan__icone { -fx-icon-color: -gy-alerte-600; }
+.resultat-scan--erreur .resultat-scan__icone        { -fx-icon-color: -gy-erreur-600; }
+
+/* Retour central du scan : trois secondes, lisible à distance, sans
+   dépendre uniquement de la couleur (icône + titre + détail). */
+.voile-scan {
+    -fx-padding: 28 36;
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, -gy-ombre-flottante, 28, 0.25, 0, 10);
+}
+.voile-scan--succes        { -fx-border-color: -gy-succes-500; }
+.voile-scan--avertissement { -fx-border-color: -gy-alerte-500; }
+.voile-scan--erreur        { -fx-border-color: -gy-erreur-500; }
+.voile-scan__contenu { -fx-alignment: center; }
+.voile-scan__icone { -fx-icon-size: 48; }
+.voile-scan--succes .voile-scan__icone        { -fx-icon-color: -gy-succes-600; }
+.voile-scan--avertissement .voile-scan__icone { -fx-icon-color: -gy-alerte-600; }
+.voile-scan--erreur .voile-scan__icone        { -fx-icon-color: -gy-erreur-600; }
+.voile-scan__titre {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gy-texte;
+}
+.voile-scan--succes .voile-scan__titre        { -fx-text-fill: -gy-succes-texte; }
+.voile-scan--avertissement .voile-scan__titre { -fx-text-fill: -gy-alerte-texte; }
+.voile-scan--erreur .voile-scan__titre        { -fx-text-fill: -gy-erreur-texte; }
+.voile-scan__detail {
+    -fx-font-size: 14px;
+    -fx-text-fill: -gy-texte-2;
+    -fx-max-width: 420;
+}
+
+.compteur-presence {
+    -fx-font-size: 38px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gy-primaire;
+}
+
+/* Un refus du jour est une anomalie a traiter : le texte passe en rouge. */
+.refus-jour--actif {
+    -fx-text-fill: -gy-erreur-texte;
+    -fx-font-weight: bold;
+}
+/* Variante logo : quand la vraie image est posee, le fond dore laisse
+   place a un socle neutre - le logo porte ses propres couleurs. */
+.accueil__icone-fond--logo {
+    -fx-background-color: -gy-surface-2;
+    -fx-border-color: -gy-bordure;
+    -fx-border-width: 1;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+}
+
+/* -------------------- 4.1.1 PANNEAU SPORTIF ------------------------------ */
+/* La photo de la salle donne a l'application son identite visuelle. Elle
+   n'est pas la decoration : elle est recadree, voilee, et le texte se pose
+   par-dessus. Le contenu est aligne a droite, la photo occupe la gauche.
+
+   La photo est un enfant (PhotoFond), pas un fond : le moteur CSS ecrase
+   tout fond pose en Java. La couleur ci-dessous n'est que la surface de
+   repli, visible si la photo manque. */
+.panneau-sportif {
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-alignment: CENTER_RIGHT;
+    -fx-effect: dropshadow(gaussian, -gy-ombre-flottante, 24, 0.10, 0, 6);
+}
+.panneau-sportif__contenu { -fx-spacing: 12; }
+.panneau-sportif__titre {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gy-texte;
+}
+.panneau-sportif__sous {
+    -fx-font-size: 12px;
+    -fx-text-fill: -gy-texte-2;
+}
+.panneau-sportif__raccourcis { -fx-spacing: 8; }
+/* Raccourci discret : il ne doit pas concurrencer l'action principale. */
+.btn--raccourci {
+    -fx-font-size: 12px;
+    -fx-pref-height: 34;
+    -fx-padding: 0 12;
+    -fx-background-radius: 8;
+}
+
+/* ===================== 4.2.1 BOUTON RETOUR =============================== */
+/* Universel des ecrans de gestion : rond, discret, dore au survol. Il
+   pilote l'historique de la coquille (BoutonRetour.creer(shell)) et ne
+   concurrence jamais l'action primaire de l'ecran. */
+.btn-retour {
+    -fx-min-width: 36; -fx-min-height: 36;
+    -fx-max-width: 36; -fx-max-height: 36;
+    -fx-background-color: -gy-surface-2;
+    -fx-background-radius: 999;
+    -fx-border-color: -gy-bordure-forte;
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-content-display: GRAPHIC_ONLY;
+}
+.btn-retour .ikonli-font-icon {
+    -fx-icon-size: 14;
+    -fx-icon-color: -gy-texte-2;
+}
+.btn-retour:hover {
+    -fx-background-color: -gy-primaire;
+    -fx-border-color: -gy-primaire;
+}
+.btn-retour:hover .ikonli-font-icon { -fx-icon-color: -gy-sur-dore; }
+.btn-retour:pressed { -fx-background-color: -gy-primaire-presse; }
+.btn-retour:focused { -fx-border-color: -gy-focus; -fx-border-width: 2; }
+.btn-retour:disabled { -fx-opacity: 0.5; -fx-cursor: default; }
+
+/* ===================== 4.2 BOUTONS ======================================= */ */
+/* Loi n8 : une seule action primaire par ecran. Le bouton danger est
+   rare : s'il est partout, il n'alerte plus.                               */
+
+.btn {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-pref-height: 40;
+    -fx-background-radius: 8;
+    -fx-padding: 0 16;
+    -fx-cursor: hand;
+    -fx-background-insets: 0;
+    -fx-border-width: 0;
+    -fx-content-display: RIGHT;
+}
+.btn__icone { -fx-font-size: 13px; }
+/* Icone avant le libelle : "+ Ajouter un adherent". */
+.btn--icone-avant { -fx-content-display: LEFT; -fx-graphic-text-gap: 8; }
+.btn:focused { -fx-border-color: -gy-focus; -fx-border-width: 2; -fx-border-radius: 8; }
+.btn:disabled { -fx-opacity: 1; -fx-cursor: default; }
+
+.btn--primaire { -fx-background-color: -gy-primaire; -fx-text-fill: -gy-sur-dore; }
+.btn--primaire:hover   { -fx-background-color: -gy-primaire-survol; }
+.btn--primaire:pressed { -fx-background-color: -gy-primaire-presse; }
+.btn--primaire:disabled { -fx-background-color: -gy-surface-creuse; -fx-text-fill: -gy-texte-desactive; }
+
+.btn--secondaire {
+    -fx-background-color: -gy-surface;
+    -fx-text-fill: -gy-texte;
+    -fx-border-color: -gy-bordure-forte;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+}
+.btn--secondaire:hover   { -fx-background-color: -gy-surface-2; }
+.btn--secondaire:pressed { -fx-background-color: -gy-surface-creuse; }
+.btn--secondaire:disabled { -fx-text-fill: -gy-texte-desactive; -fx-border-color: -gy-bordure; }
+
+.btn--fantome { -fx-background-color: transparent; -fx-text-fill: -gy-texte-2; }
+.btn--fantome:hover   { -fx-background-color: -gy-surface-creuse; -fx-text-fill: -gy-texte; }
+.btn--fantome:pressed { -fx-background-color: -gy-bordure; }
+.btn--fantome:disabled { -fx-text-fill: -gy-texte-desactive; }
+
+.btn--danger { -fx-background-color: -gy-erreur-600; -fx-text-fill: -gy-texte-inverse; }
+.btn--danger:hover   { -fx-background-color: -gy-erreur-700; }
+.btn--danger:pressed { -fx-background-color: -gy-erreur-800; }
+.btn--danger:disabled { -fx-background-color: -gy-surface-creuse; -fx-text-fill: -gy-texte-desactive; }
+
+/* Variante douce : une action dangereuse qu'on propose sans l'imposer. */
+.btn--danger-doux {
+    -fx-background-color: -gy-erreur-fond;
+    -fx-text-fill: -gy-erreur-texte;
+    -fx-border-color: -gy-erreur-bordure;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+}
+.btn--danger-doux:hover   { -fx-background-color: rgba(220, 38, 38, 0.12); }
+.btn--danger-doux:pressed { -fx-background-color: rgba(220, 38, 38, 0.18); }
+.btn--danger-doux:disabled { -fx-text-fill: -gy-texte-desactive; -fx-border-color: -gy-bordure; }
+
+.btn--succes { -fx-background-color: -gy-succes-600; -fx-text-fill: -gy-texte-inverse; }
+.btn--succes:hover   { -fx-background-color: -gy-succes-700; }
+.btn--succes:pressed { -fx-background-color: -gy-succes-800; }
+.btn--succes:disabled { -fx-background-color: -gy-surface-creuse; -fx-text-fill: -gy-texte-desactive; }
+
+.btn--sm    { -fx-pref-height: 32; -fx-font-size: 12px; -fx-padding: 0 12; }
+.btn--xs    { -fx-pref-height: 28; -fx-font-size: 11px; -fx-padding: 0 10; }
+.btn--large { -fx-max-width: 999; }
+.btn--icone { -fx-padding: 0; -fx-pref-width: 40; -fx-max-width: 40; }
+
+/* Lien : une action secondaire sur du texte. Il n'a pas de fond, donc
+   il ne concurrence pas le bouton primaire. */
+.lien {
+    -fx-background-color: transparent;
+    -fx-text-fill: -gy-primaire;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 0;
+    -fx-cursor: hand;
+}
+.lien:hover   { -fx-text-fill: -gy-primaire-survol; }
+.lien:pressed { -fx-text-fill: -gy-primaire-presse; }
+.lien:focused { -fx-border-color: -gy-focus; -fx-border-width: 1; -fx-border-radius: 6; }
+.lien:disabled { -fx-text-fill: -gy-texte-desactive; -fx-cursor: default; }
+.lien--discret { -fx-text-fill: -gy-texte-2; }
+.lien--discret:hover { -fx-text-fill: -gy-primaire; }
+
+/* ===================== 4.3 CHAMPS ET FORMULAIRES ======================== */
+/* Deplace dans forms.css (couche 4 bis) : le form system a ses propres
+   regles d'anatomie, d'etats et de grille, et ne se melange plus aux
+   cartes et aux boutons.                                                    */
+
+/* ===================== 4.4 BADGES ET PASTILLES ========================== */
+/* Loi n2 : la couleur ne porte jamais seule une information.
+   Un statut = fond + BORDURE + TEXTE. Jamais une pastille seule.          */
+
+.badge {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 999;
+    -fx-padding: 3 9;
+    -fx-graphic-size: 8;
+    -fx-background-insets: 0;
+}
+.badge--succes  { -fx-background-color: -gy-succes-fond; -fx-text-fill: -gy-succes-texte; -fx-border-color: -gy-succes-bordure; -fx-border-width: 1; -fx-border-radius: 999; }
+.badge--alerte  { -fx-background-color: -gy-alerte-fond; -fx-text-fill: -gy-alerte-texte; -fx-border-color: -gy-alerte-bordure; -fx-border-width: 1; -fx-border-radius: 999; }
+.badge--erreur  { -fx-background-color: -gy-erreur-fond; -fx-text-fill: -gy-erreur-texte; -fx-border-color: -gy-erreur-bordure; -fx-border-width: 1; -fx-border-radius: 999; }
+.badge--info    { -fx-background-color: -gy-info-fond;   -fx-text-fill: -gy-info-texte;   -fx-border-color: -gy-info-bordure;   -fx-border-width: 1; -fx-border-radius: 999; }
+.badge--neutre  { -fx-background-color: -gy-neutre-fond; -fx-text-fill: -gy-neutre-texte; -fx-border-color: -gy-neutre-bordure; -fx-border-width: 1; -fx-border-radius: 999; }
+.badge--primaire { -fx-background-color: -gy-primaire-fond; -fx-text-fill: -gy-primaire; -fx-border-color: -gy-primaire-200; -fx-border-width: 1; -fx-border-radius: 999; }
+
+.pastille {
+    -fx-min-width: 8; -fx-min-height: 8;
+    -fx-max-width: 8; -fx-max-height: 8;
+    -fx-background-radius: 999;
+    -fx-background-color: -gy-texte-3;
+}
+.pastille--primaire { -fx-background-color: -gy-primaire; }
+.pastille--succes   { -fx-background-color: -gy-succes-600; }
+.pastille--alerte   { -fx-background-color: -gy-alerte-500; }
+.pastille--erreur   { -fx-background-color: -gy-erreur-600; }
+/* Rondelles de la legende de l'anneau abonnements : l'ordre suit les
+   parts du graphique (.default-colorN dans data.css 5.6), le controleur
+   pose la classe egale a la meme position dans les deux listes. Palette
+   bleu & blanc pour rester cohérente avec les graphiques. */
+.pastille--serie-0 { -fx-background-color: -gy-primaire-700; }
+.pastille--serie-1 { -fx-background-color: -gy-primaire-600; }
+.pastille--serie-2 { -fx-background-color: -gy-primaire-500; }
+.pastille--serie-3 { -fx-background-color: -gy-primaire-400; }
+.pastille--serie-4 { -fx-background-color: -gy-primaire-300; }
+.pastille--serie-5 { -fx-background-color: -gy-primaire-200; }
+.pastille--serie-6 { -fx-background-color: -gy-primaire-100; }
+.pastille--serie-7 { -fx-background-color: -gy-primaire-800; }
+.pastille--serie-8 { -fx-background-color: #60A5FA; }
+.pastille--serie-9 { -fx-background-color: #93C5FD; }
+.pastille--serie-10 { -fx-background-color: #BFDBFE; }
+.pastille--serie-11 { -fx-background-color: #DBEAFE; }
+
+/* Puce de filtre actif : elle se retire, donc elle doit avoir l'air
+   cliquable. */
+.puce-filtre {
+    -fx-background-color: -gy-primaire-fond;
+    -fx-text-fill: -gy-primaire;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 999;
+    -fx-padding: 4 10;
+    -fx-cursor: hand;
+    -fx-background-insets: 0;
+}
+.puce-filtre:hover { -fx-background-color: -gy-primaire-100; }
+.puce-filtre__retirer { -fx-fill: -gy-primaire; -fx-font-size: 10px; -fx-mouse-transparent: true; }
+
+/* ===================== 4.5 PERSONNES ===================================== */
+/* Loi n9 : une personne s'affiche toujours par son NOM et son ROLE, pas
+   par son identifiant. L'avatar aide a reconnaitre, il ne remplace pas
+   le nom. Et l'initiale est derivee du nom, jamais aleatoire : vingt
+   couleurs criardes ne sont pas un design system.                          */
+
+.avatar {
+    -fx-min-width: 34; -fx-min-height: 34;
+    -fx-max-width: 34; -fx-max-height: 34;
+    -fx-background-color: -gy-surface-creuse;
+    -fx-background-radius: 999;
+    -fx-border-color: -gy-bordure;
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-alignment: center;
+}
+.avatar__initiales { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: -gy-texte-2; }
+
+/* Teintes des avatars sans photo : la meme personne garde toujours la meme
+   couleur, et deux noms differents ne se confondent pas. */
+.avatar--teinte-0 { -fx-background-color: -gy-primaire-fond; -fx-border-color: -gy-primaire-200; }
+.avatar--teinte-0 .avatar__initiales { -fx-text-fill: -gy-primaire; }
+.avatar--teinte-1 { -fx-background-color: -gy-succes-fond; -fx-border-color: -gy-succes-bordure; }
+.avatar--teinte-1 .avatar__initiales { -fx-text-fill: -gy-succes-texte; }
+.avatar--teinte-2 { -fx-background-color: -gy-alerte-fond; -fx-border-color: -gy-alerte-bordure; }
+.avatar--teinte-2 .avatar__initiales { -fx-text-fill: -gy-alerte-texte; }
+.avatar--teinte-3 { -fx-background-color: -gy-erreur-fond; -fx-border-color: -gy-erreur-bordure; }
+.avatar--teinte-3 .avatar__initiales { -fx-text-fill: -gy-erreur-texte; }
+.avatar--teinte-4 { -fx-background-color: -gy-info-fond; -fx-border-color: -gy-info-bordure; }
+.avatar--teinte-4 .avatar__initiales { -fx-text-fill: -gy-info-texte; }
+.avatar--teinte-5 { -fx-background-color: -gy-neutre-fond; -fx-border-color: -gy-neutre-bordure; }
+.avatar--teinte-5 .avatar__initiales { -fx-text-fill: -gy-neutre-texte; }
+
+.avatar--md { -fx-min-width: 40; -fx-min-height: 40; -fx-max-width: 40; -fx-max-height: 40; }
+.avatar--md .avatar__initiales { -fx-font-size: 14px; }
+.avatar--sm { -fx-min-width: 26; -fx-min-height: 26; -fx-max-width: 26; -fx-max-height: 26; }
+.avatar--sm .avatar__initiales { -fx-font-size: 10px; }
+.avatar--lg { -fx-min-width: 56; -fx-min-height: 56; -fx-max-width: 56; -fx-max-height: 56; }
+.avatar--lg .avatar__initiales { -fx-font-size: 18px; }
+.avatar--scan { -fx-min-width: 52; -fx-min-height: 52; -fx-max-width: 52; -fx-max-height: 52; }
+.avatar--scan .avatar__initiales { -fx-font-size: 17px; }
+.avatar--xl { -fx-min-width: 72; -fx-min-height: 72; -fx-max-width: 72; -fx-max-height: 72; }
+.avatar--xl .avatar__initiales { -fx-font-size: 24px; }
+
+.avatar--primaire { -fx-background-color: -gy-primaire-fond; -fx-border-color: -gy-primaire-200; }
+.avatar--primaire .avatar__initiales { -fx-text-fill: -gy-primaire; }
+.avatar--succes { -fx-background-color: -gy-succes-fond; -fx-border-color: -gy-succes-bordure; }
+.avatar--succes .avatar__initiales { -fx-text-fill: -gy-succes-texte; }
+.avatar--alerte { -fx-background-color: -gy-alerte-fond; -fx-border-color: -gy-alerte-bordure; }
+.avatar--alerte .avatar__initiales { -fx-text-fill: -gy-alerte-texte; }
+.avatar--erreur { -fx-background-color: -gy-erreur-fond; -fx-border-color: -gy-erreur-bordure; }
+.avatar--erreur .avatar__initiales { -fx-text-fill: -gy-erreur-texte; }
+
+/* Pile d'avatars : le chevauchement plus la bordure blanche separent les
+   personnes. Le "+N" est cliquable, il ouvre le detail, il n'est pas
+   decoratif.                                                               */
+.avatar-pile__item {
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 999;
+    -fx-padding: 2;
+}
+.avatar-pile__plus {
+    -fx-min-width: 34; -fx-min-height: 34;
+    -fx-max-width: 34; -fx-max-height: 34;
+    -fx-background-color: -gy-surface-creuse;
+    -fx-background-radius: 999;
+    -fx-border-color: -gy-surface;
+    -fx-border-width: 2;
+    -fx-alignment: center;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gy-texte-2;
+    -fx-cursor: hand;
+}
+.avatar-pile__plus:hover { -fx-background-color: -gy-bordure; }
+.avatar-pile__plus:focused { -fx-border-color: -gy-primaire; }
+
+/* Apercu contextuel "Moussa Sow et 8 autres" : le nom est le contexte,
+   le reste est un appel a l'action. */
+.apercu-personne { -fx-cursor: hand; -fx-padding: 4 0; }
+.apercu-personne__nom  { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.apercu-personne__suite { -fx-font-size: 12px; -fx-text-fill: -gy-primaire; -fx-font-weight: bold; -fx-cursor: hand; }
+.apercu-personne__suite:hover { -fx-text-fill: -gy-primaire-survol; }
+.apercu-personne__meta { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+.apercu-personne:hover .apercu-personne__nom { -fx-text-fill: -gy-primaire; }
+
+/* Ligne personne dans un panneau de liste. */
+.ligne-personne {
+    -fx-background-color: transparent;
+    -fx-padding: 10 12;
+    -fx-spacing: 12;
+    -fx-cursor: hand;
+    -fx-background-radius: 8;
+}
+.ligne-personne:hover { -fx-background-color: -gy-surface-2; }
+.ligne-personne:focused { -fx-background-color: -gy-surface-2; -fx-border-width: 0; }
+.ligne-personne:focus-visible { -fx-background-color: -gy-primaire-fond; }
+.ligne-personne--statique { -fx-cursor: default; }
+.ligne-personne--statique:hover { -fx-background-color: transparent; }
+.ligne-personne__chevron { -fx-icon-size: 16; -fx-icon-color: -gy-texte-3; }
+.ligne-personne__nom  { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.ligne-personne__role { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+.ligne-personne__meta { -fx-font-size: 11px; -fx-text-fill: -gy-texte-3; }
+
+/* ===================== 4.6 ZONE DE DEPOT =============================== */
+/* Glisser-deposer. La cible se voit au survol, et le depot y pose l'item.
+   Un contour pointille signale "deposez ici", jamais "cliquez ici".       */
+
+.zone-depot {
+    -fx-background-color: -gy-surface-2;
+    -fx-background-radius: 12;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 12;
+    -fx-border-width: 1.5;
+    -fx-border-style: dashed;
+    -fx-padding: 16;
+    -fx-alignment: center;
+}
+.zone-depot--survol { -fx-border-color: -gy-primaire; -fx-background-color: -gy-primaire-fond; }
+.zone-depot__placeholder { -fx-font-size: 13px; -fx-text-fill: -gy-texte-3; }
+
+.item-deposable {
+    -fx-background-color: -gy-surface;
+    -fx-background-radius: 10;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 12;
+    -fx-cursor: hand;
+}
+.item-deposable:hover { -fx-border-color: -gy-primaire; }
+.item-deposable:dragged { -fx-opacity: 0.55; }
+.item-deposable--pose { -fx-background-color: -gy-surface-2; -fx-border-color: -gy-bordure-forte; }
+.item-deposable__titre { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.item-deposable__meta { -fx-font-size: 11px; -fx-text-fill: -gy-texte-2; }
+
+.btn-action-table {
+    -fx-min-width: 30;
+    -fx-min-height: 30;
+    -fx-pref-width: 30;
+    -fx-pref-height: 30;
+    -fx-max-width: 30;
+    -fx-max-height: 30;
+    -fx-background-color: transparent;
+    -fx-border-color: -gy-bordure;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+.btn-action-table:hover { -fx-background-color: -gy-surface-2; }
+.btn-action-table--danger:hover { -fx-background-color: -gy-erreur-fond; -fx-border-color: -gy-erreur-bordure; }
+
+/* ===================== 4.7 ONGLETS ======================================= */
+/* Navigation LOCALE : les onglets changent de vue a l'interieur d'une
+   page. Ils ne changent jamais de page.                                      */
+
+.onglets {
+    -fx-border-color: transparent transparent -gy-bordure transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-tab-min-height: 40;
+}
+.onglets .tab { -fx-background-color: transparent; -fx-padding: 10 14; -fx-cursor: hand; }
+.onglets .tab .tab-label { -fx-font-size: 13px; -fx-text-fill: -gy-texte-2; -fx-font-weight: normal; }
+.onglets .tab:selected { -fx-background-color: transparent; }
+.onglets .tab:selected .tab-label { -fx-text-fill: -gy-primaire; -fx-font-weight: bold; }
+.onglets .tab:hover .tab-label { -fx-text-fill: -gy-texte; }
+.onglets .tab:disabled .tab-label { -fx-text-fill: -gy-texte-desactive; }
+.onglets .tab .tab-border { -fx-border-color: transparent; }
+.onglets .tab:selected .tab-border { -fx-border-color: transparent transparent -gy-primaire transparent; -fx-border-width: 0 0 2 0; }
+
+
+/* ===================== 4.8 CARTE DE PRESENCE (QR) ======================== */
+/* Le code QR n'est lisible que sur fond blanc franc : un fond translucide
+   ou colore fait echouer la plupart des lecteurs. On l'encadre donc d'un
+   pave blanc fixe, quel que soit le theme, avec une marge interieure qui
+   joue le role de zone de silence.                                          */
+
+.qr-presence__fond {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: -gy-bordure-legere;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 12;
+}
+
+/* --------------------------------------------------------------------------
+   Carte d'adherent : la presentation du QR devient un veritable objet
+   "carte de membre" (marque, titulaire, numero, consigne). Tout consomme des
+   jetons semantiques : aucun hexa ici (loi n1 du design system).
+   -------------------------------------------------------------------------- */
+.carte-adherent {
+    -fx-background-color: -gy-surface-2;
+    -fx-background-radius: 12;
+    -fx-border-color: -gy-bordure;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 18;
+}
+.carte-adherent__entete { -fx-padding: 0 0 8 0; }
+.carte-adherent__marque {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gy-texte;
+}
+.carte-adherent__badge {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gy-dore-700;
+    -fx-background-color: -gy-dore-fond;
+    -fx-background-radius: 999;
+    -fx-padding: 3 8 3 8;
+}
+.carte-adherent__accent {
+    -fx-pref-height: 3px;
+    -fx-background-color: -gy-dore-400;
+    -fx-background-radius: 2px;
+}
+.carte-adherent__corps { -fx-padding: 14 0 10 0; }
+.carte-adherent__legende {
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gy-texte-3;
+}
+.carte-adherent__nom {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gy-texte;
+}
+.carte-adherent__numero {
+    -fx-font-size: 13px;
+    -fx-font-family: "Consolas";
+    -fx-text-fill: -gy-primaire-900;
+}
+.carte-adherent__aide {
+    -fx-font-size: 11px;
+    -fx-text-fill: -gy-texte-2;
+}
+
+/* ===================== 4.9 JAUGES ET BARRES ============================== */
+/* Libelles d'accompagnement d'une jauge (consommation d'abonnement,
+   progression). Ils vivaient dans le pont v1 alors qu'ils utilisent deja
+   les jetons du design system : leur place est ici, avec la jauge.        */
+
+.jauge-label { -fx-font-size: 11px; -fx-text-fill: -gy-texte-2; }
+.jauge-label--strong { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }

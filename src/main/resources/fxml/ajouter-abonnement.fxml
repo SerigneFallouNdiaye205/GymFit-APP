@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import com.sallesport.ui.form.BarreActions?>
+<?import com.sallesport.ui.form.Champ?>
+<?import com.sallesport.ui.form.ChampMontant?>
+<?import com.sallesport.ui.form.Formulaire?>
+<?import com.sallesport.ui.form.LigneFormulaire?>
+<?import com.sallesport.ui.form.SectionFormulaire?>
+<?import com.sallesport.ui.form.SelectRecherche?>
+
+
+<VBox styleClass="page-formulaire"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.sallesport.controller.AjouterAbonnementController">
+
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS"
+                styleClass="page-formulaire__defilement">
+        <VBox styleClass="page-formulaire__corps">
+
+            <VBox spacing="4" styleClass="entete-page">
+                <Label fx:id="labelTitre" text="Nouvel abonnement" styleClass="entete-page__titre"/>
+                <Label fx:id="labelDescription" wrapText="true"
+                       text="Choisissez l'adhérent et la formule : la durée, le prix et le paiement s'ajustent automatiquement."
+                       styleClass="entete-page__description"/>
+            </VBox>
+
+            <VBox styleClass="formulaire-carte">
+                <Formulaire fx:id="formulaire" objet="l'abonnement">
+
+                    <SectionFormulaire titre="Adhérent"
+                                       description="L'abonnement est rattaché à une seule fiche adhérent.">
+                        <Champ fx:id="champMembre" label="Adhérent" requis="true">
+                            <SelectRecherche fx:id="selectMembre" promptText="Rechercher un adhérent…"/>
+                        </Champ>
+                    </SectionFormulaire>
+
+                    <SectionFormulaire titre="Formule"
+                                       description="La durée et le tarif de référence suivent la formule choisie.">
+                        <LigneFormulaire>
+                            <Champ fx:id="champType" label="Formule" requis="true">
+                                <ComboBox fx:id="comboType" promptText="Choisir…"/>
+                            </Champ>
+                            <Champ fx:id="champPrix" label="Prix" requis="true"
+                                   aide="Modifiable en cas de remise ou de tarif négocié.">
+                                <ChampMontant fx:id="saisiePrix"/>
+                            </Champ>
+                        </LigneFormulaire>
+                    </SectionFormulaire>
+
+                    <SectionFormulaire titre="Période"
+                                       description="La fin de période se recalcule à partir du début et de la formule.">
+                        <LigneFormulaire>
+                            <Champ fx:id="champDebut" label="Début" requis="true">
+                                <DatePicker fx:id="saisieDebut"/>
+                            </Champ>
+                            <Champ fx:id="champFin" label="Fin" requis="true">
+                                <DatePicker fx:id="saisieFin"/>
+                            </Champ>
+                        </LigneFormulaire>
+                    </SectionFormulaire>
+
+                    <SectionFormulaire fx:id="sectionPaiement" titre="Paiement"
+                                       description="L'abonnement et son paiement sont enregistrés ensemble, dans une seule transaction.">
+                        <LigneFormulaire>
+                            <Champ fx:id="champPaiement" label="Mode de paiement" requis="true">
+                                <ComboBox fx:id="comboPaiement" promptText="Choisir…"/>
+                            </Champ>
+                            <Region/>
+                        </LigneFormulaire>
+                    </SectionFormulaire>
+
+                    <SectionFormulaire fx:id="sectionStatut" titre="Statut"
+                                       description="Un abonnement suspendu reste visible mais n'autorise plus l'accès.">
+                        <LigneFormulaire>
+                            <Champ fx:id="champStatut" label="Statut" requis="true">
+                                <ComboBox fx:id="comboStatut" promptText="Choisir…"/>
+                            </Champ>
+                            <Region/>
+                        </LigneFormulaire>
+                    </SectionFormulaire>
+
+                </Formulaire>
+            </VBox>
+
+        </VBox>
+    </ScrollPane>
+
+    <BarreActions fx:id="barreActions">
+        <Button text="Annuler" onAction="#onAnnuler" styleClass="btn, btn--secondaire"/>
+        <Button fx:id="boutonEnregistrer" text="Enregistrer l'abonnement" onAction="#onEnregistrer"
+                defaultButton="true" styleClass="btn, btn--primaire"/>
+    </BarreActions>
+
+</VBox>

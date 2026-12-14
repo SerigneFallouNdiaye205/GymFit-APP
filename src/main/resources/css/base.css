@@ -1,0 +1,165 @@
+/* =========================================================================
+   GYMFIT - BASE
+   Couche 2 du design system.
+
+   Ce que contient cette couche :
+       2.1 Utilitaires de surface
+       2.2 Typographie (echelle fermee)
+       2.3 Espacement (echelle fermee)
+       2.4 Rayons et bordures
+       2.5 Mouvement
+       2.6 Defilement
+       2.7 Selection et focus
+
+   Regle : un ecran qui a besoin d'une 8e taille de texte ou d'une 12e
+   valeur d'espacement n'a pas le bon contenu, pas un manque de style.
+   C'est pour cela que les echelles sont fermes.
+   ========================================================================= */
+
+/* ===================== 2.1 UTILITAIRES DE SURFACE ======================= */
+
+.fond-application  { -fx-background-color: -gy-fond; }
+.surface           { -fx-background-color: -gy-surface; }
+.surface-2         { -fx-background-color: -gy-surface-2; }
+.creux             { -fx-background-color: -gy-surface-creuse; }
+.transparent       { -fx-background-color: transparent; }
+
+.defilement-transparent,
+.defilement-transparent > .viewport { -fx-background-color: transparent; }
+/* La poignee de defilement n'est pas une bordure d'ecran : la ScrollPane
+   de page reste muette (pas de cadre, pas de padding parasite). */
+.defilement-transparent { -fx-border-color: transparent; -fx-padding: 0; }
+
+/* ===================== 2.2 TYPOGRAPHIE =================================== */
+/* Echelle fermee : 8 tailles, 3 graisses. Une 9e taille est un bug de
+   hierarchie, pas un besoin.                                                */
+
+.t-display  { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.t-page     { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.t-section  { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.t-sous-titre { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.t-carte    { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -gy-texte; }
+.t-corps    { -fx-font-size: 14px; -fx-text-fill: -gy-texte; }
+.t-petit    { -fx-font-size: 12px; -fx-text-fill: -gy-texte-2; }
+.t-legende  { -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: -gy-texte-3; }
+.t-label    { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: -gy-texte-2; }
+
+/* -- Surcharges de sens : elles changent la COULEUR, jamais la taille. -- */
+
+.t-secondaire  { -fx-text-fill: -gy-texte-2; }
+.t-discret     { -fx-text-fill: -gy-texte-3; }
+.t-fort        { -fx-text-fill: -gy-texte-fort; }
+.t-primaire    { -fx-text-fill: -gy-primaire; }
+.t-inverse     { -fx-text-fill: -gy-texte-inverse; }
+.t-succes      { -fx-text-fill: -gy-succes-texte; }
+.t-alerte      { -fx-text-fill: -gy-alerte-texte; }
+.t-erreur      { -fx-text-fill: -gy-erreur-texte; }
+.t-info        { -fx-text-fill: -gy-info-texte; }
+.t-desactive   { -fx-text-fill: -gy-texte-desactive; }
+
+/* Les montants sont alignes a droite : la comparaison devient immediate
+   et l'oeil n'a pas a parcourir la ligne pour trouver le chiffre. */
+.montant            { -fx-text-fill: -gy-texte; -fx-font-weight: bold; }
+.montant-positif    { -fx-text-fill: -gy-succes-texte; }
+.montant-attention  { -fx-text-fill: -gy-alerte-texte; }
+.montant-negatif    { -fx-text-fill: -gy-erreur-texte; }
+
+/* ===================== 2.3 ESPACEMENT ==================================== */
+/* Echelle fermee : 4 8 12 16 20 24 32 40 48 64.
+   Un espacement hors echelle casse la rhythmie verticale de la page.      */
+
+.pad-1 { -fx-padding: 4; }
+.pad-2 { -fx-padding: 8; }
+.pad-3 { -fx-padding: 12; }
+.pad-4 { -fx-padding: 16; }
+.pad-5 { -fx-padding: 20; }
+.pad-6 { -fx-padding: 24; }
+.pad-7 { -fx-padding: 32; }
+.pad-8 { -fx-padding: 40; }
+.pad-9 { -fx-padding: 48; }
+
+.gap-1 { -fx-spacing: 4; }
+.gap-2 { -fx-spacing: 8; }
+.gap-3 { -fx-spacing: 12; }
+.gap-4 { -fx-spacing: 16; }
+.gap-5 { -fx-spacing: 20; }
+.gap-6 { -fx-spacing: 24; }
+.gap-7 { -fx-spacing: 32; }
+
+/* Grilles de mise en page : le contenu respire, la densite se regle par
+   colonne et non par paddings arbitraires. */
+.grille-2 { -fx-hgap: 16; -fx-vgap: 16; }
+.grille-3 { -fx-hgap: 20; -fx-vgap: 20; }
+.grille-4 { -fx-hgap: 24; -fx-vgap: 24; }
+
+.reste-largeur { -fx-max-width: 999; }
+.reste-hauteur { -fx-max-height: 999; }
+.centrer-vertical   { -fx-alignment: center; }
+.centrer-horizontal { -fx-alignment: center-left; }
+.pousser-a-droite   { -fx-hgrow: 1; }
+
+/* ===================== 2.4 RAYONS ET BORDURES =========================== */
+/* 6 petits controles | 8 boutons et champs | 12 cartes | 16 grands espaces
+   | 999 pastilles. Le rayon signale l'echelle de l'objet.                 */
+
+.r-6   { -fx-background-radius: 6;  -fx-border-radius: 6;  -fx-corner-radius: 6; }
+.r-8   { -fx-background-radius: 8;  -fx-border-radius: 8;  -fx-corner-radius: 8; }
+.r-12  { -fx-background-radius: 12; -fx-border-radius: 12; -fx-corner-radius: 12; }
+.r-16  { -fx-background-radius: 16; -fx-border-radius: 16; -fx-corner-radius: 16; }
+.r-pil { -fx-background-radius: 999; -fx-border-radius: 999; -fx-corner-radius: 999; }
+
+.bordure          { -fx-border-color: -gy-bordure; -fx-border-width: 1; }
+.bordure-forte    { -fx-border-color: -gy-bordure-forte; -fx-border-width: 1; }
+.bordure-primaire { -fx-border-color: -gy-primaire; -fx-border-width: 1; }
+.sans-bordure     { -fx-border-width: 0; }
+
+/* ===================== 2.5 MOUVEMENT ===================================== */
+/* JavaFX n'anime que les transitions de couleur d'un etat a l'autre.
+   La regle n5 reste : pas d'animation permanente, pas d'animation
+   decorative. Seuls ces delais sont utilises, et uniquement sur hover,
+   focus et apparition d'un etat.                                            */
+
+.transition-couleur {
+    -fx-transition-duration: 120ms;
+}
+.transition-apparition {
+    -fx-transition-duration: 180ms;
+}
+
+/* ===================== 2.6 DEFILEMENT ==================================== */
+/* La barre de defilement ne doit jamais devenir un element de decoration.
+   Elle est fine, grise, et invisible sur fond deja clair.                  */
+
+.scroll-bar { -fx-background-color: transparent; -fx-pref-width: 10; -fx-pref-height: 10; }
+.scroll-bar .track,
+.scroll-bar .track-background { -fx-background-color: transparent; }
+.scroll-bar .thumb {
+    -fx-background-color: -gy-neutre-300;
+    -fx-background-radius: 999;
+    -fx-pref-width: 6;
+    -fx-pref-height: 40;
+}
+.scroll-bar .thumb:hover { -fx-background-color: -gy-bordure-forte; }
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button { -fx-background-color: transparent; -fx-pref-size: 0; }
+.scroll-bar .increment-button .arrow,
+.scroll-bar .decrement-button .arrow { -fx-background-color: transparent; -fx-pref-size: 0; }
+.scroll-bar .corner { -fx-background-color: transparent; }
+
+.pane { -fx-background-color: transparent; }
+.pane > .scroll-bar > .viewport { -fx-background-color: transparent; }
+
+/* ===================== 2.7 SELECTION ET FOCUS =========================== */
+/* Le focus est un anneau, pas un contour enorme. Un utilisateur clavier
+   doit savoir toujours ou il est, et un utilisateur souris ne doit pas
+   voir d'anneau au repos.                                                  */
+
+/* Filet de securite pour un controle sans regle de focus propre.
+   :focus-visible (focus obtenu au clavier) et non :focused : un clic
+   souris ne doit pas encadrer de bleu un tableau, une cellule interne ou
+   un conteneur (le cadre ajoute 1,5 px et decale le contenu). Les champs,
+   boutons et elements de navigation definissent leur propre focus.       */
+:focus-visible { -fx-border-color: -gy-primaire; -fx-border-width: 1.5; }
+
+.separateur { -fx-background-color: -gy-bordure; -fx-pref-height: 1; -fx-max-height: 1; }
+.separateur-vertical { -fx-background-color: -gy-bordure; -fx-pref-width: 1; -fx-max-width: 1; }

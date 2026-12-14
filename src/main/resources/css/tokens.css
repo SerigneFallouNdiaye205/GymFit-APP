@@ -1,0 +1,235 @@
+/* =========================================================================
+   GYMFIT - COULEURS (MODE CLAIR)
+   Couche 1 du design system.
+
+   Principe (loi n1) : aucune valeur chromatique n'est ecrite dans une
+   classe metier. Un ecran consomme un jeton semantique, jamais un code hexa.
+
+   Chaine de derivation, du plus brut au plus abstrait :
+
+       PRIMITIVES   neutre-0 ... neutre-900, primaire-50 ... primaire-900,
+                    succes-*, alerte-*, erreur-*, info-*
+                        |
+                        v
+       SEMANTIQUES  fond, surface, bordure, texte, primaire, succes...
+                    (ce que les composants consomment)
+                        |
+                        v
+       COMPOSANTS   .btn--primaire, .badge--succes, .etat__pave--erreur...
+
+   Regle n2 : la couleur ne porte jamais seule une information.
+   Regle n1 bis : une couleur sans fonction n'est pas declaree.
+
+   Identite (charte GymFit v2) : zone de travail claire et lisible, barre
+   laterale blanche bordée de gris clair, action bleue (#2563EB). Le dore
+   devient un ACCENT reserve a la marque (logo, « FIT », touches rares) :
+   il ne porte plus les actions ni les grands aplats.
+
+   Palette contractuelle - ces huit valeurs obligatoires :
+      sidebar  #FFFFFF | fond #F5F6F8   | carte   #FFFFFF
+      bordure  #E5E8EE | dore  #FFC928 (accent) | texte #17191F / #707784
+      vert     #159957 | rouge #EF4444
+
+   Note technique : JavaFX ne supporte pas les variables CSS. Seules les
+   COULEURS peuvent etre declarees en "looked-up color" sur .root et
+   heritees par toute la scene. Les tailles, rayons et espacements
+   restent explicites dans base.css, jamais dans un FXML.
+   ========================================================================= */
+
+.root {
+    /* ---------------------------------------------------------------------
+       1.1 PRIMITIVES - NEUTRES
+       Ils construisent l'espace. Aucune fonction semantique ne leur est
+       propre : ils disent "surface", "bordure", "texte", rien de plus.
+       --------------------------------------------------------------------- */
+    -gy-neutre-0:   #FFFFFF;   /* carte : la surface la plus claire */
+    -gy-neutre-50:  #F9FAFB;
+    -gy-neutre-100: #F5F6F8;   /* fond principal de la zone de travail */
+    -gy-neutre-200: #EEF0F4;
+    -gy-neutre-300: #E5E8EE;   /* bordures */
+    -gy-neutre-400: #C8CDD6;
+    -gy-neutre-500: #99A0AC;
+    -gy-neutre-600: #707784;   /* texte secondaire */
+    -gy-neutre-700: #4C525E;
+    -gy-neutre-800: #2E323B;
+    -gy-neutre-900: #17191F;   /* texte principal */
+
+    /* ---------------------------------------------------------------------
+       1.2 PRIMITIVES - PRIMAIRE (BLEU DE LA CHARTE v2)
+       Le bleu #2563EB porte l'action et l'interaction. Sur fond clair, le
+       survol et le presse ASSOMBRISSENT (700, 800) pour que le bouton
+       reste visible.
+       --------------------------------------------------------------------- */
+    -gy-primaire-50:  #EFF6FF;
+    -gy-primaire-100: #DBEAFE;
+    -gy-primaire-200: #BFDBFE;
+    -gy-primaire-300: #93C5FD;
+    -gy-primaire-400: #60A5FA;
+    -gy-primaire-500: #3B82F6;
+    -gy-primaire-600: #2563EB;   /* action principale (charte v2) */
+    -gy-primaire-700: #1D4ED8;   /* survol : plus SOMBRE sur fond clair */
+    -gy-primaire-800: #1E40AF;   /* presse */
+    -gy-primaire-900: #1E3A8A;   /* bleu profond, lisible sur blanc */
+
+    /* ---------------------------------------------------------------------
+       1.2 bis PRIMITIVES - DORE (ACCENT DE MARQUE)
+       Le dore n'est plus l'action : c'est un accent rare, reserve au logo
+       et aux touches de marque. Sur fond blanc, seul le dore PROFOND est
+       lisible en texte ; le dore vif sert d'aplat de petite taille.
+       --------------------------------------------------------------------- */
+    -gy-dore-400:  #FFC928;      /* aplat de marque (logo) */
+    -gy-dore-700:  #B7860B;      /* texte d'accent lisible sur blanc */
+    -gy-dore-fond: #FFF9E0;      /* fond d'un accent dore */
+
+    /* ---------------------------------------------------------------------
+       1.3 PRIMITIVES - ETATS SEMANTIQUES
+       Succes = operation reussie, actif, valide.
+       Alerte = echeance, situation qui exige une action.
+       Erreur  = echec, blocage, expire, action dangereuse.
+       --------------------------------------------------------------------- */
+    -gy-succes-50:  #EAF7F0;
+    -gy-succes-100: #D3EEDF;
+    -gy-succes-200: #B7E1CC;
+    -gy-succes-500: #159957;
+    -gy-succes-600: #159957;   /* vert exact de la charte */
+    -gy-succes-700: #159957;   /* texte de succes : le vert de la charte */
+    -gy-succes-800: #0E6B3E;
+
+    -gy-alerte-50:  #FFFBEB;
+    -gy-alerte-100: #FEF3C7;
+    -gy-alerte-200: #FDE68A;
+    -gy-alerte-500: #F59E0B;
+    -gy-alerte-600: #D97706;
+    -gy-alerte-700: #B45309;
+    -gy-alerte-800: #92400E;
+
+    -gy-erreur-50:  #FDECEC;
+    -gy-erreur-100: #FAD8D8;
+    -gy-erreur-200: #F5B5B5;
+    -gy-erreur-500: #F87171;
+    -gy-erreur-600: #EF4444;   /* rouge exact de la charte */
+    -gy-erreur-700: #C42B2B;
+    -gy-erreur-800: #991B1B;
+
+    /* Information : famille neutre froide, pour ne pas reintroduire une
+       deuxieme couleur d'action dans un produit a l'accent dore. */
+    -gy-info-50:  #F1F4F8;
+    -gy-info-100: #E5EAF2;
+    -gy-info-500: #64748B;
+    -gy-info-600: #7D8DA1;
+    -gy-info-700: #94A3B8;
+
+    /* ---------------------------------------------------------------------
+       1.4 JETONS SEMANTIQUES - SURFACES
+       4 niveaux suffisent : la profondeur vient de la surface et de la
+       bordure, pas d'une ombre (loi n4).
+       --------------------------------------------------------------------- */
+    -gy-fond:           -gy-neutre-100;
+    -gy-surface:        -gy-neutre-0;
+    -gy-surface-2:      -gy-neutre-50;
+    -gy-surface-creuse: -gy-neutre-200;
+
+    /* ---------------------------------------------------------------------
+       1.5 JETONS SEMANTIQUES - BORDURES
+       3 niveaux : separation legere, surface, interaction importante.
+       --------------------------------------------------------------------- */
+    -gy-bordure:        -gy-neutre-300;
+    -gy-bordure-legere: -gy-neutre-200;
+    -gy-bordure-forte:  -gy-neutre-400;
+    /* Survol d'un champ : un cran plus sombre que la bordure au repos,
+       jamais un changement de fond (form system, section 6). */
+    -gy-bordure-survol: -gy-neutre-500;
+
+    /* ---------------------------------------------------------------------
+       1.6 JETONS SEMANTIQUES - TEXTE
+       5 niveaux. On ne choisit jamais une couleur de texte au hasard.
+       --------------------------------------------------------------------- */
+    -gy-texte:         -gy-neutre-900;
+    -gy-texte-2:       -gy-neutre-600;
+    -gy-texte-3:       -gy-neutre-500;
+    -gy-texte-fort:    -gy-neutre-800;
+    -gy-texte-desactive: -gy-neutre-400;
+    -gy-texte-inverse: -gy-neutre-0;
+    /* Lien : un dore PROFOND. Le dore vif (#FFC928) est reserve a
+       l'aplat ; en texte sur fond blanc il serait illisible. */
+    -gy-texte-lien:    -gy-primaire-900;
+
+    /* ---------------------------------------------------------------------
+       1.7 JETONS SEMANTIQUES - ACTION
+       Le bleu porte l'action. Sur fond clair, le survol et le presse
+       ASSOMBRISSENT (le clairissement rendrait le bouton fantome).
+       --------------------------------------------------------------------- */
+    -gy-primaire:         -gy-primaire-600;
+    -gy-primaire-survol:  -gy-primaire-700;
+    -gy-primaire-presse:  -gy-primaire-800;
+    -gy-primaire-fond:    -gy-primaire-50;
+    -gy-focus:            -gy-primaire-400;
+    -gy-focus-anneau:     -gy-primaire-200;
+
+    /* Le texte pose SUR un aplat primaire (bleu) : toujours blanc. */
+    -gy-sur-dore:         -gy-neutre-0;
+
+    /* ---------------------------------------------------------------------
+       1.8 JETONS SEMANTIQUES - ETATS METIER
+       Un etat metier expose 3 canaux : fond, bordure, texte.
+       Utiliser le fond pour un texte, ou le texte pour un fond, casse la
+       hierarchie. On ne le fait pas.
+       --------------------------------------------------------------------- */
+    -gy-succes-fond:     -gy-succes-50;
+    -gy-succes-bordure:  -gy-succes-200;
+    -gy-succes-texte:    -gy-succes-700;
+    -gy-succes-vif:      -gy-succes-500;
+
+    -gy-alerte-fond:     -gy-alerte-50;
+    -gy-alerte-bordure:  -gy-alerte-200;
+    -gy-alerte-texte:    -gy-alerte-700;
+    -gy-alerte-vif:      -gy-alerte-500;
+
+    -gy-erreur-fond:     -gy-erreur-50;
+    -gy-erreur-bordure:  -gy-erreur-200;
+    -gy-erreur-texte:    -gy-erreur-700;
+    -gy-erreur-vif:      -gy-erreur-500;
+
+    -gy-info-fond:       -gy-info-50;
+    -gy-info-bordure:    -gy-info-100;
+    -gy-info-texte:      -gy-info-700;
+    -gy-info-vif:        -gy-info-500;
+
+    /* Neutre = un etat connu qui ne demande aucune action. */
+    -gy-neutre-fond:     -gy-neutre-200;
+    -gy-neutre-bordure:  -gy-neutre-300;
+    -gy-neutre-texte:    -gy-neutre-600;
+
+    /* ---------------------------------------------------------------------
+       1.9 JETONS - LA BARRE LATERALE
+       La sidebar est BLANCHE sur fond gris tres clair, separee par une
+       bordure grise legere (charte v2). Le monde chromatique de la barre
+       rejoint desormais celui des ecrans : les libelles utilisent les
+       memes teintes de texte. Ces jetons lui appartiennent toujours.
+       --------------------------------------------------------------------- */
+    -gy-sidebar: -gy-primaire-800;                                /* la barre blanche (charte v2) */
+    -gy-sidebar-texte: #ffffff;                     /* libelle des menus */
+    -gy-sidebar-texte-forte: -gy-primaire-50;                    /* survol, libelle en forme */
+    -gy-sidebar-texte-faible: #99A0AC;                   /* titres de groupe, discret */
+    -gy-sidebar-survol:     rgba(37, 99, 235, 0.08);     /* voile bleu tres clair au survol */
+    -gy-sidebar-divise:     -gy-neutre-300;              /* bord droit, filet, ascenseur */
+    -gy-sidebar-actif:      -gy-primaire-50;             /* fond bleu tres clair de l'item actif */
+    -gy-sidebar-actif-texte: -gy-primaire-700;           /* texte bleu fonce de l'item actif */
+
+    /* ---------------------------------------------------------------------
+       1.10 OMBRES
+       Tres faibles, reservees aux couches flottantes (menu, dialogue,
+       panneau lateral, toast). Une carte n'a pas d'ombre.
+       --------------------------------------------------------------------- */
+    -gy-ombre-flottante: rgba(23, 25, 31, 0.10);
+    -gy-ombre-dialogue:  rgba(23, 25, 31, 0.18);
+    -gy-ombre-voile:     rgba(23, 25, 31, 0.45);
+
+    /* ---------------------------------------------------------------------
+       1.11 BASE GLOBALE
+       --------------------------------------------------------------------- */
+    -fx-font-family: "Montserrat";
+    -fx-font-size: 12px;
+    -fx-background-color: -gy-fond;
+    -fx-accent: -gy-primaire;
+}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sallesport.shell.ShellController"
+            styleClass="fond-application">
+
+    <center>
+        <HBox fx:id="zoneCentrale">
+            <VBox fx:id="sidebar" styleClass="sidebar"/>
+            <BorderPane HBox.hgrow="ALWAYS">
+                <top>
+                    <HBox fx:id="header" styleClass="entete"/>
+                </top>
+                <center>
+                    <StackPane fx:id="contenu" styleClass="coquille-contenu"/>
+                </center>
+                <bottom>
+                    <HBox fx:id="footer" styleClass="pied"/>
+                </bottom>
+            </BorderPane>
+        </HBox>
+    </center>
+</BorderPane>

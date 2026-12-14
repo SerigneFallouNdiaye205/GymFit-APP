@@ -1,0 +1,289 @@
+/* =====================================================================
+   GymFit - facture.css
+   Palette officielle de la facture. Toutes les couleurs sont déclarées
+   en variables (looked-up colors) pour rester alignées avec le PDF.
+   ===================================================================== */
+
+.fond-apercu {
+    -bleu-principal: #1B5FA6;
+    -bleu-bande: #8DB6E6;
+    -bleu-separateur: #B9D3EE;
+    -fond-carte: #E8F1FC;
+    -texte-principal: #0B2A4A;
+    -texte-secondaire: #5B6B7B;
+    -blanc: #FFFFFF;
+    -orange-attente: #B45309;
+    -gris-annule: #4B5563;
+
+    -fx-background-color: #EEF3F9;
+    -fx-padding: 24;
+}
+
+/* Carte principale : 760 px, bordure 1 px bleu clair, coins 12 px. */
+.facture-carte {
+    -fx-background-color: -blanc;
+    -fx-background-radius: 12;
+    -fx-border-color: -bleu-separateur;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(11, 42, 74, 0.10), 18, 0.15, 0, 6);
+}
+
+/* ============================== EN-TETE ============================== */
+.entete {
+    -fx-background-color: -bleu-principal;
+    -fx-background-radius: 12 12 0 0;
+    -fx-border-radius: 12 12 0 0;
+}
+
+.entete-contenu {
+    -fx-padding: 24 44 30 44;
+}
+
+.bande-bas {
+    -fx-background-color: -bleu-bande;
+}
+
+.cercle-logo {
+    -fx-background-color: -blanc;
+    -fx-background-radius: 37;
+    -fx-alignment: center;
+}
+
+.marque {
+    -fx-text-fill: -blanc;
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+.slogan {
+    -fx-text-fill: rgba(255, 255, 255, 0.80);
+    -fx-font-size: 16px;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+.titre-document {
+    -fx-text-fill: -blanc;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+.sous-titre-document {
+    -fx-text-fill: rgba(255, 255, 255, 0.80);
+    -fx-font-size: 16px;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+.bloc-document {
+    -fx-alignment: center-right;
+}
+
+/* ============================== CONTENU ============================== */
+.contenu-facture {
+    -fx-padding: 22 44 0 44;
+}
+
+.rangee-cartes {
+    -fx-alignment: top-left;
+}
+
+.carte {
+    -fx-background-color: -fond-carte;
+    -fx-background-radius: 12;
+    -fx-padding: 20;
+}
+
+.entete-carte {
+    -fx-padding: 0 0 2 0;
+}
+
+.icone-carte {
+    -fx-icon-color: -bleu-principal;
+}
+
+.titre-carte {
+    -fx-text-fill: -bleu-principal;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+.valeur-principale {
+    -fx-text-fill: -texte-principal;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+.valeur-secondaire {
+    -fx-text-fill: -texte-secondaire;
+    -fx-font-size: 15px;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+/* Pastille de statut. */
+.pastille {
+    -fx-background-color: -bleu-principal;
+    -fx-background-radius: 999;
+    -fx-text-fill: -blanc;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 14 4 14;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+.pastille-payee {
+    -fx-background-color: -bleu-principal;
+}
+
+.pastille-attente {
+    -fx-background-color: -orange-attente;
+}
+
+.pastille-annulee {
+    -fx-background-color: -gris-annule;
+}
+
+/* ============================== TABLEAU ============================== */
+.bloc-tableau {
+    -fx-background-color: transparent;
+}
+
+.entete-tableau {
+    -fx-background-color: -bleu-principal;
+    -fx-background-radius: 10;
+    -fx-padding: 0 16 0 16;
+}
+
+.entete-tableau-texte {
+    -fx-text-fill: -blanc;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+.lignes-facture {
+    -fx-background-color: transparent;
+}
+
+.ligne-facture {
+    -fx-padding: 14 16 14 16;
+    -fx-alignment: center-left;
+}
+
+.ligne-designation {
+    -fx-text-fill: -texte-principal;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+.ligne-detail {
+    -fx-text-fill: -texte-secondaire;
+    -fx-font-size: 15px;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+.ligne-quantite {
+    -fx-text-fill: -texte-principal;
+    -fx-font-size: 17px;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+.ligne-prix {
+    -fx-text-fill: -texte-principal;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+.separateur-ligne {
+    -fx-background-color: -bleu-separateur;
+    -fx-min-height: 1;
+    -fx-pref-height: 1;
+    -fx-max-height: 1;
+}
+
+/* ============================== TOTAUX ============================== */
+.rangee-totaux {
+    -fx-padding: 0 0 0 0;
+}
+
+.bloc-totaux {
+    -fx-alignment: top-right;
+}
+
+.ligne-total {
+    -fx-padding: 0 2 0 2;
+}
+
+.libelle-total {
+    -fx-text-fill: -texte-secondaire;
+    -fx-font-size: 17px;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+.valeur-total {
+    -fx-text-fill: -texte-principal;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+.libelle-remise {
+    -fx-text-fill: -texte-secondaire;
+    -fx-font-size: 17px;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+.valeur-remise {
+    -fx-text-fill: -texte-secondaire;
+    -fx-font-size: 17px;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+.bloc-total-final {
+    -fx-background-color: -bleu-principal;
+    -fx-background-radius: 12;
+    -fx-padding: 0 20 0 20;
+}
+
+.libelle-total-final {
+    -fx-text-fill: -blanc;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+.montant-total-final {
+    -fx-text-fill: -blanc;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+/* =============================== PIED =============================== */
+.pied {
+    -fx-border-color: -bleu-separateur transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 20 44 20 44;
+}
+
+.pied-titre {
+    -fx-text-fill: -bleu-principal;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+.pied-texte {
+    -fx-text-fill: -texte-secondaire;
+    -fx-font-size: 15px;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+.qr-code {
+    -fx-effect: dropshadow(gaussian, rgba(11, 42, 74, 0.08), 4, 0, 0, 1);
+}

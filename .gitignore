@@ -1,0 +1,34 @@
+# --- Sortie de compilation Maven ---
+target/
+
+# --- Editeurs / IDE ---
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+
+# --- Systeme ---
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# --- Divers ---
+*.log
+hs_err_pid*.log
+
+# --- Outils Node (conversion d'images, non versionnes) ---
+node_modules/
+
+# --- Maquette de reference (fichiers de l'utilisateur, non versionnes) ---
+design/
+
+# --- Secrets de paiement (cles PayDunya, jamais versionnees) ---
+paydunya.properties
+src/main/resources/paydunya.properties
+
+# --- Configuration locale de la base de developpement ---
+src/main/java/com/sallesport/database/database-utils/.env
