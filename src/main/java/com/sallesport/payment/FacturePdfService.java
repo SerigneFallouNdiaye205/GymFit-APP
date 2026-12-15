@@ -43,11 +43,11 @@ import java.time.LocalDate;
  */
 public class FacturePdfService {
 
-    private static final Color BLEU_PRINCIPAL = new Color(0x1B, 0x5F, 0xA6);
+    private static final Color BLEU_PRINCIPAL = new Color(0x21, 0x65, 0xA5);
     private static final Color BLEU_BANDE = new Color(0x8D, 0xB6, 0xE6);
     private static final Color BLEU_SEPARATEUR = new Color(0xB9, 0xD3, 0xEE);
-    private static final Color FOND_CARTE = new Color(0xE8, 0xF1, 0xFC);
-    private static final Color TEXTE_PRINCIPAL = new Color(0x0B, 0x2A, 0x4A);
+    private static final Color FOND_CARTE = new Color(0xE7, 0xF1, 0xFA);
+    private static final Color TEXTE_PRINCIPAL = new Color(0x33, 0x33, 0x33);
     private static final Color TEXTE_SECONDAIRE = new Color(0x5B, 0x6B, 0x7B);
     private static final Color BLANC = Color.WHITE;
     private static final Color ORANGE_ATTENTE = new Color(0xB4, 0x53, 0x09);

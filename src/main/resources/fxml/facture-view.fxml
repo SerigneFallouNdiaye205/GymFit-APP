@@ -44,7 +44,7 @@
                 </HBox>
 
                 <VBox alignment="CENTER_RIGHT" spacing="3" styleClass="bloc-document">
-                    <Label fx:id="titreDocument" text="Facture" styleClass="titre-document"/>
+                    <Label fx:id="titreDocument" text="FACTURE" styleClass="titre-document"/>
                     <Label fx:id="numeroFacture" text="N° FAC-2026-0042" styleClass="sous-titre-document"/>
                     <Label fx:id="dateFacture" text="27 novembre 2026" styleClass="sous-titre-document"/>
                     <Label fx:id="mentionAvoir" text="" styleClass="sous-titre-document"

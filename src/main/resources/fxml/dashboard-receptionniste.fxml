@@ -124,64 +124,34 @@
 
         </HBox>
 
-        <!-- ================= POINTAGE PAR QR ================= -->
-        <VBox spacing="12" styleClass="carte">
-
-            <HBox spacing="16" alignment="CENTER_LEFT">
-
-                <StackPane styleClass="accueil__icone-fond"
-                           minWidth="56" minHeight="56" maxWidth="56" maxHeight="56">
-                    <FontIcon iconLiteral="fa-qrcode" styleClass="accueil__icone"/>
-                </StackPane>
-
-                <VBox spacing="4" HBox.hgrow="ALWAYS">
-                    <Label text="Pointage des présences" styleClass="carte__titre"/>
-                    <Label text="Scannez le QR code de l'adhérent pour enregistrer sa présence."
-                           wrapText="true" styleClass="carte__sous"/>
-                    <Label fx:id="apercuAdherent" text="" wrapText="true"
-                           styleClass="ligne-liste__meta"/>
-                </VBox>
-
-                <TextField fx:id="champNumeroScanne"
-                           promptText="Scannez ou saisissez le N° d'adhérent"
-                           prefWidth="280"
-                           onAction="#onEnregistrerPresence"/>
-
-                <Button text="Effacer" onAction="#onEffacerSaisie"
-                        styleClass="btn, btn--secondaire, btn--sm"/>
-
-                <Button fx:id="boutonPresence" text="Enregistrer la présence"
-                        onAction="#onEnregistrerPresence"
-                        styleClass="btn, btn--primaire"/>
-
-            </HBox>
-
-            <!-- Retour du dernier scan : reste affiche jusqu'au suivant. -->
-            <HBox fx:id="bandeauScan" spacing="12" alignment="CENTER_LEFT"
-                  visible="false" managed="false" styleClass="bandeau-scan">
-                <StackPane fx:id="photoScan" minWidth="40" minHeight="40"
-                           maxWidth="40" maxHeight="40"/>
-                <FontIcon fx:id="iconeScan" iconLiteral="fa-check-circle"
-                          styleClass="bandeau-scan__icone"/>
-                <VBox spacing="2" HBox.hgrow="ALWAYS">
-                    <Label fx:id="titreScan" wrapText="true"
-                           styleClass="bandeau-scan__titre"/>
-                    <Label fx:id="detailScan" wrapText="true"
-                           styleClass="bandeau-scan__detail"/>
-                </VBox>
-            </HBox>
-
-        </VBox>
-
-        <!-- ================= PRESENCES DU JOUR ================= -->
+        <!-- ================= 10 DERNIERS POINTAGES ================= -->
         <HBox spacing="16">
 
-            <VBox HBox.hgrow="ALWAYS" spacing="12" styleClass="carte" prefHeight="260">
+            <VBox HBox.hgrow="ALWAYS" spacing="10" styleClass="carte" prefHeight="320">
                 <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="10" styleClass="carte__entete">
-                    <Label text="Présences du jour" styleClass="carte__titre" maxWidth="Infinity"/>
-                    <FontIcon iconLiteral="fa-qrcode" styleClass="carte__sous-icone"/>
+                    <Label text="10 derniers pointages" styleClass="carte__titre" maxWidth="Infinity"/>
+                    <Label fx:id="resumeDerniersPointages" text="" styleClass="carte__sous"/>
+                    <Button text="Voir la page présences" onAction="#allerPresences" styleClass="lien"/>
                 </HBox>
-                <VBox fx:id="listePresencesJour" spacing="4"/>
+
+                <GridPane hgap="10" maxWidth="Infinity" styleClass="ligne-liste">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="60" prefWidth="60" maxWidth="70"/>
+                        <ColumnConstraints minWidth="180" hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="90" prefWidth="100" maxWidth="120"/>
+                        <ColumnConstraints minWidth="100" prefWidth="110" maxWidth="130"/>
+                    </columnConstraints>
+                    <Label text="HEURE" styleClass="ligne-liste__meta" GridPane.columnIndex="0"/>
+                    <Label text="ADHÉRENT" styleClass="ligne-liste__meta" GridPane.columnIndex="1"/>
+                    <Label text="SOURCE" styleClass="ligne-liste__meta" GridPane.columnIndex="2"/>
+                    <Label text="STATUT" styleClass="ligne-liste__meta" GridPane.columnIndex="3"/>
+                </GridPane>
+
+                <VBox fx:id="listeDerniersPointages" spacing="4" VBox.vgrow="ALWAYS"/>
+
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label fx:id="miseAJourPointages" text="" styleClass="ligne-liste__meta"/>
+                </HBox>
             </VBox>
 
         </HBox>

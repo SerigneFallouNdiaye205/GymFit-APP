@@ -6,8 +6,7 @@ public abstract class Utilisateur {
     private String username;
     private String statut;
 
-    protected Utilisateur() {
-    }
+    protected Utilisateur() {}
 
     protected Utilisateur(int id, String username, String statut) {
         this.id = id;

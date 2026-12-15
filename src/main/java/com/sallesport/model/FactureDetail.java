@@ -121,7 +121,7 @@ public final class FactureDetail {
     }
 
     public String titreDocument() {
-        return estAvoir() ? "Avoir" : "Facture";
+        return estAvoir() ? "AVOIR" : "FACTURE";
     }
 
     /** "Avoir sur la facture N° FAC-2026-0038", ou chaîne vide. */

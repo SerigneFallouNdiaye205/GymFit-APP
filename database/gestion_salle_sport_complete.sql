@@ -517,8 +517,22 @@ CREATE TABLE IF NOT EXISTS parametres (
     modifie_le TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT IGNORE INTO parametres (cle, valeur)
-VALUES ('presences.fenetre_doublon_minutes', '5');
+-- Valeurs par defaut (INSERT IGNORE : ne remplace jamais une valeur personnalisee).
+INSERT IGNORE INTO parametres (cle, valeur) VALUES
+    ('salle.nom',                 'GymFit'),
+    ('salle.adresse',             ''),
+    ('salle.telephone',           ''),
+    ('salle.email',               ''),
+    ('salle.devise',              'FCFA'),
+    ('salle.slogan',              'PLUS FORT CHAQUE JOUR'),
+    ('securite.session_minutes',  '30'),
+    ('securite.mdp_longueur_min', '8'),
+    ('securite.tentatives_max',   '5'),
+    ('securite.suspendre_auto',   'false'),
+    ('apparence.theme',           'clair'),
+    ('apparence.densite',         'confort'),
+    ('maintenance.alertes_jours', '7'),
+    ('presences.fenetre_doublon_minutes', '5');
 
 CREATE TABLE IF NOT EXISTS logs_actions (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -529,6 +543,7 @@ CREATE TABLE IF NOT EXISTS logs_actions (
     detail VARCHAR(500) NULL,
     cree_le DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     INDEX idx_logs_actions_date (cree_le),
+    INDEX idx_logs_actions_entite (entite, entite_id),
     CONSTRAINT fk_logs_actions_utilisateur
         FOREIGN KEY (utilisateur_id) REFERENCES utilisateurs(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -655,8 +670,32 @@ BEGIN
         ALTER TABLE performances ADD COLUMN valide_le DATETIME NULL;
     END IF;
     IF NOT EXISTS (SELECT 1 FROM information_schema.COLUMNS
+                   WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='performances' AND COLUMN_NAME='valide_par_utilisateur_id') THEN
+        ALTER TABLE performances ADD COLUMN valide_par_utilisateur_id INT NULL;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM information_schema.COLUMNS
                    WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='performances' AND COLUMN_NAME='commentaire_validation') THEN
         ALTER TABLE performances ADD COLUMN commentaire_validation VARCHAR(500) NULL;
+    END IF;
+
+    -- Objectifs / propositions: liens ajoutes par les migrations parcours.
+    IF NOT EXISTS (SELECT 1 FROM information_schema.COLUMNS
+                   WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='propositions_objectifs' AND COLUMN_NAME='objectif_profil') THEN
+        ALTER TABLE propositions_objectifs ADD COLUMN objectif_profil VARCHAR(40) NULL;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM information_schema.COLUMNS
+                   WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='objectifs' AND COLUMN_NAME='programme_id') THEN
+        ALTER TABLE objectifs ADD COLUMN programme_id INT NULL;
+    END IF;
+
+    -- Presences: source/note (bases anciennes).
+    IF NOT EXISTS (SELECT 1 FROM information_schema.COLUMNS
+                   WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='presences_physiques' AND COLUMN_NAME='source') THEN
+        ALTER TABLE presences_physiques ADD COLUMN source VARCHAR(30) NULL;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM information_schema.COLUMNS
+                   WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='presences_physiques' AND COLUMN_NAME='note') THEN
+        ALTER TABLE presences_physiques ADD COLUMN note VARCHAR(255) NULL;
     END IF;
 
     -- Notifications: compatibilite avec une ancienne table sans membre_id.

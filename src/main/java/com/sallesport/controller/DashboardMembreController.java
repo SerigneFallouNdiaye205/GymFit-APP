@@ -308,6 +308,15 @@ public class DashboardMembreController implements VueGymFit {
             chargerPresences(dossier.presences());
             List<ParcoursMembre.Notification> notifications =
                     notificationsService.listerMesNotifications();
+            if ("notifications".equals(cleNavigation)
+                    && notifications.stream().anyMatch(n -> !n.lue())) {
+                try {
+                    notificationsService.marquerToutesCommeLues();
+                    notifications = notificationsService.listerMesNotifications();
+                } catch (AppException e) {
+                    // L'affichage reste possible même si l'acquittement échoue.
+                }
+            }
             chargerNotifications(notifications);
             chargerIndicateurs(abonnements, seances, notifications);
             afficherPageCourante();
